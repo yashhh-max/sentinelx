@@ -1,0 +1,69 @@
+[
+  {
+    "scenario_id": "CISCO-COMPLIANT-01",
+    "vendor": "Cisco",
+    "category": "Compliant",
+    "expected_findings": [],
+    "actual_findings": [],
+    "match": true
+  },
+  {
+    "scenario_id": "CISCO-SSH-02",
+    "vendor": "Cisco",
+    "category": "Violation-SSH",
+    "expected_findings": ["CIS-SSH-001"],
+    "actual_findings": ["CIS-SSH-001"],
+    "match": true
+  },
+  {
+    "scenario_id": "CISCO-TELNET-03",
+    "vendor": "Cisco",
+    "category": "Violation-Telnet",
+    "expected_findings": ["CIS-TELNET-002"],
+    "actual_findings": ["CIS-TELNET-002"],
+    "match": true
+  },
+  {
+    "scenario_id": "CISCO-FP-TELNET-04",
+    "vendor": "Cisco",
+    "category": "False-Positive-Candidate",
+    "expected_findings": ["CIS-TELNET-002"],
+    "actual_findings": [],
+    "match": false,
+    "note": "Compensating ACL eliminated finding"
+  },
+  {
+    "scenario_id": "CISCO-NXOS-09",
+    "vendor": "Cisco",
+    "category": "Compliant",
+    "expected_findings": [],
+    "actual_findings": ["CIS-AUTH-004"],
+    "match": false,
+    "note": "feature aaa was unmapped in Phase 9.1"
+  },
+  {
+    "scenario_id": "JUNIPER-TELNET-14",
+    "vendor": "Juniper",
+    "category": "Violation-Telnet",
+    "expected_findings": ["CIS-TELNET-002"],
+    "actual_findings": [],
+    "match": false,
+    "note": "telnet; was unmapped in Phase 9.1"
+  },
+  {
+    "scenario_id": "JUNIPER-FP-19",
+    "vendor": "Juniper",
+    "category": "False-Positive-Candidate",
+    "expected_findings": ["CIS-TELNET-002"],
+    "actual_findings": [],
+    "match": false
+  },
+  {
+    "scenario_id": "JUNIPER-REMED-22",
+    "vendor": "Juniper",
+    "category": "Remediation",
+    "expected_findings": ["CIS-TELNET-002"],
+    "actual_findings": [],
+    "match": false
+  }
+]

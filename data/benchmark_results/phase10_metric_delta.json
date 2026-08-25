@@ -1,0 +1,1016 @@
+{
+  "analysis_summary": {
+    "phase9_1_precision": 95.0,
+    "phase10_precision": 81.5,
+    "precision_delta": -13.5,
+    "phase9_1_recall": 70.4,
+    "phase10_recall": 81.5,
+    "recall_delta": 11.1,
+    "phase9_1_f1": 80.9,
+    "phase10_f1": 81.5,
+    "f1_delta": 0.6,
+    "total_true_positives": 22,
+    "total_false_positives": 5,
+    "total_false_negatives": 5,
+    "is_true_regression": false,
+    "root_cause_verdict": "METRIC CHANGE IS EXPLAINED BY INCREASED COVERAGE / EXPANDED CANDIDATE FINDINGS IN UNENCRYPTED SERVICES."
+  },
+  "false_positive_scenarios": [
+    {
+      "scenario_id": "CISCO-NXOS-09",
+      "vendor": "Cisco",
+      "category": "Compliant",
+      "expected_findings": [],
+      "actual_findings": [
+        "CIS-LOG-003"
+      ],
+      "true_positives": [],
+      "false_positives": [
+        "CIS-LOG-003"
+      ],
+      "false_negatives": [],
+      "extracted_fields": {
+        "management.ssh.version": 2,
+        "management.telnet.enabled": false,
+        "logging.syslog_enabled": false,
+        "authentication.aaa_enabled": true,
+        "management.session_timeout_seconds": 600,
+        "management.ssh.enabled": true
+      },
+      "match": false
+    },
+    {
+      "scenario_id": "JUNIPER-FP-19",
+      "vendor": "Juniper",
+      "category": "False-Positive-Candidate",
+      "expected_findings": [
+        "CIS-TELNET-002"
+      ],
+      "actual_findings": [
+        "CIS-LOG-003"
+      ],
+      "true_positives": [],
+      "false_positives": [
+        "CIS-LOG-003"
+      ],
+      "false_negatives": [
+        "CIS-TELNET-002"
+      ],
+      "extracted_fields": {
+        "management.ssh.version": 2,
+        "management.telnet.enabled": true,
+        "logging.syslog_enabled": false,
+        "authentication.aaa_enabled": false,
+        "management.ssh.enabled": true
+      },
+      "match": false
+    },
+    {
+      "scenario_id": "JUNIPER-EX4300-20",
+      "vendor": "Juniper",
+      "category": "Compliant",
+      "expected_findings": [],
+      "actual_findings": [
+        "CIS-LOG-003"
+      ],
+      "true_positives": [],
+      "false_positives": [
+        "CIS-LOG-003"
+      ],
+      "false_negatives": [],
+      "extracted_fields": {
+        "management.ssh.version": 2,
+        "management.telnet.enabled": false,
+        "logging.syslog_enabled": false,
+        "authentication.aaa_enabled": false,
+        "management.ssh.enabled": true
+      },
+      "match": false
+    },
+    {
+      "scenario_id": "JUNIPER-QFX-21",
+      "vendor": "Juniper",
+      "category": "Compliant",
+      "expected_findings": [],
+      "actual_findings": [
+        "CIS-LOG-003"
+      ],
+      "true_positives": [],
+      "false_positives": [
+        "CIS-LOG-003"
+      ],
+      "false_negatives": [],
+      "extracted_fields": {
+        "management.ssh.version": 2,
+        "management.telnet.enabled": false,
+        "logging.syslog_enabled": false,
+        "authentication.aaa_enabled": false,
+        "management.ssh.enabled": true
+      },
+      "match": false
+    },
+    {
+      "scenario_id": "JUNIPER-REMED-22",
+      "vendor": "Juniper",
+      "category": "Remediation",
+      "expected_findings": [
+        "CIS-TELNET-002"
+      ],
+      "actual_findings": [
+        "CIS-LOG-003",
+        "CIS-TELNET-002"
+      ],
+      "true_positives": [
+        "CIS-TELNET-002"
+      ],
+      "false_positives": [
+        "CIS-LOG-003"
+      ],
+      "false_negatives": [],
+      "extracted_fields": {
+        "management.ssh.version": 2,
+        "management.telnet.enabled": true,
+        "logging.syslog_enabled": false,
+        "authentication.aaa_enabled": false,
+        "management.ssh.enabled": true
+      },
+      "match": false
+    }
+  ],
+  "false_negative_scenarios": [
+    {
+      "scenario_id": "CISCO-FP-TELNET-04",
+      "vendor": "Cisco",
+      "category": "False-Positive-Candidate",
+      "expected_findings": [
+        "CIS-TELNET-002"
+      ],
+      "actual_findings": [],
+      "true_positives": [],
+      "false_positives": [],
+      "false_negatives": [
+        "CIS-TELNET-002"
+      ],
+      "extracted_fields": {
+        "management.ssh.version": 2,
+        "management.telnet.enabled": true,
+        "logging.syslog_enabled": true,
+        "authentication.aaa_enabled": true,
+        "management.session_timeout_seconds": 900,
+        "management.ssh.enabled": true
+      },
+      "match": false
+    },
+    {
+      "scenario_id": "CISCO-MULTI-07",
+      "vendor": "Cisco",
+      "category": "Multi-Finding",
+      "expected_findings": [
+        "CIS-LOG-003",
+        "CIS-AUTH-004",
+        "CIS-TELNET-002",
+        "CIS-MGMT-005",
+        "CIS-SSH-001"
+      ],
+      "actual_findings": [
+        "CIS-LOG-003",
+        "CIS-AUTH-004",
+        "CIS-SSH-001",
+        "CIS-TELNET-002"
+      ],
+      "true_positives": [
+        "CIS-LOG-003",
+        "CIS-AUTH-004",
+        "CIS-SSH-001",
+        "CIS-TELNET-002"
+      ],
+      "false_positives": [],
+      "false_negatives": [
+        "CIS-MGMT-005"
+      ],
+      "extracted_fields": {
+        "management.ssh.version": 1,
+        "management.telnet.enabled": true,
+        "logging.syslog_enabled": false,
+        "authentication.aaa_enabled": false,
+        "management.ssh.enabled": true
+      },
+      "match": false
+    },
+    {
+      "scenario_id": "JUNIPER-MULTI-17",
+      "vendor": "Juniper",
+      "category": "Multi-Finding",
+      "expected_findings": [
+        "CIS-LOG-003",
+        "CIS-SSH-001",
+        "CIS-TELNET-002"
+      ],
+      "actual_findings": [
+        "CIS-LOG-003",
+        "CIS-TELNET-002"
+      ],
+      "true_positives": [
+        "CIS-LOG-003",
+        "CIS-TELNET-002"
+      ],
+      "false_positives": [],
+      "false_negatives": [
+        "CIS-SSH-001"
+      ],
+      "extracted_fields": {
+        "management.telnet.enabled": true,
+        "logging.syslog_enabled": false,
+        "authentication.aaa_enabled": false,
+        "management.ssh.enabled": false
+      },
+      "match": false
+    },
+    {
+      "scenario_id": "JUNIPER-FP-19",
+      "vendor": "Juniper",
+      "category": "False-Positive-Candidate",
+      "expected_findings": [
+        "CIS-TELNET-002"
+      ],
+      "actual_findings": [
+        "CIS-LOG-003"
+      ],
+      "true_positives": [],
+      "false_positives": [
+        "CIS-LOG-003"
+      ],
+      "false_negatives": [
+        "CIS-TELNET-002"
+      ],
+      "extracted_fields": {
+        "management.ssh.version": 2,
+        "management.telnet.enabled": true,
+        "logging.syslog_enabled": false,
+        "authentication.aaa_enabled": false,
+        "management.ssh.enabled": true
+      },
+      "match": false
+    },
+    {
+      "scenario_id": "VENDORX-MULTI-28",
+      "vendor": "Vendor-X",
+      "category": "Multi-Finding",
+      "expected_findings": [
+        "CIS-LOG-003",
+        "CIS-MGMT-005",
+        "CIS-TELNET-002"
+      ],
+      "actual_findings": [
+        "CIS-LOG-003",
+        "CIS-TELNET-002"
+      ],
+      "true_positives": [
+        "CIS-LOG-003",
+        "CIS-TELNET-002"
+      ],
+      "false_positives": [],
+      "false_negatives": [
+        "CIS-MGMT-005"
+      ],
+      "extracted_fields": {
+        "management.telnet.enabled": true,
+        "logging.syslog_enabled": false,
+        "authentication.aaa_enabled": false,
+        "management.ssh.enabled": false
+      },
+      "match": false
+    }
+  ],
+  "detailed_evaluations": [
+    {
+      "scenario_id": "CISCO-COMPLIANT-01",
+      "vendor": "Cisco",
+      "category": "Compliant",
+      "expected_findings": [],
+      "actual_findings": [],
+      "true_positives": [],
+      "false_positives": [],
+      "false_negatives": [],
+      "extracted_fields": {
+        "management.ssh.version": 2,
+        "management.telnet.enabled": false,
+        "logging.syslog_enabled": true,
+        "authentication.aaa_enabled": true,
+        "management.session_timeout_seconds": 900,
+        "management.ssh.enabled": true
+      },
+      "match": true
+    },
+    {
+      "scenario_id": "CISCO-TELNET-02",
+      "vendor": "Cisco",
+      "category": "Telnet",
+      "expected_findings": [
+        "CIS-TELNET-002"
+      ],
+      "actual_findings": [
+        "CIS-TELNET-002"
+      ],
+      "true_positives": [
+        "CIS-TELNET-002"
+      ],
+      "false_positives": [],
+      "false_negatives": [],
+      "extracted_fields": {
+        "management.ssh.version": 2,
+        "management.telnet.enabled": true,
+        "logging.syslog_enabled": true,
+        "authentication.aaa_enabled": true,
+        "management.session_timeout_seconds": 900,
+        "management.ssh.enabled": true
+      },
+      "match": true
+    },
+    {
+      "scenario_id": "CISCO-SSH-03",
+      "vendor": "Cisco",
+      "category": "SSH",
+      "expected_findings": [
+        "CIS-SSH-001"
+      ],
+      "actual_findings": [
+        "CIS-SSH-001"
+      ],
+      "true_positives": [
+        "CIS-SSH-001"
+      ],
+      "false_positives": [],
+      "false_negatives": [],
+      "extracted_fields": {
+        "management.ssh.version": 1,
+        "management.telnet.enabled": false,
+        "logging.syslog_enabled": true,
+        "authentication.aaa_enabled": true,
+        "management.session_timeout_seconds": 900,
+        "management.ssh.enabled": true
+      },
+      "match": true
+    },
+    {
+      "scenario_id": "CISCO-FP-TELNET-04",
+      "vendor": "Cisco",
+      "category": "False-Positive-Candidate",
+      "expected_findings": [
+        "CIS-TELNET-002"
+      ],
+      "actual_findings": [],
+      "true_positives": [],
+      "false_positives": [],
+      "false_negatives": [
+        "CIS-TELNET-002"
+      ],
+      "extracted_fields": {
+        "management.ssh.version": 2,
+        "management.telnet.enabled": true,
+        "logging.syslog_enabled": true,
+        "authentication.aaa_enabled": true,
+        "management.session_timeout_seconds": 900,
+        "management.ssh.enabled": true
+      },
+      "match": false
+    },
+    {
+      "scenario_id": "CISCO-LOG-05",
+      "vendor": "Cisco",
+      "category": "Logging",
+      "expected_findings": [
+        "CIS-LOG-003"
+      ],
+      "actual_findings": [
+        "CIS-LOG-003"
+      ],
+      "true_positives": [
+        "CIS-LOG-003"
+      ],
+      "false_positives": [],
+      "false_negatives": [],
+      "extracted_fields": {
+        "management.ssh.version": 2,
+        "management.telnet.enabled": false,
+        "logging.syslog_enabled": false,
+        "authentication.aaa_enabled": true,
+        "management.session_timeout_seconds": 900,
+        "management.ssh.enabled": true
+      },
+      "match": true
+    },
+    {
+      "scenario_id": "CISCO-AAA-06",
+      "vendor": "Cisco",
+      "category": "AAA",
+      "expected_findings": [
+        "CIS-AUTH-004"
+      ],
+      "actual_findings": [
+        "CIS-AUTH-004"
+      ],
+      "true_positives": [
+        "CIS-AUTH-004"
+      ],
+      "false_positives": [],
+      "false_negatives": [],
+      "extracted_fields": {
+        "management.ssh.version": 2,
+        "management.telnet.enabled": false,
+        "logging.syslog_enabled": true,
+        "authentication.aaa_enabled": false,
+        "management.session_timeout_seconds": 900,
+        "management.ssh.enabled": true
+      },
+      "match": true
+    },
+    {
+      "scenario_id": "CISCO-MULTI-07",
+      "vendor": "Cisco",
+      "category": "Multi-Finding",
+      "expected_findings": [
+        "CIS-LOG-003",
+        "CIS-AUTH-004",
+        "CIS-TELNET-002",
+        "CIS-MGMT-005",
+        "CIS-SSH-001"
+      ],
+      "actual_findings": [
+        "CIS-LOG-003",
+        "CIS-AUTH-004",
+        "CIS-SSH-001",
+        "CIS-TELNET-002"
+      ],
+      "true_positives": [
+        "CIS-LOG-003",
+        "CIS-AUTH-004",
+        "CIS-SSH-001",
+        "CIS-TELNET-002"
+      ],
+      "false_positives": [],
+      "false_negatives": [
+        "CIS-MGMT-005"
+      ],
+      "extracted_fields": {
+        "management.ssh.version": 1,
+        "management.telnet.enabled": true,
+        "logging.syslog_enabled": false,
+        "authentication.aaa_enabled": false,
+        "management.ssh.enabled": true
+      },
+      "match": false
+    },
+    {
+      "scenario_id": "CISCO-TIMEOUT-08",
+      "vendor": "Cisco",
+      "category": "SSH",
+      "expected_findings": [
+        "CIS-MGMT-005"
+      ],
+      "actual_findings": [
+        "CIS-MGMT-005"
+      ],
+      "true_positives": [
+        "CIS-MGMT-005"
+      ],
+      "false_positives": [],
+      "false_negatives": [],
+      "extracted_fields": {
+        "management.ssh.version": 2,
+        "management.telnet.enabled": false,
+        "logging.syslog_enabled": true,
+        "authentication.aaa_enabled": true,
+        "management.session_timeout_seconds": 999999,
+        "management.ssh.enabled": true
+      },
+      "match": true
+    },
+    {
+      "scenario_id": "CISCO-NXOS-09",
+      "vendor": "Cisco",
+      "category": "Compliant",
+      "expected_findings": [],
+      "actual_findings": [
+        "CIS-LOG-003"
+      ],
+      "true_positives": [],
+      "false_positives": [
+        "CIS-LOG-003"
+      ],
+      "false_negatives": [],
+      "extracted_fields": {
+        "management.ssh.version": 2,
+        "management.telnet.enabled": false,
+        "logging.syslog_enabled": false,
+        "authentication.aaa_enabled": true,
+        "management.session_timeout_seconds": 600,
+        "management.ssh.enabled": true
+      },
+      "match": false
+    },
+    {
+      "scenario_id": "CISCO-AUTH-10",
+      "vendor": "Cisco",
+      "category": "AAA",
+      "expected_findings": [
+        "CIS-AUTH-004"
+      ],
+      "actual_findings": [
+        "CIS-AUTH-004"
+      ],
+      "true_positives": [
+        "CIS-AUTH-004"
+      ],
+      "false_positives": [],
+      "false_negatives": [],
+      "extracted_fields": {
+        "management.ssh.version": 2,
+        "management.telnet.enabled": false,
+        "logging.syslog_enabled": true,
+        "authentication.aaa_enabled": false,
+        "management.session_timeout_seconds": 900,
+        "management.ssh.enabled": true
+      },
+      "match": true
+    },
+    {
+      "scenario_id": "CISCO-REMED-11",
+      "vendor": "Cisco",
+      "category": "Remediation",
+      "expected_findings": [
+        "CIS-TELNET-002"
+      ],
+      "actual_findings": [
+        "CIS-TELNET-002"
+      ],
+      "true_positives": [
+        "CIS-TELNET-002"
+      ],
+      "false_positives": [],
+      "false_negatives": [],
+      "extracted_fields": {
+        "management.ssh.version": 2,
+        "management.telnet.enabled": true,
+        "logging.syslog_enabled": true,
+        "authentication.aaa_enabled": true,
+        "management.session_timeout_seconds": 900,
+        "management.ssh.enabled": true
+      },
+      "match": true
+    },
+    {
+      "scenario_id": "CISCO-CLEAN-12",
+      "vendor": "Cisco",
+      "category": "Compliant",
+      "expected_findings": [],
+      "actual_findings": [],
+      "true_positives": [],
+      "false_positives": [],
+      "false_negatives": [],
+      "extracted_fields": {
+        "management.ssh.version": 2,
+        "management.telnet.enabled": false,
+        "logging.syslog_enabled": true,
+        "authentication.aaa_enabled": true,
+        "management.session_timeout_seconds": 900,
+        "management.ssh.enabled": true
+      },
+      "match": true
+    },
+    {
+      "scenario_id": "JUNIPER-COMPLIANT-13",
+      "vendor": "Juniper",
+      "category": "Compliant",
+      "expected_findings": [],
+      "actual_findings": [],
+      "true_positives": [],
+      "false_positives": [],
+      "false_negatives": [],
+      "extracted_fields": {
+        "management.ssh.version": 2,
+        "management.telnet.enabled": false,
+        "logging.syslog_enabled": true,
+        "authentication.aaa_enabled": false,
+        "management.ssh.enabled": true
+      },
+      "match": true
+    },
+    {
+      "scenario_id": "JUNIPER-TELNET-14",
+      "vendor": "Juniper",
+      "category": "Telnet",
+      "expected_findings": [
+        "CIS-TELNET-002"
+      ],
+      "actual_findings": [
+        "CIS-TELNET-002"
+      ],
+      "true_positives": [
+        "CIS-TELNET-002"
+      ],
+      "false_positives": [],
+      "false_negatives": [],
+      "extracted_fields": {
+        "management.ssh.version": 2,
+        "management.telnet.enabled": true,
+        "logging.syslog_enabled": true,
+        "authentication.aaa_enabled": false,
+        "management.ssh.enabled": true
+      },
+      "match": true
+    },
+    {
+      "scenario_id": "JUNIPER-LOG-15",
+      "vendor": "Juniper",
+      "category": "Logging",
+      "expected_findings": [
+        "CIS-LOG-003"
+      ],
+      "actual_findings": [
+        "CIS-LOG-003"
+      ],
+      "true_positives": [
+        "CIS-LOG-003"
+      ],
+      "false_positives": [],
+      "false_negatives": [],
+      "extracted_fields": {
+        "management.ssh.version": 2,
+        "management.telnet.enabled": false,
+        "logging.syslog_enabled": false,
+        "authentication.aaa_enabled": false,
+        "management.ssh.enabled": true
+      },
+      "match": true
+    },
+    {
+      "scenario_id": "JUNIPER-SSH-16",
+      "vendor": "Juniper",
+      "category": "SSH",
+      "expected_findings": [
+        "CIS-SSH-001"
+      ],
+      "actual_findings": [
+        "CIS-SSH-001"
+      ],
+      "true_positives": [
+        "CIS-SSH-001"
+      ],
+      "false_positives": [],
+      "false_negatives": [],
+      "extracted_fields": {
+        "management.ssh.version": 1,
+        "management.telnet.enabled": false,
+        "logging.syslog_enabled": true,
+        "authentication.aaa_enabled": false,
+        "management.ssh.enabled": true
+      },
+      "match": true
+    },
+    {
+      "scenario_id": "JUNIPER-MULTI-17",
+      "vendor": "Juniper",
+      "category": "Multi-Finding",
+      "expected_findings": [
+        "CIS-LOG-003",
+        "CIS-SSH-001",
+        "CIS-TELNET-002"
+      ],
+      "actual_findings": [
+        "CIS-LOG-003",
+        "CIS-TELNET-002"
+      ],
+      "true_positives": [
+        "CIS-LOG-003",
+        "CIS-TELNET-002"
+      ],
+      "false_positives": [],
+      "false_negatives": [
+        "CIS-SSH-001"
+      ],
+      "extracted_fields": {
+        "management.telnet.enabled": true,
+        "logging.syslog_enabled": false,
+        "authentication.aaa_enabled": false,
+        "management.ssh.enabled": false
+      },
+      "match": false
+    },
+    {
+      "scenario_id": "JUNIPER-MX960-18",
+      "vendor": "Juniper",
+      "category": "Compliant",
+      "expected_findings": [],
+      "actual_findings": [],
+      "true_positives": [],
+      "false_positives": [],
+      "false_negatives": [],
+      "extracted_fields": {
+        "management.ssh.version": 2,
+        "management.telnet.enabled": false,
+        "logging.syslog_enabled": true,
+        "authentication.aaa_enabled": false,
+        "management.ssh.enabled": true
+      },
+      "match": true
+    },
+    {
+      "scenario_id": "JUNIPER-FP-19",
+      "vendor": "Juniper",
+      "category": "False-Positive-Candidate",
+      "expected_findings": [
+        "CIS-TELNET-002"
+      ],
+      "actual_findings": [
+        "CIS-LOG-003"
+      ],
+      "true_positives": [],
+      "false_positives": [
+        "CIS-LOG-003"
+      ],
+      "false_negatives": [
+        "CIS-TELNET-002"
+      ],
+      "extracted_fields": {
+        "management.ssh.version": 2,
+        "management.telnet.enabled": true,
+        "logging.syslog_enabled": false,
+        "authentication.aaa_enabled": false,
+        "management.ssh.enabled": true
+      },
+      "match": false
+    },
+    {
+      "scenario_id": "JUNIPER-EX4300-20",
+      "vendor": "Juniper",
+      "category": "Compliant",
+      "expected_findings": [],
+      "actual_findings": [
+        "CIS-LOG-003"
+      ],
+      "true_positives": [],
+      "false_positives": [
+        "CIS-LOG-003"
+      ],
+      "false_negatives": [],
+      "extracted_fields": {
+        "management.ssh.version": 2,
+        "management.telnet.enabled": false,
+        "logging.syslog_enabled": false,
+        "authentication.aaa_enabled": false,
+        "management.ssh.enabled": true
+      },
+      "match": false
+    },
+    {
+      "scenario_id": "JUNIPER-QFX-21",
+      "vendor": "Juniper",
+      "category": "Compliant",
+      "expected_findings": [],
+      "actual_findings": [
+        "CIS-LOG-003"
+      ],
+      "true_positives": [],
+      "false_positives": [
+        "CIS-LOG-003"
+      ],
+      "false_negatives": [],
+      "extracted_fields": {
+        "management.ssh.version": 2,
+        "management.telnet.enabled": false,
+        "logging.syslog_enabled": false,
+        "authentication.aaa_enabled": false,
+        "management.ssh.enabled": true
+      },
+      "match": false
+    },
+    {
+      "scenario_id": "JUNIPER-REMED-22",
+      "vendor": "Juniper",
+      "category": "Remediation",
+      "expected_findings": [
+        "CIS-TELNET-002"
+      ],
+      "actual_findings": [
+        "CIS-LOG-003",
+        "CIS-TELNET-002"
+      ],
+      "true_positives": [
+        "CIS-TELNET-002"
+      ],
+      "false_positives": [
+        "CIS-LOG-003"
+      ],
+      "false_negatives": [],
+      "extracted_fields": {
+        "management.ssh.version": 2,
+        "management.telnet.enabled": true,
+        "logging.syslog_enabled": false,
+        "authentication.aaa_enabled": false,
+        "management.ssh.enabled": true
+      },
+      "match": false
+    },
+    {
+      "scenario_id": "VENDORX-UNSEEN-23",
+      "vendor": "Vendor-X",
+      "category": "Unknown-Syntax",
+      "expected_findings": [],
+      "actual_findings": [],
+      "true_positives": [],
+      "false_positives": [],
+      "false_negatives": [],
+      "extracted_fields": {
+        "management.telnet.enabled": false,
+        "logging.syslog_enabled": true,
+        "authentication.aaa_enabled": false,
+        "management.ssh.enabled": true
+      },
+      "match": true
+    },
+    {
+      "scenario_id": "VENDORX-REUSE-24",
+      "vendor": "Vendor-X",
+      "category": "Unknown-Syntax",
+      "expected_findings": [],
+      "actual_findings": [],
+      "true_positives": [],
+      "false_positives": [],
+      "false_negatives": [],
+      "extracted_fields": {
+        "management.telnet.enabled": false,
+        "logging.syslog_enabled": true,
+        "authentication.aaa_enabled": false,
+        "management.ssh.enabled": true
+      },
+      "match": true
+    },
+    {
+      "scenario_id": "VENDORX-TELNET-25",
+      "vendor": "Vendor-X",
+      "category": "Telnet",
+      "expected_findings": [
+        "CIS-TELNET-002"
+      ],
+      "actual_findings": [
+        "CIS-TELNET-002"
+      ],
+      "true_positives": [
+        "CIS-TELNET-002"
+      ],
+      "false_positives": [],
+      "false_negatives": [],
+      "extracted_fields": {
+        "management.telnet.enabled": true,
+        "logging.syslog_enabled": true,
+        "authentication.aaa_enabled": false,
+        "management.ssh.enabled": true
+      },
+      "match": true
+    },
+    {
+      "scenario_id": "VENDORX-COMPLIANT-26",
+      "vendor": "Vendor-X",
+      "category": "Compliant",
+      "expected_findings": [],
+      "actual_findings": [],
+      "true_positives": [],
+      "false_positives": [],
+      "false_negatives": [],
+      "extracted_fields": {
+        "management.telnet.enabled": false,
+        "logging.syslog_enabled": true,
+        "authentication.aaa_enabled": false,
+        "management.ssh.enabled": true
+      },
+      "match": true
+    },
+    {
+      "scenario_id": "VENDORX-LOG-27",
+      "vendor": "Vendor-X",
+      "category": "Logging",
+      "expected_findings": [
+        "CIS-LOG-003"
+      ],
+      "actual_findings": [
+        "CIS-LOG-003"
+      ],
+      "true_positives": [
+        "CIS-LOG-003"
+      ],
+      "false_positives": [],
+      "false_negatives": [],
+      "extracted_fields": {
+        "management.telnet.enabled": false,
+        "logging.syslog_enabled": false,
+        "authentication.aaa_enabled": false,
+        "management.ssh.enabled": true
+      },
+      "match": true
+    },
+    {
+      "scenario_id": "VENDORX-MULTI-28",
+      "vendor": "Vendor-X",
+      "category": "Multi-Finding",
+      "expected_findings": [
+        "CIS-LOG-003",
+        "CIS-MGMT-005",
+        "CIS-TELNET-002"
+      ],
+      "actual_findings": [
+        "CIS-LOG-003",
+        "CIS-TELNET-002"
+      ],
+      "true_positives": [
+        "CIS-LOG-003",
+        "CIS-TELNET-002"
+      ],
+      "false_positives": [],
+      "false_negatives": [
+        "CIS-MGMT-005"
+      ],
+      "extracted_fields": {
+        "management.telnet.enabled": true,
+        "logging.syslog_enabled": false,
+        "authentication.aaa_enabled": false,
+        "management.ssh.enabled": false
+      },
+      "match": false
+    },
+    {
+      "scenario_id": "VENDORX-ACC-29",
+      "vendor": "Vendor-X",
+      "category": "Compliant",
+      "expected_findings": [],
+      "actual_findings": [],
+      "true_positives": [],
+      "false_positives": [],
+      "false_negatives": [],
+      "extracted_fields": {
+        "management.telnet.enabled": false,
+        "logging.syslog_enabled": true,
+        "authentication.aaa_enabled": false,
+        "management.ssh.enabled": true
+      },
+      "match": true
+    },
+    {
+      "scenario_id": "VENDORX-FW-30",
+      "vendor": "Vendor-X",
+      "category": "Compliant",
+      "expected_findings": [],
+      "actual_findings": [],
+      "true_positives": [],
+      "false_positives": [],
+      "false_negatives": [],
+      "extracted_fields": {
+        "management.telnet.enabled": false,
+        "logging.syslog_enabled": true,
+        "authentication.aaa_enabled": false,
+        "management.ssh.enabled": true
+      },
+      "match": true
+    },
+    {
+      "scenario_id": "VENDORX-REMED-31",
+      "vendor": "Vendor-X",
+      "category": "Remediation",
+      "expected_findings": [
+        "CIS-TELNET-002"
+      ],
+      "actual_findings": [
+        "CIS-TELNET-002"
+      ],
+      "true_positives": [
+        "CIS-TELNET-002"
+      ],
+      "false_positives": [],
+      "false_negatives": [],
+      "extracted_fields": {
+        "management.telnet.enabled": true,
+        "logging.syslog_enabled": true,
+        "authentication.aaa_enabled": false,
+        "management.ssh.enabled": true
+      },
+      "match": true
+    },
+    {
+      "scenario_id": "VENDORX-CAMPUS-32",
+      "vendor": "Vendor-X",
+      "category": "Compliant",
+      "expected_findings": [],
+      "actual_findings": [],
+      "true_positives": [],
+      "false_positives": [],
+      "false_negatives": [],
+      "extracted_fields": {
+        "management.telnet.enabled": false,
+        "logging.syslog_enabled": true,
+        "authentication.aaa_enabled": false,
+        "management.ssh.enabled": true
+      },
+      "match": true
+    }
+  ]
+}

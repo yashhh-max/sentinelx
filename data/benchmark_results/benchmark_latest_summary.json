@@ -1,6 +1,6 @@
 {
-  "run_id": "bench-4f75bbfe",
-  "timestamp": "2026-08-25T17:05:50.392997+00:00",
+  "run_id": "bench-843741e5",
+  "timestamp": "2026-08-25T17:09:20.557590+00:00",
   "total_scenarios": 32,
   "baseline_metrics": {
     "engine_name": "BASELINE",
@@ -18,7 +18,7 @@
     "remediation_pass_rate": 75.0,
     "avg_duration_ms": 0.23,
     "p50_duration_ms": 0.22,
-    "p95_duration_ms": 0.37
+    "p95_duration_ms": 0.34
   },
   "sentinelx_metrics": {
     "engine_name": "SENTINELX",
@@ -34,9 +34,9 @@
     "false_negative_rate": 14.8,
     "unknown_pattern_resolution_pct": 100.0,
     "remediation_pass_rate": 100.0,
-    "avg_duration_ms": 0.19,
-    "p50_duration_ms": 0.2,
-    "p95_duration_ms": 0.27
+    "avg_duration_ms": 0.21,
+    "p50_duration_ms": 0.22,
+    "p95_duration_ms": 0.39
   },
   "unknown_experiment_before": 0.0,
   "unknown_experiment_after": 100.0,
