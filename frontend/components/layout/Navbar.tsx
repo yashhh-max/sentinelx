@@ -2,7 +2,7 @@
 
 import React from "react";
 import Link from "next/link";
-import { ShieldCheck, Cpu, GitFork, BookOpen, Layers, Terminal } from "lucide-react";
+import { ShieldCheck, Cpu, GitFork, BarChart3, PlaySquare, Activity } from "lucide-react";
 
 export const Navbar: React.FC = () => {
   return (
@@ -33,17 +33,31 @@ export const Navbar: React.FC = () => {
       <nav className="flex items-center space-x-1">
         <Link
           href="/workflow"
-          className="flex items-center space-x-2 px-3 py-1.5 rounded-md text-sm font-medium text-slate-300 hover:text-cyan-400 hover:bg-slate-800/60 transition-colors"
+          className="flex items-center space-x-1.5 px-3 py-1.5 rounded-md text-xs font-mono font-bold text-slate-300 hover:text-cyan-400 hover:bg-slate-800/60 transition-colors"
         >
-          <GitFork className="w-4 h-4 text-cyan-400" />
-          <span>Workflow Engine</span>
+          <GitFork className="w-3.5 h-3.5 text-cyan-400" />
+          <span>Workflow Console</span>
         </Link>
         <Link
-          href="/"
-          className="flex items-center space-x-2 px-3 py-1.5 rounded-md text-sm font-medium text-slate-300 hover:text-cyan-400 hover:bg-slate-800/60 transition-colors"
+          href="/soc"
+          className="flex items-center space-x-1.5 px-3 py-1.5 rounded-md text-xs font-mono font-bold text-slate-300 hover:text-cyan-400 hover:bg-slate-800/60 transition-colors"
         >
-          <Cpu className="w-4 h-4 text-emerald-400" />
-          <span>System Overview</span>
+          <Activity className="w-3.5 h-3.5 text-emerald-400" />
+          <span>SOC Dashboard</span>
+        </Link>
+        <Link
+          href="/benchmark"
+          className="flex items-center space-x-1.5 px-3 py-1.5 rounded-md text-xs font-mono font-bold text-slate-300 hover:text-cyan-400 hover:bg-slate-800/60 transition-colors"
+        >
+          <BarChart3 className="w-3.5 h-3.5 text-indigo-400" />
+          <span>Benchmark Suite</span>
+        </Link>
+        <Link
+          href="/replay"
+          className="flex items-center space-x-1.5 px-3 py-1.5 rounded-md text-xs font-mono font-bold text-slate-300 hover:text-cyan-400 hover:bg-slate-800/60 transition-colors"
+        >
+          <PlaySquare className="w-3.5 h-3.5 text-amber-400" />
+          <span>Audit Replay</span>
         </Link>
       </nav>
 
@@ -51,7 +65,7 @@ export const Navbar: React.FC = () => {
       <div className="flex items-center space-x-3">
         <div className="hidden sm:flex flex-col text-right">
           <span className="text-xs font-semibold text-slate-200">NTRO Compliance Engine</span>
-          <span className="text-[10px] text-emerald-400 font-mono">NVIDIA Nemotron 3 Ultra Ready</span>
+          <span className="text-[10px] text-emerald-400 font-mono">NVIDIA Nemotron 3 Ultra</span>
         </div>
         <div className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></div>
       </div>

@@ -96,10 +96,13 @@ class TrainingAgent(BaseAgent):
                 rules.extend(v_rules)
         return rules
 
-    def confirm_proposal(self, feedback: HumanFeedbackPayload) -> LearnedMappingRecord:
+    def confirm_proposal(self, feedback: Any) -> LearnedMappingRecord:
         """
         Processes human verification, compiles deterministic rule, and stores in persistent memory.
         """
+        if isinstance(feedback, dict):
+            feedback = HumanFeedbackPayload(**feedback)
+
         mapping_id = f"map-{uuid.uuid4().hex[:8]}"
         vendor = feedback.vendor
 

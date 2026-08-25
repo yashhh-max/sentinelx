@@ -135,6 +135,12 @@ class RuleLoader:
         rule_ids = self._framework_index.get(fw, [])
         return [self._rules[rid] for rid in rule_ids if rid in self._rules]
 
+    def get_all_rules(self) -> List[RuleDefinition]:
+        """Returns all loaded compliance rules."""
+        return list(self._rules.values())
+
 
 # Global singleton instance
 rule_loader = RuleLoader()
+
+

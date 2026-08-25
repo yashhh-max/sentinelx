@@ -1,7 +1,3 @@
-"""
-FastAPI v1 Router aggregation.
-"""
-
 from fastapi import APIRouter
 from app.api.v1.endpoints import (
     health,
@@ -14,6 +10,9 @@ from app.api.v1.endpoints import (
     training,
     audit_trail,
     reports,
+    benchmark,
+    soc,
+    replay,
 )
 
 api_router = APIRouter()
@@ -28,6 +27,10 @@ api_router.include_router(remediation.router, prefix="/remediation", tags=["Reme
 api_router.include_router(training.router, prefix="/training", tags=["Adaptive Learning & Training"])
 api_router.include_router(audit_trail.router, prefix="/audits", tags=["Tamper-Evident Audit Trail"])
 api_router.include_router(reports.router, prefix="/reports", tags=["Compliance Reporting & Exports"])
+api_router.include_router(benchmark.router, prefix="/benchmark", tags=["Empirical Benchmarking"])
+api_router.include_router(soc.router, prefix="/soc", tags=["SOC Analytics Dashboard"])
+api_router.include_router(replay.router, prefix="/audits", tags=["Audit Replay & Demo"])
+
 
 
 
