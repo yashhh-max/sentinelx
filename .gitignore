@@ -1,0 +1,39 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+*.pytest_cache/
+.coverage
+htmlcov/
+*.sqlite3
+*.db
+
+# Virtual Environments
+.venv/
+venv/
+ENV/
+env/
+
+# Node & Next.js
+node_modules/
+.next/
+out/
+build/
+dist/
+*.tsbuildinfo
+.npm
+
+# Secrets & Environment Configurations
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.cert
+*.id_rsa
+
+# IDE & OS Files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

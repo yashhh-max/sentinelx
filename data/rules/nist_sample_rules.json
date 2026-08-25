@@ -1,0 +1,38 @@
+[
+  {
+    "rule_id": "NIST-AC-17",
+    "framework": "NIST_SP800_53",
+    "title": "Remote Access - Secure Encrypted Protocols",
+    "description": "Establish and document usage restrictions, configuration/connection requirements, and implementation guidance for each type of remote access allowed.",
+    "field_path": "management.ssh.version",
+    "operator": "gte",
+    "expected_value": 2,
+    "severity": "CRITICAL",
+    "reference_url": "https://csrc.nist.gov/publications/detail/sp/800-53/rev-5/final",
+    "remediation_template": "Enforce FIPS-compliant SSHv2 and terminate unencrypted remote access endpoints."
+  },
+  {
+    "rule_id": "NIST-AU-12",
+    "framework": "NIST_SP800_53",
+    "title": "Audit Record Generation and Offloading",
+    "description": "The information system produces audit records containing information that establishes what type of event occurred and offloads records to an external repository.",
+    "field_path": "logging.syslog_enabled",
+    "operator": "eq",
+    "expected_value": true,
+    "severity": "HIGH",
+    "reference_url": "https://csrc.nist.gov/publications/detail/sp/800-53/rev-5/final",
+    "remediation_template": "Establish reliable TLS/UDP remote syslog stream to central audit aggregator."
+  },
+  {
+    "rule_id": "NIST-IA-2",
+    "framework": "NIST_SP800_53",
+    "title": "Identification and Authentication (Organizational Users)",
+    "description": "The information system uniquely identifies and authenticates organizational users or processes acting on behalf of organizational users.",
+    "field_path": "authentication.aaa_enabled",
+    "operator": "eq",
+    "expected_value": true,
+    "severity": "HIGH",
+    "reference_url": "https://csrc.nist.gov/publications/detail/sp/800-53/rev-5/final",
+    "remediation_template": "Bind centralized AAA/MFA authentication to administrative shell logins."
+  }
+]

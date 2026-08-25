@@ -1,0 +1,44 @@
+{
+  "vendor": "Cisco",
+  "os_family": "IOS",
+  "os_version": "15.4",
+  "hostname": "edge-gw-01",
+  "device_type": "router",
+  "management": {
+    "ssh": {
+      "enabled": true,
+      "version": 1,
+      "ciphers": [],
+      "timeout_seconds": 120,
+      "max_auth_retries": 3
+    },
+    "telnet": {
+      "enabled": true
+    },
+    "session_timeout_seconds": null,
+    "http_server_enabled": true,
+    "https_server_enabled": false,
+    "banner_login_configured": false
+  },
+  "authentication": {
+    "aaa_enabled": false,
+    "radius_servers": [],
+    "tacacs_servers": [],
+    "password_encryption_enabled": false,
+    "minimum_password_length": null
+  },
+  "logging": {
+    "syslog_enabled": false,
+    "syslog_servers": [],
+    "logging_level": null,
+    "timestamp_log_enabled": true
+  },
+  "time_sync": {
+    "ntp_enabled": true,
+    "ntp_servers": [
+      "192.0.2.100"
+    ],
+    "ntp_authenticated": false
+  },
+  "unknown_patterns": []
+}

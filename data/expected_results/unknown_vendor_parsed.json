@@ -1,0 +1,37 @@
+{
+  "vendor": "Vendor-X Proprietary NOS",
+  "os_family": "ProprietaryNOS",
+  "hostname": "vx-core-sw01",
+  "device_type": "switch",
+  "management": {
+    "ssh": {
+      "enabled": true
+    },
+    "telnet": {
+      "enabled": false
+    }
+  },
+  "logging": {
+    "syslog_enabled": true,
+    "syslog_servers": [
+      "198.51.100.77"
+    ]
+  },
+  "unknown_patterns": [
+    {
+      "raw_command": "set xyz-timeout 900",
+      "line_number": 13,
+      "candidate_field": null,
+      "candidate_value": 900,
+      "confidence": 0.25,
+      "context_domain": "management",
+      "suggested_meanings": [
+        "Session Timeout",
+        "Authentication",
+        "Logging",
+        "Encryption",
+        "Other"
+      ]
+    }
+  ]
+}

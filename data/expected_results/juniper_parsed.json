@@ -1,0 +1,46 @@
+{
+  "vendor": "Juniper",
+  "os_family": "Junos",
+  "os_version": "20.4R3.8",
+  "hostname": "srx-sec-01",
+  "device_type": "firewall",
+  "management": {
+    "ssh": {
+      "enabled": true,
+      "version": 2,
+      "ciphers": [],
+      "timeout_seconds": null,
+      "max_auth_retries": null
+    },
+    "telnet": {
+      "enabled": false
+    },
+    "session_timeout_seconds": null,
+    "http_server_enabled": false,
+    "https_server_enabled": true,
+    "banner_login_configured": false
+  },
+  "authentication": {
+    "aaa_enabled": true,
+    "radius_servers": [],
+    "tacacs_servers": [],
+    "password_encryption_enabled": true,
+    "minimum_password_length": null
+  },
+  "logging": {
+    "syslog_enabled": true,
+    "syslog_servers": [
+      "198.51.100.50"
+    ],
+    "logging_level": null,
+    "timestamp_log_enabled": false
+  },
+  "time_sync": {
+    "ntp_enabled": true,
+    "ntp_servers": [
+      "192.0.2.123"
+    ],
+    "ntp_authenticated": false
+  },
+  "unknown_patterns": []
+}

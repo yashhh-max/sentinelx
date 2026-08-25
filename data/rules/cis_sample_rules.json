@@ -1,0 +1,62 @@
+[
+  {
+    "rule_id": "CIS-SSH-001",
+    "framework": "CIS",
+    "title": "Ensure SSH Protocol Version 2 is Configured",
+    "description": "SSH v1 has known cryptographic weaknesses, including vulnerability to man-in-the-middle attacks. SSH version 2 should be explicitly enforced.",
+    "field_path": "management.ssh.version",
+    "operator": "gte",
+    "expected_value": 2,
+    "severity": "CRITICAL",
+    "reference_url": "https://www.cisecurity.org/benchmark/cisco_ios",
+    "remediation_template": "Enforce SSH version 2 and generate strong crypto RSA keys."
+  },
+  {
+    "rule_id": "CIS-TELNET-002",
+    "framework": "CIS",
+    "title": "Ensure Telnet Service is Disabled",
+    "description": "Telnet transmits credentials and traffic in plaintext. Telnet must be disabled in favor of encrypted SSH management.",
+    "field_path": "management.telnet.enabled",
+    "operator": "eq",
+    "expected_value": false,
+    "severity": "CRITICAL",
+    "reference_url": "https://www.cisecurity.org/benchmark/cisco_ios",
+    "remediation_template": "Disable telnet input on transport lines and remove legacy telnet daemon."
+  },
+  {
+    "rule_id": "CIS-LOG-003",
+    "framework": "CIS",
+    "title": "Ensure Centralized Syslog Logging is Enabled",
+    "description": "System events and authentication attempts must be forwarded to a centralized, tamper-evident SIEM or syslog server.",
+    "field_path": "logging.syslog_enabled",
+    "operator": "eq",
+    "expected_value": true,
+    "severity": "HIGH",
+    "reference_url": "https://www.cisecurity.org/benchmark/cisco_ios",
+    "remediation_template": "Configure centralized syslog destination server host and enable logging timestamps."
+  },
+  {
+    "rule_id": "CIS-AUTH-004",
+    "framework": "CIS",
+    "title": "Ensure AAA Authentication is Enabled",
+    "description": "Authentication, Authorization, and Accounting (AAA) services must be globally active to control administrative access.",
+    "field_path": "authentication.aaa_enabled",
+    "operator": "eq",
+    "expected_value": true,
+    "severity": "HIGH",
+    "reference_url": "https://www.cisecurity.org/benchmark/cisco_ios",
+    "remediation_template": "Enable aaa new-model and configure enterprise RADIUS/TACACS+ identity sources."
+  },
+  {
+    "rule_id": "CIS-MGMT-005",
+    "framework": "CIS",
+    "title": "Ensure Management Session Timeout is Configured",
+    "description": "Inactivity timeout must be enforced on all management sessions to prevent unauthorized physical/remote access to unattended terminals.",
+    "field_path": "management.session_timeout_seconds",
+    "operator": "lte",
+    "expected_value": 900,
+    "severity": "MEDIUM",
+    "reference_url": "https://www.cisecurity.org/benchmark/cisco_ios",
+    "remediation_template": "Configure executive session timeout (exec-timeout 15 0) on all VTY lines."
+  }
+]

@@ -1,0 +1,70 @@
+"""
+SentinelX - AI-Driven Multi-Vendor Network Security Compliance Auditor
+Main FastAPI Application Entrypoint.
+"""
+
+from contextlib import asynccontextmanager
+import logging
+from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
+from rich.logging import RichHandler
+
+from app.core.config import settings
+from app.core.database import init_db
+from app.api.v1.api import api_router
+
+# Setup structured rich logging
+logging.basicConfig(
+    level=logging.INFO if settings.DEBUG else logging.WARNING,
+    format="%(message)s",
+    datefmt="[%X]",
+    handlers=[RichHandler(rich_tracebacks=True)]
+)
+logger = logging.getLogger("sentinelx")
+
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    """Lifecycle events: DB initialization and startup validation."""
+    logger.info("Initializing SentinelX Database Schema...")
+    await init_db()
+    logger.info("SentinelX Agent Runtime initialized successfully.")
+    yield
+    logger.info("SentinelX Backend shutting down.")
+
+
+app = FastAPI(
+    title=settings.PROJECT_NAME,
+    version=settings.VERSION,
+    description="SentinelX: AI-Driven Multi-Vendor Network Security Compliance Auditor (SIH26155)",
+    lifespan=lifespan,
+    docs_url="/docs",
+    redoc_url="/redoc",
+)
+
+# CORS configuration for frontend Next.js app
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=settings.CORS_ORIGINS,
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
+# Attach API routes
+app.include_router(api_router, prefix=settings.API_V1_STR)
+
+
+@app.get("/", tags=["Root"])
+async def root():
+    return {
+        "project": settings.PROJECT_NAME,
+        "tagline_primary": "Teach Once. Audit Forever.",
+        "tagline_secondary": "Different Vendors. One Security Language.",
+        "sih_problem_id": "SIH26155",
+        "organization": "National Technical Research Organisation (NTRO)",
+        "version": settings.VERSION,
+        "demo_mode": settings.DEMO_MODE,
+        "docs": "/docs",
+        "api_v1": settings.API_V1_STR,
+    }
