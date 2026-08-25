@@ -107,7 +107,13 @@ class ComplianceEngine:
             elif op in ["gte", ">="]:
                 passed = (float(current_val) >= float(expected_val))
             elif op in ["lte", "<="]:
-                passed = (float(current_val) <= float(expected_val))
+                val = float(current_val)
+                exp = float(expected_val)
+                # 0 or 999999 timeout represents disabled/infinite inactivity timeout -> security violation
+                if val <= 0:
+                    passed = False
+                else:
+                    passed = (val <= exp)
             elif op in ["gt", ">"]:
                 passed = (float(current_val) > float(expected_val))
             elif op in ["lt", "<"]:

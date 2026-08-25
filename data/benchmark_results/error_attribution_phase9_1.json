@@ -2,15 +2,15 @@
   "total_scenarios_evaluated": 32,
   "error_distribution": {
     "MATCH": 23,
-    "PARSER_ERROR": 8,
-    "RULE_ERROR": 1
+    "PARSER_ERROR": 4,
+    "INSUFFICIENT_EVIDENCE_ERROR": 5
   },
   "normalization_diagnostics": {
     "expected_fields_total": 69,
-    "extracted_fields_total": 64,
-    "exact_matches_total": 60,
-    "normalization_coverage_pct": 92.8,
-    "normalization_exact_match_accuracy_pct": 87.0
+    "extracted_fields_total": 67,
+    "exact_matches_total": 63,
+    "normalization_coverage_pct": 97.1,
+    "normalization_exact_match_accuracy_pct": 91.3
   },
   "per_rule_metrics": {
     "CIS-SSH-001": {
@@ -24,66 +24,66 @@
       "false_positive_rate": 0.0
     },
     "CIS-TELNET-002": {
-      "TP": 6,
+      "TP": 9,
       "FP": 0,
       "TN": 21,
-      "FN": 5,
+      "FN": 2,
       "precision": 100.0,
-      "recall": 54.5,
-      "f1": 70.6,
+      "recall": 81.8,
+      "f1": 90.0,
       "false_positive_rate": 0.0
     },
     "CIS-LOG-003": {
       "TP": 6,
+      "FP": 5,
+      "TN": 21,
+      "FN": 0,
+      "precision": 54.5,
+      "recall": 100.0,
+      "f1": 70.6,
+      "false_positive_rate": 19.2
+    },
+    "CIS-AUTH-004": {
+      "TP": 3,
       "FP": 0,
-      "TN": 26,
+      "TN": 29,
       "FN": 0,
       "precision": 100.0,
       "recall": 100.0,
       "f1": 100.0,
       "false_positive_rate": 0.0
     },
-    "CIS-AUTH-004": {
-      "TP": 3,
-      "FP": 1,
-      "TN": 28,
-      "FN": 0,
-      "precision": 75.0,
-      "recall": 100.0,
-      "f1": 85.7,
-      "false_positive_rate": 3.4
-    },
     "CIS-MGMT-005": {
-      "TP": 0,
+      "TP": 1,
       "FP": 0,
       "TN": 29,
-      "FN": 3,
+      "FN": 2,
       "precision": 100.0,
-      "recall": 0.0,
-      "f1": 0.0,
+      "recall": 33.3,
+      "f1": 50.0,
       "false_positive_rate": 0.0
     }
   },
   "per_vendor_metrics": {
     "Cisco": {
-      "TP": 10,
+      "TP": 11,
       "FP": 1,
       "TN": 46,
-      "FN": 3,
-      "precision": 90.9,
-      "recall": 76.9,
-      "f1": 83.3,
+      "FN": 2,
+      "precision": 91.7,
+      "recall": 84.6,
+      "f1": 88.0,
       "false_positive_rate": 2.1
     },
     "Juniper": {
-      "TP": 3,
-      "FP": 0,
-      "TN": 42,
-      "FN": 5,
-      "precision": 100.0,
-      "recall": 37.5,
-      "f1": 54.5,
-      "false_positive_rate": 0.0
+      "TP": 6,
+      "FP": 4,
+      "TN": 38,
+      "FN": 2,
+      "precision": 60.0,
+      "recall": 75.0,
+      "f1": 66.7,
+      "false_positive_rate": 9.5
     },
     "Vendor-X": {
       "TP": 5,
@@ -110,6 +110,7 @@
         "management.telnet.enabled": false,
         "logging.syslog_enabled": true,
         "authentication.aaa_enabled": true,
+        "management.session_timeout_seconds": 900,
         "management.ssh.enabled": true
       }
     },
@@ -130,6 +131,7 @@
         "management.telnet.enabled": true,
         "logging.syslog_enabled": true,
         "authentication.aaa_enabled": true,
+        "management.session_timeout_seconds": 900,
         "management.ssh.enabled": true
       }
     },
@@ -150,6 +152,7 @@
         "management.telnet.enabled": false,
         "logging.syslog_enabled": true,
         "authentication.aaa_enabled": true,
+        "management.session_timeout_seconds": 900,
         "management.ssh.enabled": true
       }
     },
@@ -168,6 +171,7 @@
         "management.telnet.enabled": true,
         "logging.syslog_enabled": true,
         "authentication.aaa_enabled": true,
+        "management.session_timeout_seconds": 900,
         "management.ssh.enabled": true
       }
     },
@@ -188,6 +192,7 @@
         "management.telnet.enabled": false,
         "logging.syslog_enabled": false,
         "authentication.aaa_enabled": true,
+        "management.session_timeout_seconds": 900,
         "management.ssh.enabled": true
       }
     },
@@ -208,6 +213,7 @@
         "management.telnet.enabled": false,
         "logging.syslog_enabled": true,
         "authentication.aaa_enabled": false,
+        "management.session_timeout_seconds": 900,
         "management.ssh.enabled": true
       }
     },
@@ -220,15 +226,15 @@
       "expected_findings": [
         "CIS-SSH-001",
         "CIS-AUTH-004",
-        "CIS-TELNET-002",
-        "CIS-LOG-003",
-        "CIS-MGMT-005"
-      ],
-      "actual_findings": [
-        "CIS-SSH-001",
-        "CIS-AUTH-004",
+        "CIS-MGMT-005",
         "CIS-LOG-003",
         "CIS-TELNET-002"
+      ],
+      "actual_findings": [
+        "CIS-TELNET-002",
+        "CIS-SSH-001",
+        "CIS-AUTH-004",
+        "CIS-LOG-003"
       ],
       "extracted_fields": {
         "management.ssh.version": 1,
@@ -242,17 +248,20 @@
       "scenario_id": "CISCO-TIMEOUT-08",
       "vendor": "Cisco",
       "category": "SSH",
-      "error_category": "PARSER_ERROR",
-      "reason": "Missed expected findings: ['CIS-MGMT-005']",
+      "error_category": "MATCH",
+      "reason": "Evaluation matches ground truth",
       "expected_findings": [
         "CIS-MGMT-005"
       ],
-      "actual_findings": [],
+      "actual_findings": [
+        "CIS-MGMT-005"
+      ],
       "extracted_fields": {
         "management.ssh.version": 2,
         "management.telnet.enabled": false,
         "logging.syslog_enabled": true,
         "authentication.aaa_enabled": true,
+        "management.session_timeout_seconds": 999999,
         "management.ssh.enabled": true
       }
     },
@@ -260,17 +269,19 @@
       "scenario_id": "CISCO-NXOS-09",
       "vendor": "Cisco",
       "category": "Compliant",
-      "error_category": "RULE_ERROR",
-      "reason": "False positive findings generated: ['CIS-AUTH-004']",
+      "error_category": "INSUFFICIENT_EVIDENCE_ERROR",
+      "reason": "Missing field in snippet evaluated as FAIL without mandatory policy flag",
       "expected_findings": [],
       "actual_findings": [
-        "CIS-AUTH-004"
+        "CIS-LOG-003"
       ],
       "extracted_fields": {
+        "management.ssh.version": 2,
         "management.telnet.enabled": false,
-        "logging.syslog_enabled": true,
-        "authentication.aaa_enabled": false,
-        "management.ssh.enabled": false
+        "logging.syslog_enabled": false,
+        "authentication.aaa_enabled": true,
+        "management.session_timeout_seconds": 600,
+        "management.ssh.enabled": true
       }
     },
     {
@@ -290,6 +301,7 @@
         "management.telnet.enabled": false,
         "logging.syslog_enabled": true,
         "authentication.aaa_enabled": false,
+        "management.session_timeout_seconds": 900,
         "management.ssh.enabled": true
       }
     },
@@ -310,6 +322,7 @@
         "management.telnet.enabled": true,
         "logging.syslog_enabled": true,
         "authentication.aaa_enabled": true,
+        "management.session_timeout_seconds": 900,
         "management.ssh.enabled": true
       }
     },
@@ -326,6 +339,7 @@
         "management.telnet.enabled": false,
         "logging.syslog_enabled": true,
         "authentication.aaa_enabled": true,
+        "management.session_timeout_seconds": 900,
         "management.ssh.enabled": true
       }
     },
@@ -349,15 +363,17 @@
       "scenario_id": "JUNIPER-TELNET-14",
       "vendor": "Juniper",
       "category": "Telnet",
-      "error_category": "PARSER_ERROR",
-      "reason": "Missed expected findings: ['CIS-TELNET-002']",
+      "error_category": "MATCH",
+      "reason": "Evaluation matches ground truth",
       "expected_findings": [
         "CIS-TELNET-002"
       ],
-      "actual_findings": [],
+      "actual_findings": [
+        "CIS-TELNET-002"
+      ],
       "extracted_fields": {
         "management.ssh.version": 2,
-        "management.telnet.enabled": false,
+        "management.telnet.enabled": true,
         "logging.syslog_enabled": true,
         "authentication.aaa_enabled": false,
         "management.ssh.enabled": true
@@ -408,17 +424,18 @@
       "vendor": "Juniper",
       "category": "Multi-Finding",
       "error_category": "PARSER_ERROR",
-      "reason": "Missed expected findings: ['CIS-SSH-001', 'CIS-TELNET-002']",
+      "reason": "Missed expected findings: ['CIS-SSH-001']",
       "expected_findings": [
+        "CIS-TELNET-002",
         "CIS-SSH-001",
-        "CIS-LOG-003",
-        "CIS-TELNET-002"
+        "CIS-LOG-003"
       ],
       "actual_findings": [
+        "CIS-TELNET-002",
         "CIS-LOG-003"
       ],
       "extracted_fields": {
-        "management.telnet.enabled": false,
+        "management.telnet.enabled": true,
         "logging.syslog_enabled": false,
         "authentication.aaa_enabled": false,
         "management.ssh.enabled": false
@@ -444,16 +461,18 @@
       "scenario_id": "JUNIPER-FP-19",
       "vendor": "Juniper",
       "category": "False-Positive-Candidate",
-      "error_category": "PARSER_ERROR",
-      "reason": "Missed expected findings: ['CIS-TELNET-002']",
+      "error_category": "INSUFFICIENT_EVIDENCE_ERROR",
+      "reason": "Missing field in snippet evaluated as FAIL without mandatory policy flag",
       "expected_findings": [
         "CIS-TELNET-002"
       ],
-      "actual_findings": [],
+      "actual_findings": [
+        "CIS-LOG-003"
+      ],
       "extracted_fields": {
         "management.ssh.version": 2,
-        "management.telnet.enabled": false,
-        "logging.syslog_enabled": true,
+        "management.telnet.enabled": true,
+        "logging.syslog_enabled": false,
         "authentication.aaa_enabled": false,
         "management.ssh.enabled": true
       }
@@ -462,14 +481,16 @@
       "scenario_id": "JUNIPER-EX4300-20",
       "vendor": "Juniper",
       "category": "Compliant",
-      "error_category": "MATCH",
-      "reason": "Evaluation matches ground truth",
+      "error_category": "INSUFFICIENT_EVIDENCE_ERROR",
+      "reason": "Missing field in snippet evaluated as FAIL without mandatory policy flag",
       "expected_findings": [],
-      "actual_findings": [],
+      "actual_findings": [
+        "CIS-LOG-003"
+      ],
       "extracted_fields": {
         "management.ssh.version": 2,
         "management.telnet.enabled": false,
-        "logging.syslog_enabled": true,
+        "logging.syslog_enabled": false,
         "authentication.aaa_enabled": false,
         "management.ssh.enabled": true
       }
@@ -478,14 +499,16 @@
       "scenario_id": "JUNIPER-QFX-21",
       "vendor": "Juniper",
       "category": "Compliant",
-      "error_category": "MATCH",
-      "reason": "Evaluation matches ground truth",
+      "error_category": "INSUFFICIENT_EVIDENCE_ERROR",
+      "reason": "Missing field in snippet evaluated as FAIL without mandatory policy flag",
       "expected_findings": [],
-      "actual_findings": [],
+      "actual_findings": [
+        "CIS-LOG-003"
+      ],
       "extracted_fields": {
         "management.ssh.version": 2,
         "management.telnet.enabled": false,
-        "logging.syslog_enabled": true,
+        "logging.syslog_enabled": false,
         "authentication.aaa_enabled": false,
         "management.ssh.enabled": true
       }
@@ -494,16 +517,19 @@
       "scenario_id": "JUNIPER-REMED-22",
       "vendor": "Juniper",
       "category": "Remediation",
-      "error_category": "PARSER_ERROR",
-      "reason": "Missed expected findings: ['CIS-TELNET-002']",
+      "error_category": "INSUFFICIENT_EVIDENCE_ERROR",
+      "reason": "Missing field in snippet evaluated as FAIL without mandatory policy flag",
       "expected_findings": [
         "CIS-TELNET-002"
       ],
-      "actual_findings": [],
+      "actual_findings": [
+        "CIS-TELNET-002",
+        "CIS-LOG-003"
+      ],
       "extracted_fields": {
         "management.ssh.version": 2,
-        "management.telnet.enabled": false,
-        "logging.syslog_enabled": true,
+        "management.telnet.enabled": true,
+        "logging.syslog_enabled": false,
         "authentication.aaa_enabled": false,
         "management.ssh.enabled": true
       }
@@ -598,13 +624,13 @@
       "error_category": "PARSER_ERROR",
       "reason": "Missed expected findings: ['CIS-MGMT-005']",
       "expected_findings": [
-        "CIS-LOG-003",
         "CIS-TELNET-002",
-        "CIS-MGMT-005"
+        "CIS-MGMT-005",
+        "CIS-LOG-003"
       ],
       "actual_findings": [
-        "CIS-LOG-003",
-        "CIS-TELNET-002"
+        "CIS-TELNET-002",
+        "CIS-LOG-003"
       ],
       "extracted_fields": {
         "management.telnet.enabled": true,

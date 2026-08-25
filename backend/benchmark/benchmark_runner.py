@@ -224,15 +224,15 @@ def run_benchmark_suite() -> BenchmarkRunResult:
     out_dir = os.path.join(os.path.dirname(__file__), "..", "..", "data", "benchmark_results")
     os.makedirs(out_dir, exist_ok=True)
     summary_path = os.path.join(out_dir, "benchmark_latest_summary.json")
-    phase91_path = os.path.join(out_dir, "benchmark_phase9_1.json")
-    phase91_sum_path = os.path.join(out_dir, "benchmark_phase9_1_summary.json")
+    phase10_path = os.path.join(out_dir, "benchmark_phase10.json")
+    phase10_sum_path = os.path.join(out_dir, "benchmark_phase10_summary.json")
 
     json_str = result.model_dump_json(indent=2)
     with open(summary_path, "w", encoding="utf-8") as f:
         f.write(json_str)
-    with open(phase91_path, "w", encoding="utf-8") as f:
+    with open(phase10_path, "w", encoding="utf-8") as f:
         f.write(json_str)
-    with open(phase91_sum_path, "w", encoding="utf-8") as f:
+    with open(phase10_sum_path, "w", encoding="utf-8") as f:
         f.write(json_str)
 
     return result
