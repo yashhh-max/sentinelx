@@ -9,7 +9,9 @@
     "expected_value": 2,
     "severity": "CRITICAL",
     "reference_url": "https://www.cisecurity.org/benchmark/cisco_ios",
-    "remediation_template": "Enforce SSH version 2 and generate strong crypto RSA keys."
+    "remediation_template": "Enforce SSH version 2 and generate strong crypto RSA keys.",
+    "supported_vendors": ["ALL"],
+    "evidence_required": false
   },
   {
     "rule_id": "CIS-TELNET-002",
@@ -21,7 +23,9 @@
     "expected_value": false,
     "severity": "CRITICAL",
     "reference_url": "https://www.cisecurity.org/benchmark/cisco_ios",
-    "remediation_template": "Disable telnet input on transport lines and remove legacy telnet daemon."
+    "remediation_template": "Disable telnet input on transport lines and remove legacy telnet daemon.",
+    "supported_vendors": ["ALL"],
+    "evidence_required": false
   },
   {
     "rule_id": "CIS-LOG-003",
@@ -33,19 +37,23 @@
     "expected_value": true,
     "severity": "HIGH",
     "reference_url": "https://www.cisecurity.org/benchmark/cisco_ios",
-    "remediation_template": "Configure centralized syslog destination server host and enable logging timestamps."
+    "remediation_template": "Configure centralized syslog destination server host and enable logging timestamps.",
+    "supported_vendors": ["ALL"],
+    "evidence_required": false
   },
   {
     "rule_id": "CIS-AUTH-004",
     "framework": "CIS",
     "title": "Ensure AAA Authentication is Enabled",
-    "description": "Authentication, Authorization, and Accounting (AAA) services must be globally active to control administrative access.",
+    "description": "Authentication, Authorization, and Accounting (AAA) services must be globally active to control administrative access on Cisco architectures.",
     "field_path": "authentication.aaa_enabled",
     "operator": "eq",
     "expected_value": true,
     "severity": "HIGH",
     "reference_url": "https://www.cisecurity.org/benchmark/cisco_ios",
-    "remediation_template": "Enable aaa new-model and configure enterprise RADIUS/TACACS+ identity sources."
+    "remediation_template": "Enable aaa new-model and configure enterprise RADIUS/TACACS+ identity sources.",
+    "supported_vendors": ["Cisco"],
+    "evidence_required": false
   },
   {
     "rule_id": "CIS-MGMT-005",
@@ -57,6 +65,8 @@
     "expected_value": 900,
     "severity": "MEDIUM",
     "reference_url": "https://www.cisecurity.org/benchmark/cisco_ios",
-    "remediation_template": "Configure executive session timeout (exec-timeout 15 0) on all VTY lines."
+    "remediation_template": "Configure executive session timeout (exec-timeout 15 0) on all VTY lines.",
+    "supported_vendors": ["Cisco", "Vendor-X"],
+    "evidence_required": false
   }
 ]

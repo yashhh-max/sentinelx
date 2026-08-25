@@ -9,7 +9,9 @@
     "expected_value": 2,
     "severity": "CRITICAL",
     "reference_url": "https://csrc.nist.gov/publications/detail/sp/800-53/rev-5/final",
-    "remediation_template": "Enforce FIPS-compliant SSHv2 and terminate unencrypted remote access endpoints."
+    "remediation_template": "Enforce FIPS-compliant SSHv2 and terminate unencrypted remote access endpoints.",
+    "supported_vendors": ["ALL"],
+    "evidence_required": false
   },
   {
     "rule_id": "NIST-AU-12",
@@ -21,7 +23,9 @@
     "expected_value": true,
     "severity": "HIGH",
     "reference_url": "https://csrc.nist.gov/publications/detail/sp/800-53/rev-5/final",
-    "remediation_template": "Establish reliable TLS/UDP remote syslog stream to central audit aggregator."
+    "remediation_template": "Establish reliable TLS/UDP remote syslog stream to central audit aggregator.",
+    "supported_vendors": ["ALL"],
+    "evidence_required": false
   },
   {
     "rule_id": "NIST-IA-2",
@@ -33,6 +37,8 @@
     "expected_value": true,
     "severity": "HIGH",
     "reference_url": "https://csrc.nist.gov/publications/detail/sp/800-53/rev-5/final",
-    "remediation_template": "Bind centralized AAA/MFA authentication to administrative shell logins."
+    "remediation_template": "Bind centralized AAA/MFA authentication to administrative shell logins.",
+    "supported_vendors": ["Cisco"],
+    "evidence_required": false
   }
 ]

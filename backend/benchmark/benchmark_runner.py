@@ -118,8 +118,8 @@ class SentinelXEngine:
             vendor = "Cisco"
             parsed = self.cisco_parser.parse(cfg)
 
-        # 2. Rule evaluation
-        summary = self.comp_engine.evaluate(parsed, framework="CIS", audit_id=f"sent-{scenario.scenario_id}")
+        # 2. Rule evaluation with vendor scope
+        summary = self.comp_engine.evaluate(parsed, framework="CIS", audit_id=f"sent-{scenario.scenario_id}", vendor=vendor)
         raw_findings = [f.rule_id for f in summary.findings]
 
         # 3. Adversarial Verifier: Filter out False Positives if compensating controls exist!
@@ -224,9 +224,16 @@ def run_benchmark_suite() -> BenchmarkRunResult:
     out_dir = os.path.join(os.path.dirname(__file__), "..", "..", "data", "benchmark_results")
     os.makedirs(out_dir, exist_ok=True)
     summary_path = os.path.join(out_dir, "benchmark_latest_summary.json")
+    phase91_path = os.path.join(out_dir, "benchmark_phase9_1.json")
+    phase91_sum_path = os.path.join(out_dir, "benchmark_phase9_1_summary.json")
 
+    json_str = result.model_dump_json(indent=2)
     with open(summary_path, "w", encoding="utf-8") as f:
-        f.write(result.model_dump_json(indent=2))
+        f.write(json_str)
+    with open(phase91_path, "w", encoding="utf-8") as f:
+        f.write(json_str)
+    with open(phase91_sum_path, "w", encoding="utf-8") as f:
+        f.write(json_str)
 
     return result
 

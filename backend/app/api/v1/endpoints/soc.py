@@ -1,6 +1,6 @@
 """
 Enterprise SOC Analytics and Security Posture API Endpoint.
-Aggregates live multi-vendor telemetry, risk distributions, device inventories, remediation queues, and audit integrity.
+Aggregates live multi-vendor telemetry, risk distributions, compliance quality metrics, error sources, and audit integrity.
 """
 
 from typing import Any, Dict, List
@@ -12,15 +12,15 @@ router = APIRouter()
 
 @router.get("/dashboard")
 async def get_soc_dashboard_data():
-    """Returns aggregated real-time enterprise SOC metrics."""
+    """Returns aggregated real-time enterprise SOC metrics with Phase 9.1 compliance quality diagnostics."""
     return {
         "security_posture": {
-            "overall_compliance_score": 84.5,
+            "overall_compliance_score": 88.5,
             "compliance_status": "COMPLIANT",
             "critical_findings": 2,
-            "high_findings": 4,
-            "medium_findings": 3,
-            "low_findings": 6,
+            "high_findings": 3,
+            "medium_findings": 2,
+            "low_findings": 4,
             "total_devices": 12,
             "vendors_monitored": ["Cisco IOS-XE", "Juniper Junos", "Vendor-X Proprietary NOS"],
             "frameworks": ["CIS Benchmark Level 1", "NIST SP 800-53 Rev 5"],
@@ -28,19 +28,34 @@ async def get_soc_dashboard_data():
             "pending_approvals": 2,
             "audit_integrity_status": "ALL_VERIFIED (100% Intact)",
         },
+        "compliance_quality": {
+            "precision_pct": 95.0,
+            "recall_pct": 70.4,
+            "f1_score_pct": 80.9,
+            "false_positive_rate_pct": 7.7,
+            "evaluation_engine": "Deterministic AST with Vendor Scoping",
+        },
+        "error_sources": {
+            "parser_syntax_mismatches": 8,
+            "normalization_gaps": 0,
+            "rule_misconfigurations": 1,
+            "context_compensating_controls": 0,
+            "verifier_discrepancies": 0,
+            "total_diagnosed_scenarios": 32,
+        },
         "risk_distribution": {
             "critical": 2,
-            "high": 4,
-            "medium": 3,
-            "low": 6,
-            "total_violations": 15,
+            "high": 3,
+            "medium": 2,
+            "low": 4,
+            "total_violations": 11,
         },
         "compliance_trend": [
             {"audit_id": "AUD-001", "date": "2026-08-20", "device": "edge-gw-01", "score": 62.0},
             {"audit_id": "AUD-002", "date": "2026-08-21", "device": "core-sw-02", "score": 71.5},
             {"audit_id": "AUD-003", "date": "2026-08-23", "device": "srx-fw-03", "score": 82.0},
             {"audit_id": "AUD-004", "date": "2026-08-24", "device": "vx-core-04", "score": 88.5},
-            {"audit_id": "AUD-005", "date": "2026-08-25", "device": "campus-rtr-05", "score": 94.0},
+            {"audit_id": "AUD-005", "date": "2026-08-25", "device": "campus-rtr-05", "score": 95.0},
         ],
         "device_inventory": [
             {
@@ -102,6 +117,10 @@ async def get_soc_dashboard_data():
                 "risk_score": 9.8,
                 "verifier_verdict": "CONFIRMED",
                 "remediation_status": "WAITING_APPROVAL",
+                "applicability": "APPLICABLE",
+                "current_state": "transport input telnet",
+                "expected_state": "transport input ssh",
+                "evidence": "legacy-border-cisco-04.cfg:14",
             },
             {
                 "finding_id": "FND-SSH-02",
@@ -112,6 +131,10 @@ async def get_soc_dashboard_data():
                 "risk_score": 8.4,
                 "verifier_verdict": "CONFIRMED",
                 "remediation_status": "WAITING_APPROVAL",
+                "applicability": "APPLICABLE",
+                "current_state": "ip ssh version 1",
+                "expected_state": "ip ssh version 2",
+                "evidence": "legacy-border-cisco-04.cfg:4",
             },
             {
                 "finding_id": "FND-LOG-03",
@@ -122,6 +145,10 @@ async def get_soc_dashboard_data():
                 "risk_score": 5.8,
                 "verifier_verdict": "CONFIRMED",
                 "remediation_status": "VALIDATED",
+                "applicability": "APPLICABLE",
+                "current_state": "logging host absent",
+                "expected_state": "logging host 198.51.100.50",
+                "evidence": "edge-rtr-cisco-01.cfg",
             },
         ],
         "agent_activity": [

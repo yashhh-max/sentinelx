@@ -1,0 +1,681 @@
+{
+  "total_scenarios_evaluated": 32,
+  "error_distribution": {
+    "MATCH": 23,
+    "PARSER_ERROR": 8,
+    "RULE_ERROR": 1
+  },
+  "normalization_diagnostics": {
+    "expected_fields_total": 69,
+    "extracted_fields_total": 64,
+    "exact_matches_total": 60,
+    "normalization_coverage_pct": 92.8,
+    "normalization_exact_match_accuracy_pct": 87.0
+  },
+  "per_rule_metrics": {
+    "CIS-SSH-001": {
+      "TP": 3,
+      "FP": 0,
+      "TN": 28,
+      "FN": 1,
+      "precision": 100.0,
+      "recall": 75.0,
+      "f1": 85.7,
+      "false_positive_rate": 0.0
+    },
+    "CIS-TELNET-002": {
+      "TP": 6,
+      "FP": 0,
+      "TN": 21,
+      "FN": 5,
+      "precision": 100.0,
+      "recall": 54.5,
+      "f1": 70.6,
+      "false_positive_rate": 0.0
+    },
+    "CIS-LOG-003": {
+      "TP": 6,
+      "FP": 0,
+      "TN": 26,
+      "FN": 0,
+      "precision": 100.0,
+      "recall": 100.0,
+      "f1": 100.0,
+      "false_positive_rate": 0.0
+    },
+    "CIS-AUTH-004": {
+      "TP": 3,
+      "FP": 1,
+      "TN": 28,
+      "FN": 0,
+      "precision": 75.0,
+      "recall": 100.0,
+      "f1": 85.7,
+      "false_positive_rate": 3.4
+    },
+    "CIS-MGMT-005": {
+      "TP": 0,
+      "FP": 0,
+      "TN": 29,
+      "FN": 3,
+      "precision": 100.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "false_positive_rate": 0.0
+    }
+  },
+  "per_vendor_metrics": {
+    "Cisco": {
+      "TP": 10,
+      "FP": 1,
+      "TN": 46,
+      "FN": 3,
+      "precision": 90.9,
+      "recall": 76.9,
+      "f1": 83.3,
+      "false_positive_rate": 2.1
+    },
+    "Juniper": {
+      "TP": 3,
+      "FP": 0,
+      "TN": 42,
+      "FN": 5,
+      "precision": 100.0,
+      "recall": 37.5,
+      "f1": 54.5,
+      "false_positive_rate": 0.0
+    },
+    "Vendor-X": {
+      "TP": 5,
+      "FP": 0,
+      "TN": 44,
+      "FN": 1,
+      "precision": 100.0,
+      "recall": 83.3,
+      "f1": 90.9,
+      "false_positive_rate": 0.0
+    }
+  },
+  "per_scenario_diagnostics": [
+    {
+      "scenario_id": "CISCO-COMPLIANT-01",
+      "vendor": "Cisco",
+      "category": "Compliant",
+      "error_category": "MATCH",
+      "reason": "Evaluation matches ground truth",
+      "expected_findings": [],
+      "actual_findings": [],
+      "extracted_fields": {
+        "management.ssh.version": 2,
+        "management.telnet.enabled": false,
+        "logging.syslog_enabled": true,
+        "authentication.aaa_enabled": true,
+        "management.ssh.enabled": true
+      }
+    },
+    {
+      "scenario_id": "CISCO-TELNET-02",
+      "vendor": "Cisco",
+      "category": "Telnet",
+      "error_category": "MATCH",
+      "reason": "Evaluation matches ground truth",
+      "expected_findings": [
+        "CIS-TELNET-002"
+      ],
+      "actual_findings": [
+        "CIS-TELNET-002"
+      ],
+      "extracted_fields": {
+        "management.ssh.version": 2,
+        "management.telnet.enabled": true,
+        "logging.syslog_enabled": true,
+        "authentication.aaa_enabled": true,
+        "management.ssh.enabled": true
+      }
+    },
+    {
+      "scenario_id": "CISCO-SSH-03",
+      "vendor": "Cisco",
+      "category": "SSH",
+      "error_category": "MATCH",
+      "reason": "Evaluation matches ground truth",
+      "expected_findings": [
+        "CIS-SSH-001"
+      ],
+      "actual_findings": [
+        "CIS-SSH-001"
+      ],
+      "extracted_fields": {
+        "management.ssh.version": 1,
+        "management.telnet.enabled": false,
+        "logging.syslog_enabled": true,
+        "authentication.aaa_enabled": true,
+        "management.ssh.enabled": true
+      }
+    },
+    {
+      "scenario_id": "CISCO-FP-TELNET-04",
+      "vendor": "Cisco",
+      "category": "False-Positive-Candidate",
+      "error_category": "PARSER_ERROR",
+      "reason": "Missed expected findings: ['CIS-TELNET-002']",
+      "expected_findings": [
+        "CIS-TELNET-002"
+      ],
+      "actual_findings": [],
+      "extracted_fields": {
+        "management.ssh.version": 2,
+        "management.telnet.enabled": true,
+        "logging.syslog_enabled": true,
+        "authentication.aaa_enabled": true,
+        "management.ssh.enabled": true
+      }
+    },
+    {
+      "scenario_id": "CISCO-LOG-05",
+      "vendor": "Cisco",
+      "category": "Logging",
+      "error_category": "MATCH",
+      "reason": "Evaluation matches ground truth",
+      "expected_findings": [
+        "CIS-LOG-003"
+      ],
+      "actual_findings": [
+        "CIS-LOG-003"
+      ],
+      "extracted_fields": {
+        "management.ssh.version": 2,
+        "management.telnet.enabled": false,
+        "logging.syslog_enabled": false,
+        "authentication.aaa_enabled": true,
+        "management.ssh.enabled": true
+      }
+    },
+    {
+      "scenario_id": "CISCO-AAA-06",
+      "vendor": "Cisco",
+      "category": "AAA",
+      "error_category": "MATCH",
+      "reason": "Evaluation matches ground truth",
+      "expected_findings": [
+        "CIS-AUTH-004"
+      ],
+      "actual_findings": [
+        "CIS-AUTH-004"
+      ],
+      "extracted_fields": {
+        "management.ssh.version": 2,
+        "management.telnet.enabled": false,
+        "logging.syslog_enabled": true,
+        "authentication.aaa_enabled": false,
+        "management.ssh.enabled": true
+      }
+    },
+    {
+      "scenario_id": "CISCO-MULTI-07",
+      "vendor": "Cisco",
+      "category": "Multi-Finding",
+      "error_category": "PARSER_ERROR",
+      "reason": "Missed expected findings: ['CIS-MGMT-005']",
+      "expected_findings": [
+        "CIS-SSH-001",
+        "CIS-AUTH-004",
+        "CIS-TELNET-002",
+        "CIS-LOG-003",
+        "CIS-MGMT-005"
+      ],
+      "actual_findings": [
+        "CIS-SSH-001",
+        "CIS-AUTH-004",
+        "CIS-LOG-003",
+        "CIS-TELNET-002"
+      ],
+      "extracted_fields": {
+        "management.ssh.version": 1,
+        "management.telnet.enabled": true,
+        "logging.syslog_enabled": false,
+        "authentication.aaa_enabled": false,
+        "management.ssh.enabled": true
+      }
+    },
+    {
+      "scenario_id": "CISCO-TIMEOUT-08",
+      "vendor": "Cisco",
+      "category": "SSH",
+      "error_category": "PARSER_ERROR",
+      "reason": "Missed expected findings: ['CIS-MGMT-005']",
+      "expected_findings": [
+        "CIS-MGMT-005"
+      ],
+      "actual_findings": [],
+      "extracted_fields": {
+        "management.ssh.version": 2,
+        "management.telnet.enabled": false,
+        "logging.syslog_enabled": true,
+        "authentication.aaa_enabled": true,
+        "management.ssh.enabled": true
+      }
+    },
+    {
+      "scenario_id": "CISCO-NXOS-09",
+      "vendor": "Cisco",
+      "category": "Compliant",
+      "error_category": "RULE_ERROR",
+      "reason": "False positive findings generated: ['CIS-AUTH-004']",
+      "expected_findings": [],
+      "actual_findings": [
+        "CIS-AUTH-004"
+      ],
+      "extracted_fields": {
+        "management.telnet.enabled": false,
+        "logging.syslog_enabled": true,
+        "authentication.aaa_enabled": false,
+        "management.ssh.enabled": false
+      }
+    },
+    {
+      "scenario_id": "CISCO-AUTH-10",
+      "vendor": "Cisco",
+      "category": "AAA",
+      "error_category": "MATCH",
+      "reason": "Evaluation matches ground truth",
+      "expected_findings": [
+        "CIS-AUTH-004"
+      ],
+      "actual_findings": [
+        "CIS-AUTH-004"
+      ],
+      "extracted_fields": {
+        "management.ssh.version": 2,
+        "management.telnet.enabled": false,
+        "logging.syslog_enabled": true,
+        "authentication.aaa_enabled": false,
+        "management.ssh.enabled": true
+      }
+    },
+    {
+      "scenario_id": "CISCO-REMED-11",
+      "vendor": "Cisco",
+      "category": "Remediation",
+      "error_category": "MATCH",
+      "reason": "Evaluation matches ground truth",
+      "expected_findings": [
+        "CIS-TELNET-002"
+      ],
+      "actual_findings": [
+        "CIS-TELNET-002"
+      ],
+      "extracted_fields": {
+        "management.ssh.version": 2,
+        "management.telnet.enabled": true,
+        "logging.syslog_enabled": true,
+        "authentication.aaa_enabled": true,
+        "management.ssh.enabled": true
+      }
+    },
+    {
+      "scenario_id": "CISCO-CLEAN-12",
+      "vendor": "Cisco",
+      "category": "Compliant",
+      "error_category": "MATCH",
+      "reason": "Evaluation matches ground truth",
+      "expected_findings": [],
+      "actual_findings": [],
+      "extracted_fields": {
+        "management.ssh.version": 2,
+        "management.telnet.enabled": false,
+        "logging.syslog_enabled": true,
+        "authentication.aaa_enabled": true,
+        "management.ssh.enabled": true
+      }
+    },
+    {
+      "scenario_id": "JUNIPER-COMPLIANT-13",
+      "vendor": "Juniper",
+      "category": "Compliant",
+      "error_category": "MATCH",
+      "reason": "Evaluation matches ground truth",
+      "expected_findings": [],
+      "actual_findings": [],
+      "extracted_fields": {
+        "management.ssh.version": 2,
+        "management.telnet.enabled": false,
+        "logging.syslog_enabled": true,
+        "authentication.aaa_enabled": false,
+        "management.ssh.enabled": true
+      }
+    },
+    {
+      "scenario_id": "JUNIPER-TELNET-14",
+      "vendor": "Juniper",
+      "category": "Telnet",
+      "error_category": "PARSER_ERROR",
+      "reason": "Missed expected findings: ['CIS-TELNET-002']",
+      "expected_findings": [
+        "CIS-TELNET-002"
+      ],
+      "actual_findings": [],
+      "extracted_fields": {
+        "management.ssh.version": 2,
+        "management.telnet.enabled": false,
+        "logging.syslog_enabled": true,
+        "authentication.aaa_enabled": false,
+        "management.ssh.enabled": true
+      }
+    },
+    {
+      "scenario_id": "JUNIPER-LOG-15",
+      "vendor": "Juniper",
+      "category": "Logging",
+      "error_category": "MATCH",
+      "reason": "Evaluation matches ground truth",
+      "expected_findings": [
+        "CIS-LOG-003"
+      ],
+      "actual_findings": [
+        "CIS-LOG-003"
+      ],
+      "extracted_fields": {
+        "management.ssh.version": 2,
+        "management.telnet.enabled": false,
+        "logging.syslog_enabled": false,
+        "authentication.aaa_enabled": false,
+        "management.ssh.enabled": true
+      }
+    },
+    {
+      "scenario_id": "JUNIPER-SSH-16",
+      "vendor": "Juniper",
+      "category": "SSH",
+      "error_category": "MATCH",
+      "reason": "Evaluation matches ground truth",
+      "expected_findings": [
+        "CIS-SSH-001"
+      ],
+      "actual_findings": [
+        "CIS-SSH-001"
+      ],
+      "extracted_fields": {
+        "management.ssh.version": 1,
+        "management.telnet.enabled": false,
+        "logging.syslog_enabled": true,
+        "authentication.aaa_enabled": false,
+        "management.ssh.enabled": true
+      }
+    },
+    {
+      "scenario_id": "JUNIPER-MULTI-17",
+      "vendor": "Juniper",
+      "category": "Multi-Finding",
+      "error_category": "PARSER_ERROR",
+      "reason": "Missed expected findings: ['CIS-SSH-001', 'CIS-TELNET-002']",
+      "expected_findings": [
+        "CIS-SSH-001",
+        "CIS-LOG-003",
+        "CIS-TELNET-002"
+      ],
+      "actual_findings": [
+        "CIS-LOG-003"
+      ],
+      "extracted_fields": {
+        "management.telnet.enabled": false,
+        "logging.syslog_enabled": false,
+        "authentication.aaa_enabled": false,
+        "management.ssh.enabled": false
+      }
+    },
+    {
+      "scenario_id": "JUNIPER-MX960-18",
+      "vendor": "Juniper",
+      "category": "Compliant",
+      "error_category": "MATCH",
+      "reason": "Evaluation matches ground truth",
+      "expected_findings": [],
+      "actual_findings": [],
+      "extracted_fields": {
+        "management.ssh.version": 2,
+        "management.telnet.enabled": false,
+        "logging.syslog_enabled": true,
+        "authentication.aaa_enabled": false,
+        "management.ssh.enabled": true
+      }
+    },
+    {
+      "scenario_id": "JUNIPER-FP-19",
+      "vendor": "Juniper",
+      "category": "False-Positive-Candidate",
+      "error_category": "PARSER_ERROR",
+      "reason": "Missed expected findings: ['CIS-TELNET-002']",
+      "expected_findings": [
+        "CIS-TELNET-002"
+      ],
+      "actual_findings": [],
+      "extracted_fields": {
+        "management.ssh.version": 2,
+        "management.telnet.enabled": false,
+        "logging.syslog_enabled": true,
+        "authentication.aaa_enabled": false,
+        "management.ssh.enabled": true
+      }
+    },
+    {
+      "scenario_id": "JUNIPER-EX4300-20",
+      "vendor": "Juniper",
+      "category": "Compliant",
+      "error_category": "MATCH",
+      "reason": "Evaluation matches ground truth",
+      "expected_findings": [],
+      "actual_findings": [],
+      "extracted_fields": {
+        "management.ssh.version": 2,
+        "management.telnet.enabled": false,
+        "logging.syslog_enabled": true,
+        "authentication.aaa_enabled": false,
+        "management.ssh.enabled": true
+      }
+    },
+    {
+      "scenario_id": "JUNIPER-QFX-21",
+      "vendor": "Juniper",
+      "category": "Compliant",
+      "error_category": "MATCH",
+      "reason": "Evaluation matches ground truth",
+      "expected_findings": [],
+      "actual_findings": [],
+      "extracted_fields": {
+        "management.ssh.version": 2,
+        "management.telnet.enabled": false,
+        "logging.syslog_enabled": true,
+        "authentication.aaa_enabled": false,
+        "management.ssh.enabled": true
+      }
+    },
+    {
+      "scenario_id": "JUNIPER-REMED-22",
+      "vendor": "Juniper",
+      "category": "Remediation",
+      "error_category": "PARSER_ERROR",
+      "reason": "Missed expected findings: ['CIS-TELNET-002']",
+      "expected_findings": [
+        "CIS-TELNET-002"
+      ],
+      "actual_findings": [],
+      "extracted_fields": {
+        "management.ssh.version": 2,
+        "management.telnet.enabled": false,
+        "logging.syslog_enabled": true,
+        "authentication.aaa_enabled": false,
+        "management.ssh.enabled": true
+      }
+    },
+    {
+      "scenario_id": "VENDORX-UNSEEN-23",
+      "vendor": "Vendor-X",
+      "category": "Unknown-Syntax",
+      "error_category": "MATCH",
+      "reason": "Evaluation matches ground truth",
+      "expected_findings": [],
+      "actual_findings": [],
+      "extracted_fields": {
+        "management.telnet.enabled": false,
+        "logging.syslog_enabled": true,
+        "authentication.aaa_enabled": false,
+        "management.ssh.enabled": true
+      }
+    },
+    {
+      "scenario_id": "VENDORX-REUSE-24",
+      "vendor": "Vendor-X",
+      "category": "Unknown-Syntax",
+      "error_category": "MATCH",
+      "reason": "Evaluation matches ground truth",
+      "expected_findings": [],
+      "actual_findings": [],
+      "extracted_fields": {
+        "management.telnet.enabled": false,
+        "logging.syslog_enabled": true,
+        "authentication.aaa_enabled": false,
+        "management.ssh.enabled": true
+      }
+    },
+    {
+      "scenario_id": "VENDORX-TELNET-25",
+      "vendor": "Vendor-X",
+      "category": "Telnet",
+      "error_category": "MATCH",
+      "reason": "Evaluation matches ground truth",
+      "expected_findings": [
+        "CIS-TELNET-002"
+      ],
+      "actual_findings": [
+        "CIS-TELNET-002"
+      ],
+      "extracted_fields": {
+        "management.telnet.enabled": true,
+        "logging.syslog_enabled": true,
+        "authentication.aaa_enabled": false,
+        "management.ssh.enabled": true
+      }
+    },
+    {
+      "scenario_id": "VENDORX-COMPLIANT-26",
+      "vendor": "Vendor-X",
+      "category": "Compliant",
+      "error_category": "MATCH",
+      "reason": "Evaluation matches ground truth",
+      "expected_findings": [],
+      "actual_findings": [],
+      "extracted_fields": {
+        "management.telnet.enabled": false,
+        "logging.syslog_enabled": true,
+        "authentication.aaa_enabled": false,
+        "management.ssh.enabled": true
+      }
+    },
+    {
+      "scenario_id": "VENDORX-LOG-27",
+      "vendor": "Vendor-X",
+      "category": "Logging",
+      "error_category": "MATCH",
+      "reason": "Evaluation matches ground truth",
+      "expected_findings": [
+        "CIS-LOG-003"
+      ],
+      "actual_findings": [
+        "CIS-LOG-003"
+      ],
+      "extracted_fields": {
+        "management.telnet.enabled": false,
+        "logging.syslog_enabled": false,
+        "authentication.aaa_enabled": false,
+        "management.ssh.enabled": true
+      }
+    },
+    {
+      "scenario_id": "VENDORX-MULTI-28",
+      "vendor": "Vendor-X",
+      "category": "Multi-Finding",
+      "error_category": "PARSER_ERROR",
+      "reason": "Missed expected findings: ['CIS-MGMT-005']",
+      "expected_findings": [
+        "CIS-LOG-003",
+        "CIS-TELNET-002",
+        "CIS-MGMT-005"
+      ],
+      "actual_findings": [
+        "CIS-LOG-003",
+        "CIS-TELNET-002"
+      ],
+      "extracted_fields": {
+        "management.telnet.enabled": true,
+        "logging.syslog_enabled": false,
+        "authentication.aaa_enabled": false,
+        "management.ssh.enabled": false
+      }
+    },
+    {
+      "scenario_id": "VENDORX-ACC-29",
+      "vendor": "Vendor-X",
+      "category": "Compliant",
+      "error_category": "MATCH",
+      "reason": "Evaluation matches ground truth",
+      "expected_findings": [],
+      "actual_findings": [],
+      "extracted_fields": {
+        "management.telnet.enabled": false,
+        "logging.syslog_enabled": true,
+        "authentication.aaa_enabled": false,
+        "management.ssh.enabled": true
+      }
+    },
+    {
+      "scenario_id": "VENDORX-FW-30",
+      "vendor": "Vendor-X",
+      "category": "Compliant",
+      "error_category": "MATCH",
+      "reason": "Evaluation matches ground truth",
+      "expected_findings": [],
+      "actual_findings": [],
+      "extracted_fields": {
+        "management.telnet.enabled": false,
+        "logging.syslog_enabled": true,
+        "authentication.aaa_enabled": false,
+        "management.ssh.enabled": true
+      }
+    },
+    {
+      "scenario_id": "VENDORX-REMED-31",
+      "vendor": "Vendor-X",
+      "category": "Remediation",
+      "error_category": "MATCH",
+      "reason": "Evaluation matches ground truth",
+      "expected_findings": [
+        "CIS-TELNET-002"
+      ],
+      "actual_findings": [
+        "CIS-TELNET-002"
+      ],
+      "extracted_fields": {
+        "management.telnet.enabled": true,
+        "logging.syslog_enabled": true,
+        "authentication.aaa_enabled": false,
+        "management.ssh.enabled": true
+      }
+    },
+    {
+      "scenario_id": "VENDORX-CAMPUS-32",
+      "vendor": "Vendor-X",
+      "category": "Compliant",
+      "error_category": "MATCH",
+      "reason": "Evaluation matches ground truth",
+      "expected_findings": [],
+      "actual_findings": [],
+      "extracted_fields": {
+        "management.telnet.enabled": false,
+        "logging.syslog_enabled": true,
+        "authentication.aaa_enabled": false,
+        "management.ssh.enabled": true
+      }
+    }
+  ]
+}
