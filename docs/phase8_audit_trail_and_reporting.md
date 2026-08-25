@@ -1,53 +1,85 @@
 # SentinelX — Phase 8: Tamper-Evident Audit Trails & Executive Reporting
-**SIH 2026 — Problem Statement ID**: SIH26155 (NTRO)
+**SIH 2026 — Problem Statement ID**: SIH26155 (NTRO - National Technical Research Organisation)
 
 ---
 
-## 1. Overview & Blockchain Theme Fulfillment
-Phase 8 fulfills the **Cybersecurity / Blockchain** theme of SIH26155:
-- **`AuditTrailService`**: Every step in the autonomous multi-agent pipeline is sealed into a tamper-evident cryptographic block:
-  $$\text{Block Hash} = \text{SHA-256}\left(\text{Previous Hash} + \text{Stage Payload Hash} + \text{Timestamp} + \text{Agent Sig}\right)$$
-- **Zero-Tampering Verification**: `GET /api/v1/audits/{audit_id}/verify-chain` recomputes the entire cryptographic chain from genesis to tip to prove zero post-audit tampering.
-- **`ReportingAgent`**: Synthesizes 4 multi-tier compliance deliverables:
-  1. **Executive CISO Summary**: High-level risk score, posture status, and strategic recommendations.
-  2. **Technical Audit Report**: Line-level evidence references, adversarial verification verdicts, and CIS remediation playbooks.
-  3. **CSV Export**: Tabular findings matrix for ticketing systems and spreadsheets.
-  4. **JSON Archive**: Canonical structured audit archive.
+## 1. Purpose & Blockchain Positioning
+In national security and defense environments, audit non-repudiation is paramount. Phase 8 implements SentinelX's **Blockchain-ready tamper-evident evidence architecture**:
+- **Honest Positioning**: This implementation provides a local cryptographic hash-chain ledger (`LocalHashLedger`) with consecutive SHA-256 blocks that can feed into enterprise DLTs (such as Hyperledger Fabric). Sensitive network configurations are never stored directly on-chain; only cryptographically canonicalized payload hashes and agent identity signatures are sealed.
+- **Goal**: Full non-repudiation and automated CISO/Executive deliverable generation (PDF, CSV, JSON, Markdown).
 
 ---
 
-## 2. Cryptographic Block Structure & Chain Flow
+## 2. Hash Chain Architecture & Canonicalization
 
+### Hash Formula:
+$$\text{Block Hash} = \text{SHA-256}\left(\text{Previous Hash} : \text{Payload Hash} : \text{Timestamp} : \text{Agent Name} : \text{Agent Version}\right)$$
+
+### Canonicalization Algorithm:
+To guarantee deterministic cryptographic reproducibility across distributed systems:
+1. **Sorted Keys**: Dictionary keys are sorted alphabetically recursively.
+2. **Stable Separators**: Compact formatting without whitespace variation (`separators=(",", ":")`).
+3. **UTF-8 Encoding**: Character stream is normalized into standard UTF-8 bytes.
+4. **Normalized UTC Timestamps**: ISO-8601 UTC representation (`YYYY-MM-DDTHH:MM:SS.mmmmmm+00:00`).
+
+---
+
+## 3. Cryptographic Block Model (`AuditTrailBlock`)
+
+```json
+{
+  "sequence_number": 5,
+  "event_type": "COMPLIANCE_EVALUATED",
+  "timestamp": "2026-08-25T16:00:00Z",
+  "agent_name": "ComplianceAgent",
+  "agent_version": "v1.0.0",
+  "payload_hash": "3c7f2a90e4b2d1...",
+  "previous_hash": "9e1a8c44f2b1d3...",
+  "block_hash": "a8f9c0e2b1d4e5...",
+  "metadata": {
+    "score": 20.0,
+    "failed_rules": 4,
+    "framework": "CIS"
+  },
+  "signature_status": "VALID"
+}
 ```
-[Genesis Block #1]
-  Stage: IngestionAgent
-  Hash: 8f4e2b19...
-        │
-        ▼
-[Execution Block #2]
-  Stage: VendorIdentificationAgent
-  Prev: 8f4e2b19...
-  Hash: 4a9c1e72...
-        │
-        ▼
-[Execution Block #3]
-  Stage: ConfigParser
-  Prev: 4a9c1e72...
-  Hash: 6b3f0d11...
-        │
-        ▼
-[Execution Block #4-7: Normalization, Compliance, Risk, Verifier]
-        │
-        ▼
-[Tip Block #8]
-  Stage: RemediationAgent
-  Prev: 5f2c4a33...
-  Hash: 7e9b0c22...
+
+---
+
+## 4. Chain Verification & Tamper Detection Algorithm
+The `verify_chain(audit_id)` service evaluates:
+1. **Monotonic Sequence**: No gaps, no duplicate sequence numbers ($1, 2, \dots, N$).
+2. **Cryptographic Linkage**: `block[i].previous_hash == block[i-1].block_hash` for all $i \ge 1$.
+3. **Payload Integrity**: Recomputed canonical hash of `block.metadata` equals `block.payload_hash`.
+4. **Signature Correctness**: Recomputed block hash matches `block.block_hash`.
+
+If an attacker modifies a historical audit block (e.g. changing Block #5 findings):
+```json
+{
+  "valid": false,
+  "first_invalid_block": 5,
+  "errors": [
+    "Payload hash mismatch on block 5: metadata content has been altered",
+    "Previous hash mismatch on block 6: link broken from preceding block"
+  ]
+}
 ```
 
 ---
 
-## 3. Verification & Test Metrics
-- **Pytest Suite**: **53 / 53 tests passed** (100% pass rate).
-- **Next.js Production Build**: **Compiled successfully** with zero type or lint errors.
-- **Tamper Detection Verified**: Deliberate payload modification on Block #2 is immediately identified and flagged by `verify_chain()`.
+## 5. Multi-Tier Reporting Deliverables
+
+| Deliverable | Format | Target Audience | Key Contents |
+| :--- | :--- | :--- | :--- |
+| **Executive Summary** | PDF & Markdown | CISO, Board, Leadership | Compliance Score %, Critical Risk Drivers, Strategic Action Plan, Audit Seal |
+| **Technical Audit Log** | PDF & Markdown | SecOps Engineers | 1:1 Line Evidence, AST Slices, Adversarial Verifier Verdicts, CLI Remediation |
+| **Findings Matrix** | CSV Spreadsheet | Enterprise Ticketing (Jira/ServiceNow) | Structured Columns with Escaping and Evidence References |
+| **Canonical Archive** | JSON | SIEM / Security Data Lake | Full Normalized Audit Schema with Cryptographic Hashes |
+
+---
+
+## 6. Verification & Test Metrics
+- **Pytest Suite**: **52 / 52 tests passed** (`python -m pytest backend/tests -v` in **1.19s**).
+- **Next.js Production Build**: **Passed** with zero errors.
+- **8-Block Tamper Lifecycle**: Verified creation $\to$ pass $\to$ historical mutation $\to$ fail $\to$ restore $\to$ pass.

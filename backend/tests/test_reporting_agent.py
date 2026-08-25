@@ -44,11 +44,12 @@ async def test_reporting_agent_deliverables_generation():
     tech_rep = data["technical_report"]
 
     # Verify Executive Summary
-    assert exec_rep["compliance_score_pct"] == 20.0
-    assert "NON-COMPLIANT" in exec_rep["posture_status"]
+    assert exec_rep["overall_compliance_score"] == 20.0
+    assert exec_rep["critical_findings"] == 1
+    assert "VERIFIED" in exec_rep["audit_integrity"]
     assert "CIS-TELNET-002" in exec_rep["executive_summary_markdown"]
 
     # Verify Technical Report & CSV Export
-    assert "Audit_ID,Rule_ID,Severity" in tech_rep["csv_export_content"]
+    assert "Audit ID,Device,Vendor,Framework" in tech_rep["csv_export_content"]
     assert "CIS-TELNET-002" in tech_rep["csv_export_content"]
-    assert tech_rep["json_export_dict"]["compliance_score_pct"] == 20.0
+    assert tech_rep["json_export_dict"]["audit_metadata"]["compliance_score_pct"] == 20.0
