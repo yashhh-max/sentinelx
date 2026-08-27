@@ -224,17 +224,17 @@
       "error_category": "PARSER_ERROR",
       "reason": "Missed expected findings: ['CIS-MGMT-005']",
       "expected_findings": [
-        "CIS-TELNET-002",
         "CIS-LOG-003",
         "CIS-AUTH-004",
-        "CIS-MGMT-005",
-        "CIS-SSH-001"
+        "CIS-TELNET-002",
+        "CIS-SSH-001",
+        "CIS-MGMT-005"
       ],
       "actual_findings": [
-        "CIS-AUTH-004",
         "CIS-TELNET-002",
-        "CIS-LOG-003",
-        "CIS-SSH-001"
+        "CIS-SSH-001",
+        "CIS-AUTH-004",
+        "CIS-LOG-003"
       ],
       "extracted_fields": {
         "management.ssh.version": 1,
@@ -427,8 +427,8 @@
       "reason": "Missed expected findings: ['CIS-SSH-001']",
       "expected_findings": [
         "CIS-TELNET-002",
-        "CIS-LOG-003",
-        "CIS-SSH-001"
+        "CIS-SSH-001",
+        "CIS-LOG-003"
       ],
       "actual_findings": [
         "CIS-TELNET-002",
