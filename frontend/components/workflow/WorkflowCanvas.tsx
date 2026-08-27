@@ -359,17 +359,17 @@ export const WorkflowCanvas: React.FC<WorkflowCanvasProps> = ({ initialGraph }) 
   };
 
   return (
-    <div className="relative w-full h-[calc(100vh-4rem)] flex flex-col bg-soc-bg overflow-hidden font-sans">
+    <div className="relative w-full h-[calc(100vh-4rem)] flex flex-col bg-mc-bg overflow-hidden font-body">
       {/* Fallback Banner if SSE is disconnected */}
       {!isSseConnected && (
-        <div className="bg-amber-950/90 border-b border-amber-800 px-6 py-2 flex items-center justify-between text-xs text-amber-200 z-30">
+        <div className="bg-mc-panel border-b border-mc-border px-6 py-2 flex items-center justify-between text-xs text-mc-muted z-30">
           <div className="flex items-center space-x-2">
-            <AlertCircle className="w-4 h-4 text-amber-400" />
+            <AlertCircle className="w-4 h-4 text-mc-accent" />
             <span>Live execution stream unavailable. Demo replay mode is available.</span>
           </div>
           <Link
             href="/replay"
-            className="px-3 py-1 bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold rounded font-mono text-xs flex items-center space-x-1.5 transition-colors shadow"
+            className="px-3 py-1 bg-mc-accent hover:bg-mc-accent2 text-mc-text font-display tracking-widest text-xs rounded-sm flex items-center space-x-1.5 transition-colors shadow uppercase"
           >
             <PlaySquare className="w-3.5 h-3.5" />
             <span>Open Demo Replay</span>
@@ -378,82 +378,48 @@ export const WorkflowCanvas: React.FC<WorkflowCanvasProps> = ({ initialGraph }) 
       )}
 
       {/* Collapsible Configuration Ingestion Header Bar */}
-      <div className="border-b border-soc-border bg-soc-panel/95 z-20 transition-all">
+      <div className="border-b border-mc-border bg-mc-panel z-20 transition-all">
         <div className="px-6 py-2.5 flex items-center justify-between">
           <div className="flex items-center space-x-4">
             <div className="flex items-center space-x-2">
-              <UploadCloud className="w-4 h-4 text-cyan-400" />
-              <span className="text-xs font-mono font-bold text-white uppercase tracking-wider">
-                Audit & Benchmark Controller
+              <UploadCloud className="w-4 h-4 text-mc-accent" />
+              <span className="text-xs font-display tracking-[0.12em] text-mc-text uppercase">
+                Audit &amp; Benchmark Controller
               </span>
             </div>
 
-            {/* View Switcher Tabs */}
-            <div className="flex items-center space-x-1 bg-slate-900 p-0.5 rounded-lg border border-slate-800 text-xs font-mono">
-              <button
-                onClick={() => setActiveTab("graph")}
-                className={`px-3 py-1 rounded text-xs font-semibold transition-colors ${
-                  activeTab === "graph"
-                    ? "bg-cyan-500 text-slate-950 font-bold"
-                    : "text-slate-400 hover:text-white"
-                }`}
-              >
-                Visual Graph
-              </button>
-              <button
-                onClick={() => setActiveTab("findings")}
-                className={`px-3 py-1 rounded text-xs font-semibold transition-colors flex items-center space-x-1.5 ${
-                  activeTab === "findings"
-                    ? "bg-cyan-500 text-slate-950 font-bold"
-                    : "text-slate-400 hover:text-white"
-                }`}
-              >
-                <span>Findings</span>
-                {auditResult && (
-                  <span className="px-1.5 py-0.2 rounded-full bg-slate-950 text-[10px] text-cyan-300 font-mono">
-                    {auditResult.findings.length}
-                  </span>
-                )}
-              </button>
-              <button
-                onClick={() => setActiveTab("remediation")}
-                className={`px-3 py-1 rounded text-xs font-semibold transition-colors flex items-center space-x-1.5 ${
-                  activeTab === "remediation"
-                    ? "bg-cyan-500 text-slate-950 font-bold"
-                    : "text-slate-400 hover:text-white"
-                }`}
-              >
-                <Terminal className="w-3.5 h-3.5" />
-                <span>Remediation</span>
-              </button>
-              <button
-                onClick={() => setActiveTab("training")}
-                className={`px-3 py-1 rounded text-xs font-semibold transition-colors flex items-center space-x-1.5 ${
-                  activeTab === "training"
-                    ? "bg-indigo-500 text-white font-bold"
-                    : "text-indigo-400 hover:text-indigo-200"
-                }`}
-              >
-                <GraduationCap className="w-3.5 h-3.5" />
-                <span>Teach Once</span>
-              </button>
-              <button
-                onClick={() => setActiveTab("report")}
-                className={`px-3 py-1 rounded text-xs font-semibold transition-colors flex items-center space-x-1.5 ${
-                  activeTab === "report"
-                    ? "bg-emerald-500 text-slate-950 font-bold"
-                    : "text-emerald-400 hover:text-emerald-200"
-                }`}
-              >
-                <FileCheck2 className="w-3.5 h-3.5" />
-                <span>Executive Report</span>
-              </button>
+            {/* View Switcher Tabs — 5 canonical SOC console tabs */}
+            <div className="flex items-center space-x-0.5 bg-mc-bg p-0.5 rounded-sm border border-mc-border text-xs font-mono">
+              {([
+                { id: "graph",       label: "01 · Graph",    icon: null },
+                { id: "findings",    label: "02 · Findings",  icon: null },
+                { id: "remediation", label: "03 · Remediation", icon: null },
+                { id: "training",    label: "04 · Teach Once", icon: null },
+                { id: "report",      label: "05 · Report",    icon: null },
+              ] as const).map(({ id, label }) => (
+                <button
+                  key={id}
+                  onClick={() => setActiveTab(id as typeof activeTab)}
+                  className={`relative px-3 py-1.5 text-[11px] font-mono font-semibold tracking-wider transition-all rounded-sm ${
+                    activeTab === id
+                      ? "bg-mc-accent text-mc-text shadow"
+                      : "text-mc-muted hover:text-mc-text hover:bg-mc-panel"
+                  }`}
+                >
+                  {label}
+                  {id === "findings" && auditResult && (
+                    <span className="ml-1 px-1.5 py-0.5 rounded-full bg-mc-bg text-[9px] text-mc-accent font-mono border border-mc-accent/40">
+                      {auditResult.findings.length}
+                    </span>
+                  )}
+                </button>
+              ))}
             </div>
           </div>
 
           <button
             onClick={() => setShowUploadPanel(!showUploadPanel)}
-            className="flex items-center space-x-1 px-2.5 py-1 rounded bg-slate-900 hover:bg-slate-800 text-[11px] font-mono text-slate-300 border border-slate-700 transition-colors"
+            className="flex items-center space-x-1 px-2.5 py-1 rounded-sm bg-mc-bg hover:bg-mc-surface text-[11px] font-mono text-mc-muted border border-mc-border transition-colors"
           >
             <span>{showUploadPanel ? "Hide Ingest Panel" : "Show Ingest Panel"}</span>
             {showUploadPanel ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
@@ -461,7 +427,7 @@ export const WorkflowCanvas: React.FC<WorkflowCanvasProps> = ({ initialGraph }) 
         </div>
 
         {showUploadPanel && (
-          <div className="px-6 pb-4 max-h-72 overflow-y-auto border-t border-slate-800/80 pt-3">
+          <div className="px-6 pb-4 max-h-72 overflow-y-auto border-t border-mc-border pt-3">
             <ConfigurationUpload onAuditSuccess={handleAuditSuccess} />
           </div>
         )}
@@ -501,34 +467,34 @@ export const WorkflowCanvas: React.FC<WorkflowCanvasProps> = ({ initialGraph }) 
             >
               <Background
                 variant={BackgroundVariant.Dots}
-                gap={20}
+                gap={22}
                 size={1}
-                color="#1e293b"
+                color="#2A3D30"
               />
               <Controls />
               <MiniMap
                 nodeColor={(n) => {
                   const status = (n.data as unknown as WorkflowNodeData)?.status;
-                  if (status === "running") return "#06b6d4";
-                  if (status === "completed") return "#10b981";
-                  if (status === "failed") return "#f43f5e";
-                  if (status === "waiting_approval") return "#f59e0b";
-                  return "#334155";
+                  if (status === "running") return "#D94F1E";
+                  if (status === "completed") return "#2E6B45";
+                  if (status === "failed") return "#7f1d1d";
+                  if (status === "waiting_approval") return "#C07C2A";
+                  return "#2A3D30";
                 }}
-                maskColor="rgba(8, 12, 20, 0.85)"
-                className="!bg-soc-panel !border !border-soc-border !rounded-lg"
+                maskColor="rgba(15, 18, 16, 0.88)"
+                className="!bg-mc-panel !border !border-mc-border !rounded-sm"
               />
             </ReactFlow>
 
             {/* Workflow Canvas Sub-title */}
-            <div className="absolute top-4 left-4 bg-soc-panel/90 backdrop-blur border border-soc-border rounded-lg p-3 z-10 shadow-xl flex items-center space-x-4">
+            <div className="absolute top-4 left-4 bg-mc-panel/90 backdrop-blur border border-mc-border rounded-sm p-3 z-10 shadow-xl flex items-center space-x-4">
               <div>
-                <h2 className="text-sm font-bold text-white font-mono flex items-center space-x-2">
-                  <span className="w-2 h-2 rounded-full bg-cyan-400 animate-pulse"></span>
+                <h2 className="text-sm font-display tracking-[0.1em] text-mc-text flex items-center space-x-2 uppercase">
+                  <span className="w-2 h-2 rounded-full bg-mc-accent animate-pulse"></span>
                   <span>SentinelX 12-Stage Multi-Agent Runtime</span>
                 </h2>
-                <p className="text-[11px] text-slate-400">
-                  N8N-style interactive topology with tamper-evident cryptographic governance
+                <p className="text-[11px] text-mc-muted font-mono">
+                  Mission-control topology · tamper-evident SHA-256 governance
                 </p>
               </div>
             </div>

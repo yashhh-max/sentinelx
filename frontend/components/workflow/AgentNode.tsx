@@ -27,37 +27,37 @@ export const AgentNode = memo(({ data, selected }: NodeProps<AgentNodeType>) => 
     switch (data.status) {
       case "running":
         return (
-          <span className="flex items-center space-x-1 text-[11px] px-2 py-0.5 rounded-full bg-cyan-950 text-cyan-300 border border-cyan-500/60 animate-pulse font-mono">
-            <span className="w-1.5 h-1.5 rounded-full bg-cyan-400"></span>
-            <span>Running</span>
+          <span className="flex items-center space-x-1 text-[11px] px-2 py-0.5 rounded-sm bg-mc-bg text-mc-accent border border-mc-accent/60 animate-pulse font-mono">
+            <span className="w-1.5 h-1.5 rounded-full bg-mc-accent"></span>
+            <span>RUNNING</span>
           </span>
         );
       case "completed":
         return (
-          <span className="flex items-center space-x-1 text-[11px] px-2 py-0.5 rounded-full bg-emerald-950 text-emerald-300 border border-emerald-500/50 font-mono">
-            <CheckCircle2 className="w-3 h-3 text-emerald-400" />
-            <span>Passed</span>
+          <span className="flex items-center space-x-1 text-[11px] px-2 py-0.5 rounded-sm bg-mc-bg text-mc-pass-fg border border-mc-pass/40 font-mono">
+            <CheckCircle2 className="w-3 h-3 text-mc-pass-fg" />
+            <span>PASS</span>
           </span>
         );
       case "failed":
         return (
-          <span className="flex items-center space-x-1 text-[11px] px-2 py-0.5 rounded-full bg-rose-950 text-rose-300 border border-rose-500/50 font-mono">
-            <AlertCircle className="w-3 h-3 text-rose-400" />
-            <span>Failed</span>
+          <span className="flex items-center space-x-1 text-[11px] px-2 py-0.5 rounded-sm bg-mc-bg text-mc-fail border border-mc-fail/50 font-mono">
+            <AlertCircle className="w-3 h-3 text-mc-fail" />
+            <span>FAIL</span>
           </span>
         );
       case "waiting_approval":
         return (
-          <span className="flex items-center space-x-1 text-[11px] px-2 py-0.5 rounded-full bg-amber-950 text-amber-300 border border-amber-500/50 animate-bounce font-mono">
-            <PauseCircle className="w-3 h-3 text-amber-400" />
-            <span>Approval</span>
+          <span className="flex items-center space-x-1 text-[11px] px-2 py-0.5 rounded-sm bg-mc-bg text-mc-warn-fg border border-mc-warn/50 animate-bounce font-mono">
+            <PauseCircle className="w-3 h-3 text-mc-warn-fg" />
+            <span>APPROVAL</span>
           </span>
         );
       default:
         return (
-          <span className="flex items-center space-x-1 text-[11px] px-2 py-0.5 rounded-full bg-slate-900 text-slate-400 border border-slate-700 font-mono">
+          <span className="flex items-center space-x-1 text-[11px] px-2 py-0.5 rounded-sm bg-mc-bg text-mc-muted border border-mc-border font-mono">
             <Clock className="w-3 h-3" />
-            <span>Pending</span>
+            <span>PENDING</span>
           </span>
         );
     }
@@ -68,35 +68,35 @@ export const AgentNode = memo(({ data, selected }: NodeProps<AgentNodeType>) => 
     switch (cat) {
       case "input":
         return (
-          <span className="flex items-center space-x-1 text-[9px] px-1.5 py-0.5 rounded bg-sky-950/80 text-sky-400 border border-sky-800/80 font-mono uppercase font-bold">
+          <span className="flex items-center space-x-1 text-[9px] px-1.5 py-0.5 rounded-sm bg-mc-bg text-mc-muted border border-mc-border font-mono uppercase font-bold">
             <FileInput className="w-2.5 h-2.5" />
             <span>Input</span>
           </span>
         );
       case "analysis":
         return (
-          <span className="flex items-center space-x-1 text-[9px] px-1.5 py-0.5 rounded bg-indigo-950/80 text-indigo-300 border border-indigo-800/80 font-mono uppercase font-bold">
+          <span className="flex items-center space-x-1 text-[9px] px-1.5 py-0.5 rounded-sm bg-mc-bg text-mc-muted border border-mc-border font-mono uppercase font-bold">
             <Layers className="w-2.5 h-2.5" />
             <span>Analysis</span>
           </span>
         );
       case "security":
         return (
-          <span className="flex items-center space-x-1 text-[9px] px-1.5 py-0.5 rounded bg-rose-950/80 text-rose-300 border border-rose-800/80 font-mono uppercase font-bold">
+          <span className="flex items-center space-x-1 text-[9px] px-1.5 py-0.5 rounded-sm bg-mc-bg text-mc-accent border border-mc-accent/30 font-mono uppercase font-bold">
             <Shield className="w-2.5 h-2.5" />
             <span>Security</span>
           </span>
         );
       case "learning":
         return (
-          <span className="flex items-center space-x-1 text-[9px] px-1.5 py-0.5 rounded bg-amber-950/80 text-amber-300 border border-amber-800/80 font-mono uppercase font-bold">
+          <span className="flex items-center space-x-1 text-[9px] px-1.5 py-0.5 rounded-sm bg-mc-bg text-mc-warn-fg border border-mc-warn/30 font-mono uppercase font-bold">
             <GraduationCap className="w-2.5 h-2.5" />
             <span>Learning</span>
           </span>
         );
       case "output":
         return (
-          <span className="flex items-center space-x-1 text-[9px] px-1.5 py-0.5 rounded bg-emerald-950/80 text-emerald-300 border border-emerald-800/80 font-mono uppercase font-bold">
+          <span className="flex items-center space-x-1 text-[9px] px-1.5 py-0.5 rounded-sm bg-mc-bg text-mc-pass-fg border border-mc-pass/30 font-mono uppercase font-bold">
             <FileCheck2 className="w-2.5 h-2.5" />
             <span>Output</span>
           </span>
@@ -107,37 +107,32 @@ export const AgentNode = memo(({ data, selected }: NodeProps<AgentNodeType>) => 
   };
 
   const getBorderColor = () => {
-    if (selected) return "border-cyan-400 ring-2 ring-cyan-500/40 shadow-xl shadow-cyan-500/20";
+    if (selected) return "border-mc-accent ring-2 ring-mc-accent/30 shadow-xl";
     switch (data.status) {
-      case "running":
-        return "border-cyan-400 ring-1 ring-cyan-400/50 shadow-lg shadow-cyan-500/25";
-      case "completed":
-        return "border-emerald-500/40 hover:border-emerald-400/80";
-      case "failed":
-        return "border-rose-500/60 shadow-lg shadow-rose-500/20";
-      case "waiting_approval":
-        return "border-amber-500/60 shadow-lg shadow-amber-500/20";
-      default:
-        return "border-slate-800 hover:border-slate-700";
+      case "running":         return "border-mc-accent ring-1 ring-mc-accent/40 shadow-lg shadow-mc-accent/20";
+      case "completed":       return "border-mc-pass/40 hover:border-mc-pass-fg/60";
+      case "failed":          return "border-mc-fail/60 shadow-lg shadow-mc-fail/20";
+      case "waiting_approval":return "border-mc-warn/50 shadow-lg shadow-mc-warn/20";
+      default:                return "border-mc-border hover:border-mc-muted/40";
     }
   };
 
   return (
     <div
-      className={`w-72 rounded-xl bg-soc-panel/95 backdrop-blur border p-3.5 transition-all cursor-pointer ${getBorderColor()}`}
+      className={`w-72 rounded-sm bg-mc-panel border p-3.5 transition-all cursor-pointer ${getBorderColor()}`}
     >
       {/* Input Handle (Left) */}
       <Handle
         type="target"
         position={Position.Left}
-        className="w-2.5 h-2.5 !bg-cyan-500 !border-2 !border-slate-950"
+        className="w-2.5 h-2.5 !bg-mc-accent !border-2 !border-mc-bg"
       />
 
       {/* Node Top Header */}
       <div className="flex items-center justify-between mb-2">
         <div className="flex items-center space-x-2">
-          <span className="w-5 h-5 rounded flex items-center justify-center bg-slate-900 border border-slate-700 text-[10px] font-mono font-bold text-cyan-400">
-            #{data.stage_number}
+          <span className="w-5 h-5 rounded-sm flex items-center justify-center bg-mc-bg border border-mc-border text-[10px] font-mono font-bold text-mc-accent">
+            {data.stage_number}
           </span>
           {getCategoryBadge()}
         </div>
@@ -146,25 +141,25 @@ export const AgentNode = memo(({ data, selected }: NodeProps<AgentNodeType>) => 
 
       {/* Node Title & Purpose */}
       <div className="mb-2.5">
-        <h4 className="text-sm font-semibold text-white tracking-tight leading-tight">
+        <h4 className="text-sm font-semibold text-mc-text tracking-tight leading-tight font-body">
           {data.label}
         </h4>
-        <p className="text-[11px] text-slate-400 line-clamp-2 mt-1 leading-relaxed">
+        <p className="text-[11px] text-mc-muted line-clamp-2 mt-1 leading-relaxed font-mono">
           {data.summary || "Ready for deterministic pipeline execution"}
         </p>
       </div>
 
       {/* Node Footer Metadata */}
-      <div className="pt-2 border-t border-soc-border flex items-center justify-between text-[10px] font-mono text-slate-400">
+      <div className="pt-2 border-t border-mc-border flex items-center justify-between text-[10px] font-mono text-mc-muted">
         <div className="flex items-center space-x-1">
-          <Cpu className="w-3 h-3 text-cyan-400" />
+          <Cpu className="w-3 h-3 text-mc-accent" />
           <span className="truncate max-w-[100px]">{data.provider.toUpperCase()}</span>
         </div>
         <div className="flex items-center space-x-2">
           {data.duration_ms > 0 && (
-            <span className="text-slate-300 font-semibold">{data.duration_ms}ms</span>
+            <span className="text-mc-text font-semibold">{data.duration_ms}ms</span>
           )}
-          <span className="text-emerald-400 font-bold">
+          <span className="text-mc-pass-fg font-bold">
             {(data.confidence * 100).toFixed(0)}%
           </span>
         </div>
@@ -174,7 +169,7 @@ export const AgentNode = memo(({ data, selected }: NodeProps<AgentNodeType>) => 
       <Handle
         type="source"
         position={Position.Right}
-        className="w-2.5 h-2.5 !bg-cyan-500 !border-2 !border-slate-950"
+        className="w-2.5 h-2.5 !bg-mc-accent !border-2 !border-mc-bg"
       />
     </div>
   );

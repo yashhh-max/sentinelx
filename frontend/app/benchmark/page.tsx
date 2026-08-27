@@ -21,7 +21,6 @@ import {
   Search,
   Check
 } from "lucide-react";
-import { Navbar } from "@/components/layout/Navbar";
 
 interface MetricData {
   engine_name: string;
@@ -141,10 +140,7 @@ export default function BenchmarkPage() {
   const b = data?.baseline_metrics;
 
   return (
-    <div className="min-h-screen bg-soc-bg text-slate-100 flex flex-col font-sans">
-      <Navbar />
-
-      <main className="flex-1 max-w-7xl mx-auto w-full p-6 space-y-6">
+    <div className="flex-1 max-w-7xl mx-auto w-full p-6 space-y-6">
         {/* Top Header & Execution Bar */}
         <div className="bg-soc-panel border border-soc-border rounded-xl p-6 shadow-xl flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
           <div>
@@ -191,11 +187,11 @@ export default function BenchmarkPage() {
             <div className="flex items-center space-x-2">
               <ShieldCheck className="w-5 h-5 text-emerald-400" />
               <h3 className="text-sm font-bold text-white font-mono uppercase tracking-wider">
-                Phase 9 → Phase 9.1 Empirical Breakthrough
+                Phase 9 â†’ Phase 9.1 Empirical Breakthrough
               </h3>
             </div>
             <span className="text-xs text-emerald-400 font-mono font-bold">
-              Precision: 29.7% → 95.0% | FPR: 75.9% → 7.7%
+              Precision: 29.7% â†’ 95.0% | FPR: 75.9% â†’ 7.7%
             </span>
           </div>
 
@@ -355,7 +351,6 @@ export default function BenchmarkPage() {
             </div>
           </div>
         )}
-      </main>
     </div>
   );
 }

@@ -22,7 +22,6 @@ import {
   FileCheck,
   Terminal
 } from "lucide-react";
-import { Navbar } from "@/components/layout/Navbar";
 
 export default function SocDashboardPage() {
   const [data, setData] = useState<any>(null);
@@ -65,10 +64,7 @@ export default function SocDashboardPage() {
   });
 
   return (
-    <div className="min-h-screen bg-soc-bg text-slate-100 flex flex-col font-sans">
-      <Navbar />
-
-      <main className="flex-1 max-w-7xl mx-auto w-full p-6 space-y-6">
+    <div className="flex-1 max-w-7xl mx-auto w-full p-6 space-y-6">
         {/* Top SOC Banner */}
         <div className="bg-soc-panel border border-soc-border rounded-xl p-6 shadow-xl flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
           <div>
@@ -378,7 +374,7 @@ export default function SocDashboardPage() {
               {remedQueue.map((rem: any) => (
                 <div key={rem.id} className="p-3 rounded-lg bg-soc-bg border border-slate-800 space-y-1.5">
                   <div className="flex items-center justify-between">
-                    <span className="text-cyan-400 font-bold">{rem.id} — {rem.finding}</span>
+                    <span className="text-cyan-400 font-bold">{rem.id} â€” {rem.finding}</span>
                     <span className="px-2 py-0.5 rounded bg-amber-950 text-amber-400 border border-amber-800 font-bold text-[10px]">
                       {rem.approval_status}
                     </span>
@@ -399,14 +395,14 @@ export default function SocDashboardPage() {
                 <div className="flex items-center space-x-2">
                   <FileCheck className="w-5 h-5 text-cyan-400" />
                   <h3 className="text-sm font-bold text-white font-mono uppercase tracking-wider">
-                    {selectedFinding.finding_id} — Compliance Decision Trace
+                    {selectedFinding.finding_id} â€” Compliance Decision Trace
                   </h3>
                 </div>
                 <button
                   onClick={() => setSelectedFinding(null)}
                   className="text-slate-400 hover:text-white font-mono text-xs"
                 >
-                  ✕ Close
+                  âœ• Close
                 </button>
               </div>
 
@@ -417,13 +413,13 @@ export default function SocDashboardPage() {
                 </span>
                 <div className="flex items-center space-x-1.5 text-slate-300 overflow-x-auto py-1">
                   <span className="px-2 py-0.5 rounded bg-rose-950 text-rose-300 border border-rose-800 font-bold">{selectedFinding.finding_id}</span>
-                  <span className="text-slate-500">→</span>
+                  <span className="text-slate-500">â†’</span>
                   <span className="px-2 py-0.5 rounded bg-indigo-950 text-indigo-300 border border-indigo-800 font-bold">CIS Rule</span>
-                  <span className="text-slate-500">→</span>
+                  <span className="text-slate-500">â†’</span>
                   <span className="px-2 py-0.5 rounded bg-purple-950 text-purple-300 border border-purple-800 font-bold">Normalized Field</span>
-                  <span className="text-slate-500">→</span>
+                  <span className="text-slate-500">â†’</span>
                   <span className="px-2 py-0.5 rounded bg-cyan-950 text-cyan-300 border border-cyan-800 font-bold">{selectedFinding.vendor}Parser</span>
-                  <span className="text-slate-500">→</span>
+                  <span className="text-slate-500">â†’</span>
                   <span className="px-2 py-0.5 rounded bg-emerald-950 text-emerald-300 border border-emerald-800 font-bold">{selectedFinding.evidence}</span>
                 </div>
               </div>
@@ -475,7 +471,6 @@ export default function SocDashboardPage() {
             </div>
           </div>
         )}
-      </main>
     </div>
   );
 }

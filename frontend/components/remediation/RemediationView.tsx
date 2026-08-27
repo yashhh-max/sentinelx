@@ -1,6 +1,12 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useRef } from "react";
+import { useGSAP } from "@gsap/react";
+import { gsap, ScrollTrigger, prefersReducedMotion } from "@/lib/gsap";
+
+if (typeof window !== "undefined") {
+  gsap.registerPlugin(ScrollTrigger);
+}
 import { 
   Terminal, 
   RotateCcw, 
@@ -27,6 +33,32 @@ export const RemediationView: React.FC<RemediationViewProps> = ({ auditResult })
   const [activeTab, setActiveTab] = useState<"fix" | "rollback">("fix");
   const [copied, setCopied] = useState(false);
   const [approvedActions, setApprovedActions] = useState<Record<string, boolean>>({});
+  const cardsRef = useRef<HTMLDivElement>(null);
+
+  // ── Staggered remediation card reveal on scroll ──────────────────
+  useGSAP(() => {
+    const container = cardsRef.current;
+    if (!container) return;
+    const cards = container.querySelectorAll(".remediation-card");
+    if (!cards.length || prefersReducedMotion()) return;
+
+    gsap.fromTo(
+      cards,
+      { y: 40, opacity: 0 },
+      {
+        y: 0,
+        opacity: 1,
+        duration: 0.55,
+        stagger: 0.09,
+        ease: "power2.out",
+        scrollTrigger: {
+          trigger: container,
+          start: "top 80%",
+          toggleActions: "play none none none",
+        },
+      }
+    );
+  }, { scope: cardsRef });
 
   if (!auditResult) return null;
 
@@ -112,42 +144,44 @@ export const RemediationView: React.FC<RemediationViewProps> = ({ auditResult })
   return (
     <div className="space-y-6 max-w-6xl mx-auto w-full">
       {/* Header & Change Safety Card */}
-      <div className="bg-soc-panel border border-soc-border rounded-xl p-5 shadow-xl">
+      <div className="bg-mc-panel border border-mc-border rounded-sm p-5 shadow-xl">
         <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
           <div>
             <div className="flex items-center space-x-2">
-              <Sparkles className="w-4 h-4 text-cyan-400" />
-              <span className="text-xs font-mono font-bold text-white uppercase tracking-wider">
+              <Sparkles className="w-4 h-4 text-mc-accent" />
+              <span className="text-xs font-mono font-bold text-mc-text uppercase tracking-[0.15em]">
                 Automated Vendor Remediation & Impact Predictor
               </span>
             </div>
-            <h3 className="text-lg font-bold text-white mt-1">
+            <h3 className="text-base font-display tracking-[0.12em] text-mc-text mt-1 uppercase">
               Zero-Risk Reversible Playbook ({findings.length} Action Items)
             </h3>
-            <p className="text-xs text-slate-400">
-              Vendor-tailored configuration syntax with exact rollback commands and session impact prediction.
+            <p className="text-xs text-mc-muted font-mono">
+              Vendor-tailored configuration syntax with rollback commands and session impact prediction.
             </p>
           </div>
 
           <div className="flex items-center space-x-2">
-            <div className="flex items-center space-x-1 bg-slate-900 p-1 rounded-lg border border-slate-800 text-xs font-mono">
+            <div className="flex items-center space-x-1 bg-mc-bg p-1 rounded-sm border border-mc-border text-xs font-mono">
               <button
+                data-cursor-hover
                 onClick={() => setActiveTab("fix")}
-                className={`px-3 py-1.5 rounded flex items-center space-x-1.5 transition-colors ${
+                className={`px-3 py-1.5 rounded-sm flex items-center space-x-1.5 transition-colors ${
                   activeTab === "fix"
-                    ? "bg-cyan-500 text-slate-950 font-bold"
-                    : "text-slate-400 hover:text-white"
+                    ? "bg-mc-accent text-mc-text font-bold"
+                    : "text-mc-muted hover:text-mc-text"
                 }`}
               >
                 <Terminal className="w-3.5 h-3.5" />
                 <span>Remediation CLI</span>
               </button>
               <button
+                data-cursor-hover
                 onClick={() => setActiveTab("rollback")}
-                className={`px-3 py-1.5 rounded flex items-center space-x-1.5 transition-colors ${
+                className={`px-3 py-1.5 rounded-sm flex items-center space-x-1.5 transition-colors ${
                   activeTab === "rollback"
-                    ? "bg-rose-500 text-slate-950 font-bold"
-                    : "text-slate-400 hover:text-white"
+                    ? "bg-mc-fail text-mc-text font-bold"
+                    : "text-mc-muted hover:text-mc-text"
                 }`}
               >
                 <RotateCcw className="w-3.5 h-3.5" />
@@ -156,8 +190,9 @@ export const RemediationView: React.FC<RemediationViewProps> = ({ auditResult })
             </div>
 
             <button
+              data-cursor-hover
               onClick={() => copyToClipboard(activeTab === "fix" ? fixScript : rollbackScript)}
-              className="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-xs font-mono text-cyan-400 border border-cyan-800 flex items-center space-x-1.5 transition-colors"
+              className="px-3 py-1.5 rounded-sm bg-mc-bg hover:bg-mc-border text-xs font-mono text-mc-accent border border-mc-accent/40 flex items-center space-x-1.5 transition-colors"
             >
               {copied ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
               <span>{copied ? "Copied" : "Copy CLI"}</span>
@@ -167,20 +202,20 @@ export const RemediationView: React.FC<RemediationViewProps> = ({ auditResult })
       </div>
 
       {/* Script Preview Box */}
-      <div className="bg-soc-bg border border-slate-800 rounded-xl p-4 font-mono text-xs shadow-xl relative group">
-        <div className="flex items-center justify-between text-slate-500 text-[11px] mb-2 border-b border-slate-800/80 pb-2">
+      <div className="bg-mc-bg border border-mc-border rounded-sm p-4 font-mono text-xs shadow-xl relative">
+        <div className="flex items-center justify-between text-mc-muted text-[11px] mb-2 border-b border-mc-border pb-2">
           <span>{activeTab === "fix" ? "Target Correction Runbook" : "Safe Rollback Runbook"}</span>
-          <span className="text-cyan-400">Target Dialect: {vendor} IOS</span>
+          <span className="text-mc-accent">Target Dialect: {vendor} IOS</span>
         </div>
-        <pre className="text-slate-200 overflow-x-auto selection:bg-cyan-500/30 selection:text-cyan-200 leading-relaxed max-h-64">
+        <pre className="text-mc-text/80 overflow-x-auto selection:bg-mc-accent/30 leading-relaxed max-h-64">
           {activeTab === "fix" ? fixScript : rollbackScript}
         </pre>
       </div>
 
       {/* Action-by-Action Cards with Impact Predictions */}
-      <div className="space-y-4">
-        <h4 className="text-sm font-bold text-white font-mono uppercase tracking-wider flex items-center space-x-2">
-          <Layers className="w-4 h-4 text-cyan-400" />
+      <div ref={cardsRef} className="space-y-4">
+        <h4 className="text-sm font-display tracking-[0.12em] text-mc-text uppercase flex items-center space-x-2">
+          <Layers className="w-4 h-4 text-mc-accent" />
           <span>Impact Prediction & Human Approval Gates</span>
         </h4>
 
@@ -192,25 +227,26 @@ export const RemediationView: React.FC<RemediationViewProps> = ({ auditResult })
           return (
             <div
               key={fnd.finding_id}
-              className="bg-soc-panel border border-soc-border hover:border-slate-700 rounded-xl p-4 transition-all space-y-3 shadow-lg"
+              className="remediation-card bg-mc-panel border border-mc-border hover:border-mc-accent/30 rounded-sm p-4 transition-colors space-y-3 shadow-lg"
             >
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-800 pb-2.5">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-mc-border pb-2.5">
                 <div className="flex items-center space-x-2.5">
-                  <span className="text-xs font-mono font-bold text-cyan-400 px-2 py-0.5 rounded bg-slate-900 border border-slate-700">
+                  <span className="text-xs font-mono font-bold text-mc-accent px-2 py-0.5 rounded-sm bg-mc-bg border border-mc-border">
                     {fnd.rule_id}
                   </span>
-                  <span className="text-sm font-semibold text-white">
+                  <span className="text-sm font-semibold text-mc-text font-body">
                     {fnd.title}
                   </span>
                 </div>
 
                 {/* Interactive Approval Switch */}
                 <button
+                  data-cursor-hover
                   onClick={() => toggleApproval(fnd.rule_id)}
-                  className={`inline-flex items-center space-x-1.5 px-3 py-1 rounded-lg text-xs font-mono font-bold transition-all ${
+                  className={`inline-flex items-center space-x-1.5 px-3 py-1 rounded-sm text-xs font-mono font-bold transition-all ${
                     isApproved
-                      ? "bg-emerald-950 text-emerald-400 border border-emerald-700 shadow"
-                      : "bg-amber-950/80 text-amber-300 border border-amber-800 hover:bg-amber-900/80"
+                      ? "bg-mc-panel text-mc-pass-fg border border-mc-pass/50 shadow"
+                      : "bg-mc-bg text-mc-warn-fg border border-mc-warn/40 hover:border-mc-warn/70"
                   }`}
                 >
                   {isApproved ? <CheckCircle2 className="w-3.5 h-3.5" /> : <Lock className="w-3.5 h-3.5" />}
@@ -220,31 +256,31 @@ export const RemediationView: React.FC<RemediationViewProps> = ({ auditResult })
 
               {/* Impact Badges */}
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-[11px] font-mono">
-                <div className="p-2 rounded bg-slate-900/80 border border-slate-800">
-                  <span className="text-slate-400 text-[10px] block">BLAST RADIUS:</span>
-                  <span className="text-cyan-300 font-bold block">LOCAL_MANAGEMENT</span>
+                <div className="p-2 rounded-sm bg-mc-bg border border-mc-border">
+                  <span className="text-mc-muted text-[10px] block tracking-wider">BLAST RADIUS:</span>
+                  <span className="text-mc-text font-bold block">LOCAL_MGMT</span>
                 </div>
-                <div className={`p-2 rounded border ${isTelnet ? "bg-amber-950/40 border-amber-800 text-amber-300 font-bold" : "bg-slate-900/80 border-slate-800 text-slate-300"}`}>
-                  <span className="text-slate-400 text-[10px] block">DISCONNECT SESSIONS:</span>
+                <div className={`p-2 rounded-sm border ${isTelnet ? "bg-mc-bg border-mc-warn/50 text-mc-warn-fg font-bold" : "bg-mc-bg border-mc-border text-mc-muted"}`}>
+                  <span className="text-mc-muted text-[10px] block tracking-wider">DISCONNECT SESSIONS:</span>
                   <span>{isTelnet ? "YES (Telnet Admins)" : "NO"}</span>
                 </div>
-                <div className="p-2 rounded bg-emerald-950/30 border border-emerald-900 text-emerald-400 font-bold">
-                  <span className="text-slate-400 text-[10px] block">TRAFFIC DROP RISK:</span>
+                <div className="p-2 rounded-sm bg-mc-bg border border-mc-pass/30 text-mc-pass-fg font-bold">
+                  <span className="text-mc-muted text-[10px] block tracking-wider">TRAFFIC DROP RISK:</span>
                   <span>ZERO</span>
                 </div>
-                <div className="p-2 rounded bg-slate-900/80 border border-slate-800 text-slate-300">
-                  <span className="text-slate-400 text-[10px] block">REQUIRES REBOOT:</span>
+                <div className="p-2 rounded-sm bg-mc-bg border border-mc-border text-mc-muted">
+                  <span className="text-mc-muted text-[10px] block tracking-wider">REQUIRES REBOOT:</span>
                   <span>NO</span>
                 </div>
               </div>
 
               {/* Prerequisites & Warnings */}
               {(isTelnet || isAaa) && (
-                <div className="p-2.5 rounded bg-amber-950/30 border border-amber-500/40 text-xs text-amber-300 flex items-start space-x-2">
-                  <AlertTriangle className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
+                <div className="p-2.5 rounded-sm bg-mc-bg border border-mc-warn/40 text-xs text-mc-warn-fg flex items-start space-x-2">
+                  <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5" />
                   <div>
-                    <span className="font-bold">Prerequisite Safety Check: </span>
-                    <span>
+                    <span className="font-bold tracking-wider">Prerequisite Safety Check: </span>
+                    <span className="text-mc-muted">
                       {isTelnet
                         ? "Verify active SSH connectivity and administrator keys prior to disabling Telnet to avoid device lockout."
                         : "Verify local emergency administrator credentials exist before enabling AAA new-model."}
@@ -255,16 +291,16 @@ export const RemediationView: React.FC<RemediationViewProps> = ({ auditResult })
 
               {/* CLI Command vs Rollback Snippet */}
               <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs font-mono">
-                <div className="p-2.5 rounded bg-soc-bg border border-slate-800">
-                  <span className="text-cyan-400 text-[10px] block mb-1">REMEDIATION COMMAND:</span>
-                  <pre className="text-slate-200 text-[11px] overflow-x-auto">
+                <div className="p-2.5 rounded-sm bg-mc-bg border border-mc-border">
+                  <span className="text-mc-accent text-[10px] block mb-1 tracking-wider">REMEDIATION COMMAND:</span>
+                  <pre className="text-mc-text/80 text-[11px] overflow-x-auto">
                     {fnd.remediation_template || "configure terminal\n! apply fix\nexit"}
                   </pre>
                 </div>
 
-                <div className="p-2.5 rounded bg-soc-bg border border-slate-800">
-                  <span className="text-rose-400 text-[10px] block mb-1">REVERSIBLE ROLLBACK:</span>
-                  <pre className="text-slate-300 text-[11px] overflow-x-auto">
+                <div className="p-2.5 rounded-sm bg-mc-bg border border-mc-border">
+                  <span className="text-mc-fail text-[10px] block mb-1 tracking-wider">REVERSIBLE ROLLBACK:</span>
+                  <pre className="text-mc-muted text-[11px] overflow-x-auto">
                     {isTelnet ? "line vty 0 4\n transport input telnet ssh" : "no " + (fnd.remediation_template || "command")}
                   </pre>
                 </div>

@@ -1,6 +1,12 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useRef } from "react";
+import { useGSAP } from "@gsap/react";
+import { gsap, ScrollTrigger, prefersReducedMotion } from "@/lib/gsap";
+
+if (typeof window !== "undefined") {
+  gsap.registerPlugin(ScrollTrigger);
+}
 import { 
   ShieldAlert, 
   CheckCircle2, 
@@ -19,6 +25,8 @@ import {
   Sparkles
 } from "lucide-react";
 import { ComplianceAuditResponse, FindingRecord } from "@/lib/api";
+import { VerdictStamp } from "@/components/ui/VerdictStamp";
+import { SectionNumeral } from "@/components/ui/SectionNumeral";
 
 interface FindingsListProps {
   auditResult: ComplianceAuditResponse | null;
@@ -26,6 +34,32 @@ interface FindingsListProps {
 
 export const FindingsList: React.FC<FindingsListProps> = ({ auditResult }) => {
   const [filterSeverity, setFilterSeverity] = useState<string>("ALL");
+  const cardsRef = useRef<HTMLDivElement>(null);
+
+  // ── Staggered card reveal on scroll ─────────────────────────────
+  useGSAP(() => {
+    const container = cardsRef.current;
+    if (!container) return;
+    const cards = container.querySelectorAll(".finding-card");
+    if (!cards.length || prefersReducedMotion()) return;
+
+    gsap.fromTo(
+      cards,
+      { y: 40, opacity: 0 },
+      {
+        y: 0,
+        opacity: 1,
+        duration: 0.5,
+        stagger: 0.08,
+        ease: "power2.out",
+        scrollTrigger: {
+          trigger: container,
+          start: "top 78%",
+          toggleActions: "play none none none",
+        },
+      }
+    );
+  }, { scope: cardsRef, dependencies: [filterSeverity] });
 
   if (!auditResult) return null;
 
@@ -50,37 +84,37 @@ export const FindingsList: React.FC<FindingsListProps> = ({ auditResult }) => {
   });
 
   const getScoreColor = (score: number) => {
-    if (score >= 80) return "text-emerald-400 border-emerald-500 bg-emerald-950/40";
-    if (score >= 50) return "text-amber-400 border-amber-500 bg-amber-950/40";
-    return "text-rose-400 border-rose-500 bg-rose-950/40";
+    if (score >= 80) return "text-mc-pass-fg border-mc-pass bg-mc-pass/10";
+    if (score >= 50) return "text-mc-warn-fg border-mc-warn bg-mc-warn/10";
+    return "text-mc-fail border-mc-fail/60 bg-mc-fail/10";
   };
 
   const getSeverityBadge = (severity: string) => {
     switch (severity.toUpperCase()) {
       case "CRITICAL":
         return (
-          <span className="flex items-center space-x-1 text-[10px] font-mono font-bold px-2 py-0.5 rounded bg-rose-950 text-rose-400 border border-rose-800">
+          <span className="flex items-center space-x-1 text-[10px] font-mono font-bold px-2 py-0.5 rounded-sm bg-mc-bg text-mc-fail border border-mc-fail/50">
             <Flame className="w-3 h-3" />
             <span>CRITICAL</span>
           </span>
         );
       case "HIGH":
         return (
-          <span className="flex items-center space-x-1 text-[10px] font-mono font-bold px-2 py-0.5 rounded bg-orange-950 text-orange-400 border border-orange-800">
+          <span className="flex items-center space-x-1 text-[10px] font-mono font-bold px-2 py-0.5 rounded-sm bg-mc-bg text-mc-accent border border-mc-accent/40">
             <AlertCircle className="w-3 h-3" />
             <span>HIGH</span>
           </span>
         );
       case "MEDIUM":
         return (
-          <span className="flex items-center space-x-1 text-[10px] font-mono font-bold px-2 py-0.5 rounded bg-amber-950 text-amber-400 border border-amber-800">
+          <span className="flex items-center space-x-1 text-[10px] font-mono font-bold px-2 py-0.5 rounded-sm bg-mc-bg text-mc-warn-fg border border-mc-warn/40">
             <AlertTriangle className="w-3 h-3" />
             <span>MEDIUM</span>
           </span>
         );
       default:
         return (
-          <span className="flex items-center space-x-1 text-[10px] font-mono font-bold px-2 py-0.5 rounded bg-blue-950 text-blue-400 border border-blue-800">
+          <span className="flex items-center space-x-1 text-[10px] font-mono font-bold px-2 py-0.5 rounded-sm bg-mc-bg text-mc-muted border border-mc-border">
             <span>LOW</span>
           </span>
         );
@@ -89,55 +123,58 @@ export const FindingsList: React.FC<FindingsListProps> = ({ auditResult }) => {
 
   return (
     <div className="space-y-6">
+      {/* Section header */}
+      <SectionNumeral numeral="02" label="Findings" sublabel="Deterministic compliance verdicts against CIS Benchmark & NIST SP 800-53" />
+
       {/* Compliance Score Summary Card */}
-      <div className="bg-soc-panel border border-soc-border rounded-xl p-5 shadow-xl">
+      <div className="bg-mc-panel border border-mc-border rounded-sm p-5 shadow-xl">
         <div className="flex flex-col md:flex-row items-center justify-between gap-6">
           {/* Score Gauge */}
           <div className="flex items-center space-x-5">
             <div
-              className={`w-24 h-24 rounded-2xl border-2 flex flex-col items-center justify-center shadow-lg font-mono ${getScoreColor(
+              className={`w-24 h-24 rounded-sm border-2 flex flex-col items-center justify-center shadow-lg font-display ${getScoreColor(
                 compliance_score_pct
               )}`}
             >
-              <span className="text-3xl font-black">{compliance_score_pct.toFixed(0)}%</span>
-              <span className="text-[10px] uppercase tracking-wider font-semibold">Score</span>
+              <span className="text-3xl">{compliance_score_pct.toFixed(0)}%</span>
+              <span className="text-[10px] uppercase tracking-[0.15em] font-mono">Score</span>
             </div>
 
             <div>
               <div className="flex items-center space-x-2">
-                <span className="text-xs font-mono font-semibold px-2 py-0.5 rounded bg-slate-800 text-cyan-400 border border-slate-700">
+                <span className="text-xs font-mono tracking-wider px-2 py-0.5 rounded-sm bg-mc-bg text-mc-accent border border-mc-border">
                   {vendor} ({platform})
                 </span>
-                <span className="text-xs font-mono text-slate-400">
+                <span className="text-xs font-mono text-mc-muted">
                   {filename}
                 </span>
               </div>
-              <h3 className="text-lg font-bold text-white mt-1">
+              <h3 className="text-base font-display tracking-[0.1em] text-mc-text mt-1 uppercase">
                 Deterministic Compliance Outcome
               </h3>
-              <p className="text-xs text-slate-400">
-                Evaluated against official CIS Benchmark & NIST SP 800-53 security controls.
+              <p className="text-xs text-mc-muted font-mono">
+                CIS Benchmark & NIST SP 800-53 evaluation.
               </p>
             </div>
           </div>
 
           {/* Metrics Buckets */}
           <div className="grid grid-cols-4 gap-3 text-center w-full md:w-auto">
-            <div className="p-3 rounded-lg bg-slate-900/80 border border-slate-800">
-              <span className="text-[10px] font-mono text-slate-400 block">EVALUATED</span>
-              <span className="text-base font-bold text-white font-mono">{total_rules_evaluated}</span>
+            <div className="p-3 rounded-sm bg-mc-bg border border-mc-border">
+              <span className="text-[10px] font-mono text-mc-muted tracking-wider block">EVALUATED</span>
+              <span className="text-base font-display text-mc-text">{total_rules_evaluated}</span>
             </div>
-            <div className="p-3 rounded-lg bg-emerald-950/30 border border-emerald-900/50">
-              <span className="text-[10px] font-mono text-emerald-400 block">PASSED</span>
-              <span className="text-base font-bold text-emerald-400 font-mono">{passed_rules_count}</span>
+            <div className="p-3 rounded-sm bg-mc-bg border border-mc-pass/30">
+              <span className="text-[10px] font-mono text-mc-pass-fg tracking-wider block">PASSED</span>
+              <span className="text-base font-display text-mc-pass-fg">{passed_rules_count}</span>
             </div>
-            <div className="p-3 rounded-lg bg-rose-950/30 border border-rose-900/50">
-              <span className="text-[10px] font-mono text-rose-400 block">FAILED</span>
-              <span className="text-base font-bold text-rose-400 font-mono">{failed_rules_count}</span>
+            <div className="p-3 rounded-sm bg-mc-bg border border-mc-fail/30">
+              <span className="text-[10px] font-mono text-mc-fail tracking-wider block">FAILED</span>
+              <span className="text-base font-display text-mc-fail">{failed_rules_count}</span>
             </div>
-            <div className="p-3 rounded-lg bg-orange-950/30 border border-orange-900/50">
-              <span className="text-[10px] font-mono text-orange-400 block">CRITICAL</span>
-              <span className="text-base font-bold text-orange-400 font-mono">{findings_critical}</span>
+            <div className="p-3 rounded-sm bg-mc-bg border border-mc-accent/30">
+              <span className="text-[10px] font-mono text-mc-accent tracking-wider block">CRITICAL</span>
+              <span className="text-base font-display text-mc-accent">{findings_critical}</span>
             </div>
           </div>
         </div>
@@ -147,23 +184,24 @@ export const FindingsList: React.FC<FindingsListProps> = ({ auditResult }) => {
       <div className="space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div className="flex items-center space-x-2">
-            <ShieldAlert className="w-5 h-5 text-rose-400" />
-            <h4 className="text-base font-bold text-white font-mono uppercase tracking-wider">
-              Security Findings & Adversarial Verification ({filteredFindings.length})
+            <ShieldAlert className="w-5 h-5 text-mc-fail" />
+            <h4 className="text-base font-display tracking-[0.12em] text-mc-text uppercase">
+              Security Findings ({filteredFindings.length})
             </h4>
           </div>
 
           {/* Filter Buttons */}
-          <div className="flex items-center space-x-1.5 bg-soc-panel p-1 rounded-lg border border-soc-border text-xs font-mono">
-            <Filter className="w-3.5 h-3.5 text-slate-400 ml-1.5 mr-1" />
+          <div className="flex items-center space-x-1 bg-mc-bg p-1 rounded-sm border border-mc-border text-xs font-mono">
+            <Filter className="w-3.5 h-3.5 text-mc-muted ml-1.5 mr-1" />
             {["ALL", "CRITICAL", "HIGH", "MEDIUM"].map((sev) => (
               <button
                 key={sev}
+                data-cursor-hover
                 onClick={() => setFilterSeverity(sev)}
-                className={`px-2.5 py-1 rounded text-[11px] font-semibold transition-colors ${
+                className={`px-2.5 py-1 rounded-sm text-[11px] font-semibold tracking-wider transition-colors ${
                   filterSeverity === sev
-                    ? "bg-cyan-500 text-slate-950 font-bold shadow"
-                    : "text-slate-400 hover:text-white"
+                    ? "bg-mc-accent text-mc-text font-bold shadow"
+                    : "text-mc-muted hover:text-mc-text"
                 }`}
               >
                 {sev}
@@ -174,40 +212,52 @@ export const FindingsList: React.FC<FindingsListProps> = ({ auditResult }) => {
 
         {/* Findings List */}
         {filteredFindings.length === 0 ? (
-          <div className="p-8 rounded-xl bg-soc-panel border border-emerald-500/30 text-center space-y-2">
-            <CheckCircle2 className="w-10 h-10 text-emerald-400 mx-auto" />
-            <h5 className="text-base font-bold text-white">Zero Non-Compliant Findings Detected</h5>
-            <p className="text-xs text-slate-400 max-w-md mx-auto">
-              All evaluated security parameters in this configuration strictly satisfy the active compliance baseline.
+          <div className="p-8 rounded-sm bg-mc-panel border border-mc-pass/30 text-center space-y-2">
+            <CheckCircle2 className="w-10 h-10 text-mc-pass-fg mx-auto" />
+            <h5 className="text-base font-display tracking-[0.1em] text-mc-text uppercase">Zero Non-Compliant Findings Detected</h5>
+            <p className="text-xs text-mc-muted max-w-md mx-auto font-mono">
+              All evaluated security parameters strictly satisfy the active compliance baseline.
             </p>
           </div>
         ) : (
-          <div className="space-y-4">
+          <div ref={cardsRef} className="space-y-4">
             {filteredFindings.map((fnd) => (
               <div
                 key={fnd.finding_id}
-                className="bg-soc-panel border border-soc-border hover:border-slate-700 rounded-xl p-4 transition-all space-y-3 shadow-lg"
+                className="finding-card bg-mc-panel border border-mc-border hover:border-mc-accent/30 rounded-sm p-4 transition-colors shadow-lg"
               >
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-800 pb-2.5">
-                  <div className="flex items-center space-x-2.5">
-                    {getSeverityBadge(fnd.severity)}
-                    <span className="text-xs font-mono font-bold text-cyan-400">
-                      {fnd.rule_id}
-                    </span>
-                    <span className="text-sm font-semibold text-white">
-                      {fnd.title}
-                    </span>
+                <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3 border-b border-mc-border pb-3 mb-3">
+                  {/* Left: Severity + Rule + Title */}
+                  <div className="flex items-start space-x-3">
+                    {/* VerdictStamp — the circular rotated badge */}
+                    <VerdictStamp
+                      verdict={fnd.severity?.toUpperCase() === "CRITICAL" || fnd.severity?.toUpperCase() === "HIGH" ? "FAIL" : "WARN"}
+                      size="sm"
+                      className="mt-0.5 flex-shrink-0"
+                    />
+
+                    <div className="space-y-1">
+                      <div className="flex items-center space-x-2 flex-wrap gap-y-1">
+                        {getSeverityBadge(fnd.severity)}
+                        <span className="text-xs font-mono font-bold text-mc-accent">
+                          {fnd.rule_id}
+                        </span>
+                      </div>
+                      <span className="text-sm font-semibold text-mc-text font-body">
+                        {fnd.title}
+                      </span>
+                    </div>
                   </div>
 
-                  <div className="flex items-center space-x-2">
+                  <div className="flex items-center space-x-2 flex-shrink-0">
                     {/* Adversarial Verifier Badge */}
-                    <span className="flex items-center space-x-1 text-[10px] font-mono px-2 py-0.5 rounded bg-emerald-950/80 text-emerald-300 border border-emerald-700 font-bold">
-                      <ShieldCheck className="w-3 h-3 text-emerald-400" />
-                      <span>VERIFIED: CONFIRMED</span>
+                    <span className="flex items-center space-x-1 text-[10px] font-mono px-2 py-0.5 rounded-sm bg-mc-bg text-mc-pass-fg border border-mc-pass/40 font-bold">
+                      <ShieldCheck className="w-3 h-3" />
+                      <span>VERIFIED</span>
                     </span>
 
                     {fnd.evidence_ref && (
-                      <span className="text-[10px] font-mono text-cyan-400 bg-cyan-950/60 px-2 py-0.5 rounded border border-cyan-800">
+                      <span className="text-[10px] font-mono text-mc-accent bg-mc-bg px-2 py-0.5 rounded-sm border border-mc-accent/30">
                         {fnd.evidence_ref}
                       </span>
                     )}
@@ -216,47 +266,47 @@ export const FindingsList: React.FC<FindingsListProps> = ({ auditResult }) => {
 
                 {/* State Comparison & Line Evidence */}
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs font-mono">
-                  <div className="p-2.5 rounded bg-slate-900/80 border border-slate-800">
-                    <span className="text-slate-400 text-[10px] block">CURRENT CONFIGURATION:</span>
-                    <span className="text-rose-400 font-bold block truncate">
+                  <div className="p-2.5 rounded-sm bg-mc-bg border border-mc-border">
+                    <span className="text-mc-muted text-[10px] block tracking-wider">CURRENT CONFIG:</span>
+                    <span className="text-mc-fail font-bold block truncate">
                       {fnd.current_value !== null ? String(fnd.current_value) : "Missing / Disabled"}
                     </span>
                   </div>
 
-                  <div className="p-2.5 rounded bg-slate-900/80 border border-slate-800">
-                    <span className="text-slate-400 text-[10px] block">TARGET POLICY:</span>
-                    <span className="text-emerald-400 font-bold block truncate">
+                  <div className="p-2.5 rounded-sm bg-mc-bg border border-mc-border">
+                    <span className="text-mc-muted text-[10px] block tracking-wider">TARGET POLICY:</span>
+                    <span className="text-mc-pass-fg font-bold block truncate">
                       {String(fnd.expected_value)}
                     </span>
                   </div>
 
-                  <div className="p-2.5 rounded bg-slate-900/80 border border-slate-800">
-                    <span className="text-slate-400 text-[10px] block">LINE EVIDENCE:</span>
-                    <span className="text-slate-200 font-semibold block truncate">
+                  <div className="p-2.5 rounded-sm bg-mc-bg border border-mc-border">
+                    <span className="text-mc-muted text-[10px] block tracking-wider">LINE EVIDENCE:</span>
+                    <span className="text-mc-text font-semibold block truncate">
                       {fnd.source_file}:{fnd.line_start || 1}
                     </span>
                   </div>
                 </div>
 
                 {/* Adversarial Verifier Counter-Hypothesis Analysis */}
-                <div className="p-3 rounded-lg bg-slate-900/90 border border-indigo-500/30 text-xs space-y-1.5">
-                  <div className="flex items-center space-x-1.5 text-indigo-300 font-mono text-[11px] font-bold">
-                    <Sparkles className="w-3.5 h-3.5 text-indigo-400" />
-                    <span>Adversarial Verifier Counter-Hypothesis & Compensating Control Analysis:</span>
+                <div className="p-3 rounded-sm bg-mc-bg border border-mc-accent/20 text-xs space-y-1.5">
+                  <div className="flex items-center space-x-1.5 text-mc-accent font-mono text-[11px] font-bold tracking-wider">
+                    <Sparkles className="w-3.5 h-3.5" />
+                    <span>Adversarial Verifier · Counter-Hypothesis Analysis:</span>
                   </div>
-                  <p className="text-slate-300 text-[11px] leading-relaxed font-sans">
+                  <p className="text-mc-muted text-[11px] leading-relaxed font-body">
                     Autonomous agent challenged this non-compliance against perimeter firewalls, management VRFs, and access-class ACLs. Zero mitigating compensating controls detected in surrounding block context.
                   </p>
                 </div>
 
                 {/* Raw Code Snippet Evidence */}
                 {fnd.raw_evidence && (
-                  <div className="p-2.5 rounded bg-soc-bg border border-slate-800/80 font-mono text-[11px]">
-                    <div className="text-slate-500 text-[10px] mb-1 flex items-center space-x-1">
-                      <Code className="w-3 h-3 text-cyan-400" />
+                  <div className="p-2.5 rounded-sm bg-mc-bg border border-mc-border font-mono text-[11px]">
+                    <div className="text-mc-muted text-[10px] mb-1 flex items-center space-x-1 tracking-wider">
+                      <Code className="w-3 h-3 text-mc-accent" />
                       <span>Source Directive Snippet:</span>
                     </div>
-                    <pre className="text-slate-300 text-xs overflow-x-auto selection:bg-rose-900/50">
+                    <pre className="text-mc-text/80 text-xs overflow-x-auto selection:bg-mc-fail/20">
                       {fnd.raw_evidence}
                     </pre>
                   </div>
@@ -265,8 +315,8 @@ export const FindingsList: React.FC<FindingsListProps> = ({ auditResult }) => {
                 {/* Remediation Template Preview */}
                 {fnd.remediation_template && (
                   <div className="pt-1 flex items-center justify-between text-xs">
-                    <div className="text-slate-400 text-[11px]">
-                      <span className="font-semibold text-cyan-400 font-mono">Remediation: </span>
+                    <div className="text-mc-muted text-[11px] font-mono">
+                      <span className="font-semibold text-mc-accent">Remediation: </span>
                       <span>{fnd.remediation_template}</span>
                     </div>
 
@@ -275,7 +325,7 @@ export const FindingsList: React.FC<FindingsListProps> = ({ auditResult }) => {
                         href={fnd.reference_url}
                         target="_blank"
                         rel="noreferrer"
-                        className="text-[11px] font-mono text-slate-400 hover:text-cyan-400 flex items-center space-x-1 shrink-0 ml-2"
+                        className="text-[11px] font-mono text-mc-muted hover:text-mc-accent flex items-center space-x-1 shrink-0 ml-2 transition-colors"
                       >
                         <span>CIS Benchmark</span>
                         <ExternalLink className="w-3 h-3" />

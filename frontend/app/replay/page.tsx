@@ -26,7 +26,6 @@ import {
   FileCheck2,
   FileInput
 } from "lucide-react";
-import { Navbar } from "@/components/layout/Navbar";
 
 interface ReplayStep {
   step_number: number;
@@ -317,10 +316,7 @@ export default function ReplayPage() {
   const activeStep = timeline[currentStepIndex] || timeline[0];
 
   return (
-    <div className="min-h-screen bg-soc-bg text-slate-100 flex flex-col font-sans">
-      <Navbar />
-
-      <main className="flex-1 max-w-7xl mx-auto w-full p-6 space-y-6">
+    <div className="flex-1 max-w-7xl mx-auto w-full p-6 space-y-6">
         {/* Top Header & Replay Controls */}
         <div className="bg-soc-panel border border-soc-border rounded-xl p-6 shadow-xl flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
           <div>
@@ -537,7 +533,6 @@ export default function ReplayPage() {
             </div>
           </div>
         )}
-      </main>
     </div>
   );
 }
