@@ -65,7 +65,7 @@ export const WorkflowCanvas: React.FC<WorkflowCanvasProps> = ({ initialGraph }) 
       event_type: "STAGE_STARTED",
       status: "pending",
       message: "SentinelX 12-Stage Multi-Agent Runtime initialized and standing by.",
-      timestamp: new Date().toISOString(),
+      timestamp: "2026-08-27T12:00:00.000Z",
     }
   ]);
 

@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useRef } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { Activity, Radio, Shield, CheckCircle, AlertCircle } from "lucide-react";
 import { WorkflowEvent } from "@/lib/types";
 
@@ -11,6 +11,11 @@ interface LiveEventFeedProps {
 
 export const LiveEventFeed: React.FC<LiveEventFeedProps> = ({ events, isConnected = true }) => {
   const scrollRef = useRef<HTMLDivElement>(null);
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   useEffect(() => {
     if (scrollRef.current) {
@@ -19,9 +24,10 @@ export const LiveEventFeed: React.FC<LiveEventFeedProps> = ({ events, isConnecte
   }, [events]);
 
   const formatTime = (isoString?: string) => {
-    if (!isoString) return new Date().toLocaleTimeString();
+    if (!isoString) return "--:--:--";
     try {
       const d = new Date(isoString);
+      if (isNaN(d.getTime())) return isoString;
       return d.toLocaleTimeString([], { hour12: false, hour: "2-digit", minute: "2-digit", second: "2-digit" });
     } catch {
       return isoString;
@@ -42,7 +48,7 @@ export const LiveEventFeed: React.FC<LiveEventFeedProps> = ({ events, isConnecte
   };
 
   return (
-    <div className="w-80 border-l border-soc-border bg-soc-bg flex flex-col h-full">
+    <div className="w-80 border-l border-soc-border bg-soc-bg flex flex-col h-full font-sans">
       {/* Header */}
       <div className="p-3 border-b border-soc-border flex items-center justify-between bg-soc-panel/50">
         <div className="flex items-center space-x-2">
@@ -76,8 +82,8 @@ export const LiveEventFeed: React.FC<LiveEventFeedProps> = ({ events, isConnecte
                 <span className="font-mono text-[11px] text-cyan-300 font-semibold">
                   {evt.agent_name.replace("Agent", "")}
                 </span>
-                <span className="font-mono text-[10px] text-slate-500">
-                  {formatTime(evt.timestamp)}
+                <span className="font-mono text-[10px] text-slate-500" suppressHydrationWarning>
+                  {mounted ? formatTime(evt.timestamp) : "--:--:--"}
                 </span>
               </div>
               <div className="flex items-start space-x-1.5 mt-0.5">
