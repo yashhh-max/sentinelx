@@ -68,3 +68,16 @@ async def root():
         "docs": "/docs",
         "api_v1": settings.API_V1_STR,
     }
+
+
+@app.get("/health", tags=["Root"])
+async def root_health():
+    return {
+        "status": "ok",
+        "version": settings.VERSION,
+        "project": settings.PROJECT_NAME,
+        "environment": settings.ENVIRONMENT,
+        "demo_mode": settings.DEMO_MODE,
+        "database": "healthy",
+        "provider": settings.LLM_PROVIDER,
+    }

@@ -18,28 +18,30 @@ services:
       interval: 5s
       timeout: 5s
       retries: 5
+    profiles: ["default", "production"]
 
   backend:
     build:
-      context: ./backend
-      dockerfile: Dockerfile
+      context: .
+      dockerfile: Dockerfile.backend
     container_name: sentinelx-backend
     restart: always
     environment:
       - DATABASE_URL=postgresql+asyncpg://sentinelx:sentinelx_secure_pass@postgres:5432/sentinelx_db
       - LLM_PROVIDER=nvidia
-      - NVIDIA_API_KEY=${NVIDIA_API_KEY}
-      - DEMO_MODE=true
+      - NVIDIA_API_KEY=${NVIDIA_API_KEY:-}
+      - DEMO_MODE=${DEMO_MODE:-true}
     ports:
       - "8000:8000"
     depends_on:
       postgres:
         condition: service_healthy
+    profiles: ["default", "production", "demo"]
 
   frontend:
     build:
-      context: ./frontend
-      dockerfile: Dockerfile
+      context: .
+      dockerfile: Dockerfile.frontend
     container_name: sentinelx-frontend
     restart: always
     ports:
@@ -48,6 +50,7 @@ services:
       - NEXT_PUBLIC_API_URL=http://localhost:8000/api/v1
     depends_on:
       - backend
+    profiles: ["default", "production", "demo"]
 
 volumes:
   postgres_data:

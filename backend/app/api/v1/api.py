@@ -13,11 +13,13 @@ from app.api.v1.endpoints import (
     benchmark,
     soc,
     replay,
+    system,
 )
 
 api_router = APIRouter()
 
 api_router.include_router(health.router, tags=["Health & Telemetry"])
+api_router.include_router(system.router, prefix="/system", tags=["System & Providers"])
 api_router.include_router(agents.router, prefix="/agents", tags=["Agent Runtime"])
 api_router.include_router(workflow.router, prefix="/workflow", tags=["Workflow & Visualization"])
 api_router.include_router(configs.router, prefix="/configs", tags=["Configurations"])

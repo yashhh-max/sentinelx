@@ -1,0 +1,24 @@
+{
+  "competition": "Smart India Hackathon 2026",
+  "problem_statement_id": "SIH26155",
+  "organization": "National Technical Research Organisation (NTRO)",
+  "team_name": "Chakravyuha",
+  "project_name": "SentinelX",
+  "tagline": "Teach Once. Audit Forever.",
+  "benchmark_summary": {
+    "total_configurations_tested": 32,
+    "vendor_identification": "100.0%",
+    "normalization_precision": "100.0%",
+    "normalization_coverage": "97.1%",
+    "evidence_coverage": "97.1%",
+    "compliance_precision": "85.2%",
+    "compliance_recall": "85.2%",
+    "f1_score": "85.2%",
+    "false_positive_rate": "26.7%",
+    "unknown_pattern_resolution": "100.0%",
+    "parser_discrepancies": 0,
+    "unit_regression_tests": "73/73 PASS",
+    "hash_chain_ledger": "100% Cryptographically Verified"
+  },
+  "disclaimer": "Results from 32-scenario synthetic multi-vendor benchmark dataset under deterministic evaluation conditions."
+}

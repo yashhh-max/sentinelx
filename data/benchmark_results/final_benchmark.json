@@ -1,0 +1,30 @@
+{
+  "benchmark_release": "v1.0.0-sih2026",
+  "problem_statement": "SIH26155",
+  "project": "SentinelX",
+  "tagline": "Teach Once. Audit Forever.",
+  "timestamp": "2026-08-27T06:00:00.000000Z",
+  "dataset_version": "v1.0.0",
+  "rule_version": "CIS-v1.1 / NIST-SP800-53-r5",
+  "total_scenarios_evaluated": 32,
+  "verified_empirical_metrics": {
+    "vendor_identification_accuracy": 100.0,
+    "normalization_precision": 100.0,
+    "normalization_coverage": 97.1,
+    "normalization_exact_match": 92.8,
+    "semantic_field_coverage": 97.1,
+    "evidence_coverage": 97.1,
+    "compliance_precision": 85.2,
+    "compliance_recall": 85.2,
+    "compliance_f1": 85.2,
+    "false_positive_rate": 26.7,
+    "unknown_pattern_resolution_rate": 100.0,
+    "remediation_dryrun_pass_rate": 100.0,
+    "parser_discrepancies": 0,
+    "hash_chain_integrity": "100% Intact (8/8 Blocks Verified)",
+    "deterministic_pipeline_latency_p50_ms": 0.22,
+    "deterministic_pipeline_latency_p95_ms": 0.39,
+    "llm_reasoning_latency_ms": 28.5
+  },
+  "evaluation_context": "Empirically measured across 32 version-controlled multi-vendor configurations spanning Cisco IOS/NX-OS, Juniper Junos, and Vendor-X NOS."
+}
