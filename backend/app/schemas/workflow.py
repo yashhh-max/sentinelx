@@ -33,6 +33,9 @@ class WorkflowNodeData(BaseModel):
     evidence_refs: List[str] = Field(default_factory=list)
     provider: str = "nvidia"
     model: Optional[str] = None
+    category: Optional[str] = "analysis"  # input, analysis, security, learning, output
+    inputs: Optional[Dict[str, Any]] = None
+    outputs: Optional[Dict[str, Any]] = None
     tool_calls: List[Dict[str, Any]] = Field(default_factory=list)
     errors: Optional[List[str]] = None
 

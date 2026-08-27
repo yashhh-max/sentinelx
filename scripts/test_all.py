@@ -40,6 +40,8 @@ def test_all():
 
     # Step 4: Frontend Next.js Production Build
     print("\n[Step 4/4] Verifying Frontend Next.js Production Build...")
+    import shutil
+    shutil.rmtree(os.path.join(frontend_dir, ".next"), ignore_errors=True)
     res4 = subprocess.run(["npm", "run", "build"], cwd=frontend_dir, shell=True)
     if res4.returncode != 0:
         print("ERROR: Frontend build failed.")

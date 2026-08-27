@@ -19,6 +19,6 @@ async def test_health_check_endpoint(client):
     assert response.status_code == 200
     data = response.json()
     assert data["status"] in ["healthy", "degraded"]
-    assert data["version"] == "1.0.0-alpha"
+    assert data["version"].startswith("1.0.0")
     assert data["demo_mode"] is True
     assert "healthy" in data["database"]

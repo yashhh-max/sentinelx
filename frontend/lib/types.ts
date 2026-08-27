@@ -10,6 +10,9 @@ export interface WorkflowNodeData extends Record<string, any> {
   evidence_refs: string[];
   provider: string;
   model?: string;
+  category?: "input" | "analysis" | "security" | "learning" | "output";
+  inputs?: Record<string, any>;
+  outputs?: Record<string, any>;
   tool_calls: Array<{
     tool_name: string;
     arguments: Record<string, any>;
@@ -32,6 +35,7 @@ export interface WorkflowEdge {
   source: string;
   target: string;
   animated?: boolean;
+  style?: Record<string, any>;
 }
 
 export interface WorkflowGraphResponse {

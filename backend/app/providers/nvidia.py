@@ -32,7 +32,7 @@ class NvidiaNemotronProvider(BaseLLMProvider):
         base_url: Optional[str] = None,
         model: Optional[str] = None,
     ):
-        self.api_key = api_key or settings.NVIDIA_API_KEY
+        self.api_key = api_key if api_key is not None else settings.NVIDIA_API_KEY
         self.base_url = base_url or settings.NVIDIA_BASE_URL
         self.model = model or settings.NVIDIA_MODEL
         super().__init__(provider_name="nvidia", default_model=self.model)

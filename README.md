@@ -109,6 +109,19 @@ npm run dev
 ```
 - Visual Console: `http://localhost:3000`
 - React Flow Visual Workflow: `http://localhost:3000/workflow`
+- Replay Player: `http://localhost:3000/replay`
+
+### View the Workflow
+
+Start:
+```bash
+python scripts/start_demo.py
+```
+
+Open:
+- Dashboard: `http://localhost:3000`
+- Workflow: `http://localhost:3000/workflow`
+- Replay: `http://localhost:3000/replay`
 
 ---
 

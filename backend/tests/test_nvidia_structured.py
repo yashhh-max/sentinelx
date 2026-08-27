@@ -22,8 +22,8 @@ async def test_local_provider_structured_output():
 
 @pytest.mark.asyncio
 async def test_nvidia_provider_initialization_and_health():
-    # When no API key is provided, health_check returns clean non-crashing degraded status
-    provider = NvidiaNemotronProvider(api_key=None)
+    # When empty API key is provided, health_check returns clean non-crashing degraded status
+    provider = NvidiaNemotronProvider(api_key="")
     health = await provider.health_check()
     assert health.provider_name == "nvidia"
     assert health.model_name == "nvidia/nemotron-3-ultra-550b-a55b"
