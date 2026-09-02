@@ -125,7 +125,41 @@ Open:
 
 ---
 
-## 5. Environment Variables (`.env`)
+## 5. SentinelX Copilot (AI Cybersecurity Control Plane)
+
+SentinelX Copilot is a natural-language security interface powered by **NVIDIA Nemotron 3 Ultra** (`nvidia/nemotron-3-ultra-550b-a55b`) that allows SecOps teams to ask natural language questions grounded in live audit records, deterministic verification, and cryptographic hash chains.
+
+```
+                      USER (Natural Language)
+                                │
+                                ▼
+                       SENTINELX COPILOT
+                                │
+                                ▼
+                   NVIDIA NEMOTRON 3 ULTRA
+                                │
+                                ▼
+                           TOOL ROUTER
+              ┌─────────────────┼─────────────────┐
+              ▼                 ▼                 ▼
+          READ TOOLS        SAFE TOOLS       ACTION TOOLS
+         (18 Tools)        (Simulation)       (Approval)
+              │                 │                 │
+              └─────────────────┼─────────────────┘
+                                ▼
+                     EVIDENCE-BACKED ANSWER
+                  (Citations + Actions + Proof)
+```
+
+### Key Capabilities:
+- **Evidence-Grounded Inquiries**: "Why was Router-17 marked non-compliant?" -> Returns exact source lines (`router17_perimeter.cfg:L143-L146`), CIS policy comparison, and verifier counter-hypothesis analysis.
+- **Cryptographic Ledger Proof**: "Verify the audit integrity of AUD-DEMO-001" -> Recalculates SHA-256 block hash chain from genesis to tip to prove zero tampering.
+- **Governed Remediation & Human Approval**: Proposes reversible CLI runbooks (`ip ssh version 2`) with zero-traffic-drop validation, strictly gating execution behind SecOps human approval.
+- **Prompt Injection Defense**: Untrusted configuration files are isolated and sanitized to prevent prompt override or secret exfiltration.
+
+---
+
+## 6. Environment Variables (`.env`)
 
 | Variable | Description | Default |
 | :--- | :--- | :--- |
@@ -138,16 +172,16 @@ Open:
 
 ---
 
-## 6. Running Tests
+## 7. Running Tests
 
 ```bash
-# Run backend test suite
+# Run backend test suite (83 automated test cases)
 pytest backend/tests -v
 ```
 
 ---
 
-## 7. SIH 2026 Phase Roadmap
+## 8. SIH 2026 Phase Roadmap
 - [x] **Phase 1**: Repository structure, Agent interface, Provider abstraction, Database models, Workflow schema, React Flow workflow skeleton, Synthetic datasets, Tests.
 - [x] **Phase 2**: Configuration ingestion, AST Parser, Line-level evidence slicing, Deterministic vendor identification.
 - [x] **Phase 3**: Vendor-neutral normalization engine, Deterministic CIS & NIST rule evaluation.
@@ -157,5 +191,7 @@ pytest backend/tests -v
 - [x] **Phase 7**: Adaptive knowledge memory & "Teach Once. Audit Forever" UI loop.
 - [x] **Phase 8**: Tamper-evident cryptographic hash-chain evidence ledger, CISO Executive & Technical Reporting, CSV/JSON Exports.
 - [x] **Phase 9**: Interactive 5-tab Next.js 14 SOC Console (Graph, Findings, Remediation, Teach Once, Executive Report).
-- [x] **Phase 10**: Full automated test suite (53/53 pytest passing, 0 build errors).
+- [x] **Phase 10**: Full automated test suite (83/83 pytest passing, 0 build errors).
+- [x] **Post-Freeze Enhancement**: SentinelX Copilot — Natural-Language Security Control Plane powered by NVIDIA Nemotron with RBAC and 22 grounded tools.
+
 

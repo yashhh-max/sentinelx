@@ -41,6 +41,8 @@ class NvidiaNemotronProvider(BaseLLMProvider):
             self.client = AsyncOpenAI(
                 api_key=self.api_key,
                 base_url=self.base_url,
+                timeout=10.0,
+                max_retries=1,
             )
         else:
             self.client = None

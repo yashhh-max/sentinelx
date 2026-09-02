@@ -9,6 +9,7 @@ from app.models.compliance import ComplianceRule
 from app.models.finding import Finding, RemediationPlan
 from app.models.learned_mapping import LearnedMapping
 from app.models.evidence import EvidenceRecord
+from app.models.copilot import CopilotSession, CopilotMessage, CopilotToolCall
 
 __all__ = [
     "Vendor",
@@ -22,4 +23,7 @@ __all__ = [
     "RemediationPlan",
     "LearnedMapping",
     "EvidenceRecord",
+    "CopilotSession",
+    "CopilotMessage",
+    "CopilotToolCall",
 ]

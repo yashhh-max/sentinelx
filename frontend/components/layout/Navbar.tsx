@@ -3,7 +3,8 @@
 import React from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ShieldCheck, GitFork, BarChart3, PlaySquare, Activity } from "lucide-react";
+import { ShieldCheck, GitFork, BarChart3, PlaySquare, Activity, Bot, Sparkles } from "lucide-react";
+import { useCopilot } from "@/components/copilot";
 
 const NAV_LINKS = [
   { href: "/workflow",  label: "Workflow Console", Icon: GitFork,     iconClass: "text-mc-accent" },
@@ -14,6 +15,7 @@ const NAV_LINKS = [
 
 export const Navbar: React.FC = () => {
   const pathname = usePathname();
+  const { toggleCopilot, status } = useCopilot();
 
   return (
     <header className="h-16 border-b border-mc-border bg-mc-panel/90 backdrop-blur-sm sticky top-0 z-50 px-6 flex items-center justify-between">
@@ -69,11 +71,25 @@ export const Navbar: React.FC = () => {
         })}
       </nav>
 
-      {/* ── NTRO / Engine Badge ─────────────────────────────────────── */}
+      {/* ── Copilot & Telemetry Controls ────────────────────────────── */}
       <div className="flex items-center space-x-3 flex-shrink-0">
+        {/* Copilot Action Trigger */}
+        <button
+          onClick={toggleCopilot}
+          data-cursor-hover
+          className="flex items-center space-x-1.5 px-3 py-1.5 rounded-sm bg-mc-panel hover:bg-mc-surface border border-mc-accent/50 hover:border-mc-accent text-mc-text text-xs font-mono font-semibold transition-all shadow-sm"
+          title="Open SentinelX Copilot Control Plane"
+        >
+          <Bot className="w-3.5 h-3.5 text-mc-accent" />
+          <span className="tracking-wider uppercase">Copilot</span>
+          <Sparkles className="w-2.5 h-2.5 text-mc-accent/80" />
+        </button>
+
         <div className="hidden sm:flex flex-col text-right">
           <span className="text-xs font-semibold text-mc-text tracking-wide">NTRO Compliance Engine</span>
-          <span className="text-[10px] text-mc-pass-fg font-mono tracking-wider">NVIDIA Nemotron 3 Ultra</span>
+          <span className="text-[10px] text-mc-pass-fg font-mono tracking-wider">
+            {status?.nvidia_available ? "NVIDIA Nemotron 3 Ultra" : "Grounding Engine"}
+          </span>
         </div>
         {/* Live pulse indicator */}
         <div className="relative w-2.5 h-2.5">

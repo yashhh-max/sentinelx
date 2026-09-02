@@ -12,8 +12,9 @@ from app.agents.verifier import AdversarialVerifierAgent
 from app.agents.remediation import RemediationAgent
 from app.agents.training import TrainingAgent, training_agent
 from app.agents.reporting import ReportingAgent, reporting_agent
+from app.agents.copilot import SentinelXCopilotAgent, copilot_agent
 
-# Auto-register all 10 core agents
+# Auto-register all core agents including Copilot Control Plane
 agent_registry.register(IngestionAgent)
 agent_registry.register(VendorIdentificationAgent)
 agent_registry.register(NormalizationAgent)
@@ -24,6 +25,7 @@ agent_registry.register(AdversarialVerifierAgent)
 agent_registry.register(RemediationAgent)
 agent_registry.register(TrainingAgent)
 agent_registry.register(ReportingAgent)
+agent_registry.register(SentinelXCopilotAgent)
 
 __all__ = [
     "BaseAgent",
@@ -41,4 +43,6 @@ __all__ = [
     "training_agent",
     "ReportingAgent",
     "reporting_agent",
+    "SentinelXCopilotAgent",
+    "copilot_agent",
 ]

@@ -14,6 +14,7 @@ from app.api.v1.endpoints import (
     soc,
     replay,
     system,
+    copilot,
 )
 
 api_router = APIRouter()
@@ -32,9 +33,4 @@ api_router.include_router(reports.router, prefix="/reports", tags=["Compliance R
 api_router.include_router(benchmark.router, prefix="/benchmark", tags=["Empirical Benchmarking"])
 api_router.include_router(soc.router, prefix="/soc", tags=["SOC Analytics Dashboard"])
 api_router.include_router(replay.router, prefix="/audits", tags=["Audit Replay & Demo"])
-
-
-
-
-
-
+api_router.include_router(copilot.router, prefix="/copilot", tags=["SentinelX Copilot Control Plane"])

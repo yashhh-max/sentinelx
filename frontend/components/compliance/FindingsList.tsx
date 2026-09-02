@@ -27,6 +27,8 @@ import {
 import { ComplianceAuditResponse, FindingRecord } from "@/lib/api";
 import { VerdictStamp } from "@/components/ui/VerdictStamp";
 import { SectionNumeral } from "@/components/ui/SectionNumeral";
+import { useCopilot } from "@/components/copilot";
+import { Bot } from "lucide-react";
 
 interface FindingsListProps {
   auditResult: ComplianceAuditResponse | null;
@@ -35,6 +37,7 @@ interface FindingsListProps {
 export const FindingsList: React.FC<FindingsListProps> = ({ auditResult }) => {
   const [filterSeverity, setFilterSeverity] = useState<string>("ALL");
   const cardsRef = useRef<HTMLDivElement>(null);
+  const { openCopilot } = useCopilot();
 
   // ── Staggered card reveal on scroll ─────────────────────────────
   useGSAP(() => {
@@ -250,6 +253,26 @@ export const FindingsList: React.FC<FindingsListProps> = ({ auditResult }) => {
                   </div>
 
                   <div className="flex items-center space-x-2 flex-shrink-0">
+                    {/* Ask Copilot Button */}
+                    <button
+                      onClick={() =>
+                        openCopilot(
+                          {
+                            audit_id: auditResult.audit_id,
+                            finding_id: fnd.finding_id,
+                            vendor: auditResult.vendor,
+                          },
+                          `Why was this '${fnd.title}' control flagged as non-compliant?`
+                        )
+                      }
+                      data-cursor-hover
+                      className="flex items-center space-x-1 text-[10px] font-mono px-2 py-0.5 rounded-sm bg-mc-panel hover:bg-mc-surface border border-mc-accent/50 text-mc-accent hover:text-mc-text transition-colors tracking-wider uppercase font-semibold shadow-sm"
+                      title="Ask SentinelX Copilot about this finding"
+                    >
+                      <Bot className="w-3 h-3" />
+                      <span>Ask Copilot</span>
+                    </button>
+
                     {/* Adversarial Verifier Badge */}
                     <span className="flex items-center space-x-1 text-[10px] font-mono px-2 py-0.5 rounded-sm bg-mc-bg text-mc-pass-fg border border-mc-pass/40 font-bold">
                       <ShieldCheck className="w-3 h-3" />

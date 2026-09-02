@@ -1,16 +1,16 @@
 {
   "total_scenarios_evaluated": 32,
   "error_distribution": {
-    "MATCH": 24,
-    "PARSER_ERROR": 3,
+    "MATCH": 23,
+    "PARSER_ERROR": 4,
     "INSUFFICIENT_EVIDENCE_ERROR": 5
   },
   "normalization_diagnostics": {
     "expected_fields_total": 69,
-    "extracted_fields_total": 69,
-    "exact_matches_total": 65,
-    "normalization_coverage_pct": 100.0,
-    "normalization_exact_match_accuracy_pct": 94.2
+    "extracted_fields_total": 67,
+    "exact_matches_total": 63,
+    "normalization_coverage_pct": 97.1,
+    "normalization_exact_match_accuracy_pct": 91.3
   },
   "per_rule_metrics": {
     "CIS-SSH-001": {
@@ -54,13 +54,13 @@
       "false_positive_rate": 0.0
     },
     "CIS-MGMT-005": {
-      "TP": 2,
+      "TP": 1,
       "FP": 0,
       "TN": 29,
-      "FN": 1,
+      "FN": 2,
       "precision": 100.0,
-      "recall": 66.7,
-      "f1": 80.0,
+      "recall": 33.3,
+      "f1": 50.0,
       "false_positive_rate": 0.0
     }
   },
@@ -86,13 +86,13 @@
       "false_positive_rate": 9.5
     },
     "Vendor-X": {
-      "TP": 6,
+      "TP": 5,
       "FP": 0,
       "TN": 44,
-      "FN": 0,
+      "FN": 1,
       "precision": 100.0,
-      "recall": 100.0,
-      "f1": 100.0,
+      "recall": 83.3,
+      "f1": 90.9,
       "false_positive_rate": 0.0
     }
   },
@@ -224,16 +224,16 @@
       "error_category": "PARSER_ERROR",
       "reason": "Missed expected findings: ['CIS-MGMT-005']",
       "expected_findings": [
-        "CIS-LOG-003",
+        "CIS-SSH-001",
         "CIS-TELNET-002",
+        "CIS-LOG-003",
         "CIS-MGMT-005",
-        "CIS-AUTH-004",
-        "CIS-SSH-001"
+        "CIS-AUTH-004"
       ],
       "actual_findings": [
-        "CIS-AUTH-004",
         "CIS-SSH-001",
         "CIS-LOG-003",
+        "CIS-AUTH-004",
         "CIS-TELNET-002"
       ],
       "extracted_fields": {
@@ -546,7 +546,6 @@
         "management.telnet.enabled": false,
         "logging.syslog_enabled": true,
         "authentication.aaa_enabled": false,
-        "management.session_timeout_seconds": 900,
         "management.ssh.enabled": true
       }
     },
@@ -562,7 +561,6 @@
         "management.telnet.enabled": false,
         "logging.syslog_enabled": true,
         "authentication.aaa_enabled": false,
-        "management.session_timeout_seconds": 600,
         "management.ssh.enabled": true
       }
     },
@@ -582,7 +580,6 @@
         "management.telnet.enabled": true,
         "logging.syslog_enabled": true,
         "authentication.aaa_enabled": false,
-        "management.session_timeout_seconds": 900,
         "management.ssh.enabled": true
       }
     },
@@ -598,7 +595,6 @@
         "management.telnet.enabled": false,
         "logging.syslog_enabled": true,
         "authentication.aaa_enabled": false,
-        "management.session_timeout_seconds": 900,
         "management.ssh.enabled": true
       }
     },
@@ -618,7 +614,6 @@
         "management.telnet.enabled": false,
         "logging.syslog_enabled": false,
         "authentication.aaa_enabled": false,
-        "management.session_timeout_seconds": 900,
         "management.ssh.enabled": true
       }
     },
@@ -626,23 +621,21 @@
       "scenario_id": "VENDORX-MULTI-28",
       "vendor": "Vendor-X",
       "category": "Multi-Finding",
-      "error_category": "MATCH",
-      "reason": "Evaluation matches ground truth",
+      "error_category": "PARSER_ERROR",
+      "reason": "Missed expected findings: ['CIS-MGMT-005']",
       "expected_findings": [
         "CIS-LOG-003",
-        "CIS-TELNET-002",
-        "CIS-MGMT-005"
+        "CIS-MGMT-005",
+        "CIS-TELNET-002"
       ],
       "actual_findings": [
         "CIS-LOG-003",
-        "CIS-TELNET-002",
-        "CIS-MGMT-005"
+        "CIS-TELNET-002"
       ],
       "extracted_fields": {
         "management.telnet.enabled": true,
         "logging.syslog_enabled": false,
         "authentication.aaa_enabled": false,
-        "management.session_timeout_seconds": 3600,
         "management.ssh.enabled": false
       }
     },
@@ -658,7 +651,6 @@
         "management.telnet.enabled": false,
         "logging.syslog_enabled": true,
         "authentication.aaa_enabled": false,
-        "management.session_timeout_seconds": 900,
         "management.ssh.enabled": true
       }
     },
@@ -674,7 +666,6 @@
         "management.telnet.enabled": false,
         "logging.syslog_enabled": true,
         "authentication.aaa_enabled": false,
-        "management.session_timeout_seconds": 900,
         "management.ssh.enabled": true
       }
     },
@@ -694,7 +685,6 @@
         "management.telnet.enabled": true,
         "logging.syslog_enabled": true,
         "authentication.aaa_enabled": false,
-        "management.session_timeout_seconds": 900,
         "management.ssh.enabled": true
       }
     },
@@ -710,7 +700,6 @@
         "management.telnet.enabled": false,
         "logging.syslog_enabled": true,
         "authentication.aaa_enabled": false,
-        "management.session_timeout_seconds": 900,
         "management.ssh.enabled": true
       }
     }
