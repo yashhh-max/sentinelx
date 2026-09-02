@@ -5,7 +5,7 @@ import { CopilotChatResponse } from "@/lib/api";
 import { ToolExecutionTrace } from "./ToolExecution";
 import { EvidenceCitationCard } from "./EvidenceCitation";
 import { CopilotActionCard } from "./ActionCard";
-import { Bot, User, ShieldCheck, Cpu } from "lucide-react";
+import { Bot, User, ShieldCheck, Cpu, Zap, Activity, CheckCircle2 } from "lucide-react";
 
 export interface MessageItem {
   id: string;
@@ -17,6 +17,9 @@ export interface MessageItem {
 
 export function ChatMessage({ message }: { message: MessageItem }) {
   const isUser = message.role === "user";
+  const isFastPath = message.data?.execution_mode === "FAST_FACTUAL";
+  const summary = message.data?.finding_summary;
+  const telemetry = message.data?.telemetry;
 
   return (
     <div className={`flex flex-col space-y-2 ${isUser ? "items-end" : "items-start"}`}>
@@ -31,15 +34,23 @@ export function ChatMessage({ message }: { message: MessageItem }) {
           <>
             <Bot className="w-3.5 h-3.5 text-mc-accent" />
             <span className="text-mc-text font-semibold">SentinelX Copilot</span>
-            {message.data?.provider_used && (
-              <span className="flex items-center space-x-1 text-[9px] px-1.5 py-0.2 rounded-sm bg-mc-bg border border-mc-border text-mc-accent">
+
+            {/* Execution Path Badge */}
+            {isFastPath ? (
+              <span className="flex items-center space-x-1 text-[9px] px-1.5 py-0.5 rounded-sm bg-mc-pass-bg/40 border border-mc-pass-fg/30 text-mc-pass-fg font-mono">
+                <Zap className="w-2.5 h-2.5" />
+                <span>FAST FACTUAL</span>
+              </span>
+            ) : (
+              <span className="flex items-center space-x-1 text-[9px] px-1.5 py-0.5 rounded-sm bg-mc-accent/10 border border-mc-accent/30 text-mc-accent font-mono">
                 <Cpu className="w-2.5 h-2.5" />
-                <span>{message.data.provider_used === "nvidia" ? "Nemotron 3 Ultra" : "Local Grounding Engine"}</span>
+                <span>NEMOTRON REASONING</span>
               </span>
             )}
+
             {message.data?.confidence && (
               <span
-                className={`text-[9px] px-1.5 py-0.2 rounded-sm font-bold uppercase tracking-widest ${
+                className={`text-[9px] px-1.5 py-0.5 rounded-sm font-bold uppercase tracking-widest ${
                   message.data.confidence === "HIGH"
                     ? "bg-mc-pass-bg text-mc-pass-fg border border-mc-pass-fg/30"
                     : message.data.confidence === "MEDIUM"
@@ -62,6 +73,47 @@ export function ChatMessage({ message }: { message: MessageItem }) {
             : "bg-mc-panel/90 border border-mc-border/80 text-mc-text/95 font-body shadow-lg"
         }`}
       >
+        {/* Precomputed Finding Summary Stamp Card (if present) */}
+        {summary && (
+          <div className="mb-3 p-3 rounded bg-mc-bg border border-mc-border/90 space-y-2">
+            <div className="flex items-center justify-between border-b border-mc-border/50 pb-1.5">
+              <span className="text-[10px] font-mono font-bold text-mc-accent uppercase tracking-wider">
+                [ FINDING SUMMARY STAMP ]
+              </span>
+              <span className="text-[9px] font-mono px-1.5 py-0.5 rounded bg-mc-fail-bg text-mc-fail-fg border border-mc-fail-fg/30 font-bold">
+                {summary.risk} RISK
+              </span>
+            </div>
+            <div className="grid grid-cols-2 gap-2 text-[11px] font-mono">
+              <div>
+                <span className="text-mc-muted block text-[10px]">DEVICE & CONTROL</span>
+                <span className="text-mc-text font-semibold">{summary.device} / {summary.control_id}</span>
+              </div>
+              <div>
+                <span className="text-mc-muted block text-[10px]">VERIFIER STATUS</span>
+                <span className="text-mc-pass-fg font-semibold flex items-center space-x-1">
+                  <CheckCircle2 className="w-3 h-3 inline" />
+                  <span>{summary.verification_status}</span>
+                </span>
+              </div>
+              <div>
+                <span className="text-mc-muted block text-[10px]">DETECTED STATE</span>
+                <span className="text-mc-fail-fg font-medium">{summary.actual}</span>
+              </div>
+              <div>
+                <span className="text-mc-muted block text-[10px]">REQUIRED STATE</span>
+                <span className="text-mc-pass-fg font-medium">{summary.expected}</span>
+              </div>
+            </div>
+            {summary.evidence_ref && (
+              <div className="text-[10px] font-mono text-mc-muted pt-1 border-t border-mc-border/40">
+                <span>AUTHORITATIVE EVIDENCE: </span>
+                <span className="text-mc-text">{summary.evidence_ref}</span>
+              </div>
+            )}
+          </div>
+        )}
+
         {/* Render formatted message text */}
         <div className="space-y-3 whitespace-pre-wrap text-xs font-body">
           {message.content.split("\n\n").map((para, i) => {
@@ -80,6 +132,23 @@ export function ChatMessage({ message }: { message: MessageItem }) {
             );
           })}
         </div>
+
+        {/* Latency & Telemetry Micro-Pill */}
+        {telemetry && (
+          <div className="mt-3 pt-2 border-t border-mc-border/40 flex items-center space-x-3 text-[9px] font-mono text-mc-muted">
+            <span className="flex items-center space-x-1">
+              <Activity className="w-2.5 h-2.5 text-mc-accent" />
+              <span>TOTAL: {telemetry.total_latency_ms}ms</span>
+            </span>
+            <span>INTENT: {telemetry.intent_classification_ms}ms</span>
+            <span>RETRIEVAL: {telemetry.retrieval_ms}ms</span>
+            {telemetry.llm_ms > 0 && <span>LLM: {telemetry.llm_ms}ms</span>}
+            <span>GUARD: {telemetry.guard_ms}ms</span>
+            {telemetry.cache_hit && (
+              <span className="text-mc-pass-fg font-bold">⚡ CACHE HIT</span>
+            )}
+          </div>
+        )}
 
         {/* Tool Activity Trace */}
         {message.data?.tools_used && message.data.tools_used.length > 0 && (

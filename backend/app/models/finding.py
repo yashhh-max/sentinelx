@@ -20,8 +20,8 @@ class Finding(Base):
     id: Mapped[str] = mapped_column(String(36), primary_key=True, default=generate_uuid)
     audit_id: Mapped[str] = mapped_column(String(36), ForeignKey("audits.id"), index=True)
     rule_id: Mapped[str] = mapped_column(String(36), ForeignKey("compliance_rules.id"), index=True)
-    status: Mapped[str] = mapped_column(String(30), default="FAIL")  # PASS, FAIL, ERROR, MANUAL_REVIEW
-    severity: Mapped[str] = mapped_column(String(20), default="MEDIUM")  # LOW, MEDIUM, HIGH, CRITICAL
+    status: Mapped[str] = mapped_column(String(30), default="FAIL", index=True)  # PASS, FAIL, ERROR, MANUAL_REVIEW
+    severity: Mapped[str] = mapped_column(String(20), default="MEDIUM", index=True)  # LOW, MEDIUM, HIGH, CRITICAL
     
     # State inspection
     field_path: Mapped[str] = mapped_column(String(100))
@@ -33,14 +33,14 @@ class Finding(Base):
     line_start: Mapped[Optional[int]] = mapped_column(Integer, nullable=True)
     line_end: Mapped[Optional[int]] = mapped_column(Integer, nullable=True)
     raw_evidence: Mapped[Optional[str]] = mapped_column(Text, nullable=True)
-    evidence_ref: Mapped[Optional[str]] = mapped_column(String(50), nullable=True)  # e.g., EV-104
+    evidence_ref: Mapped[Optional[str]] = mapped_column(String(50), nullable=True, index=True)  # e.g., EV-104
     
     # Adversarial Verification Result
     verifier_status: Mapped[str] = mapped_column(String(30), default="UNVERIFIED")  # CONFIRMED, LIKELY_TRUE, LIKELY_FALSE, REQUIRES_HUMAN_REVIEW
     verifier_confidence: Mapped[float] = mapped_column(Float, default=1.0)
     verifier_reasoning: Mapped[Optional[str]] = mapped_column(Text, nullable=True)
     
-    created_at: Mapped[datetime] = mapped_column(DateTime, default=lambda: datetime.now(timezone.utc))
+    created_at: Mapped[datetime] = mapped_column(DateTime, default=lambda: datetime.now(timezone.utc), index=True)
 
     audit: Mapped["Audit"] = relationship("Audit", back_populates="findings")  # type: ignore # noqa: F821
     rule: Mapped["ComplianceRule"] = relationship("ComplianceRule", back_populates="findings")

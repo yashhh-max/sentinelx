@@ -50,9 +50,9 @@ class Audit(Base):
 
     id: Mapped[str] = mapped_column(String(36), primary_key=True, default=generate_uuid)
     title: Mapped[str] = mapped_column(String(255))
-    device_id: Mapped[Optional[str]] = mapped_column(String(36), ForeignKey("devices.id"), nullable=True)
-    status: Mapped[str] = mapped_column(String(50), default="PENDING")  # PENDING, RUNNING, COMPLETED, FAILED, WAITING_APPROVAL
-    framework: Mapped[str] = mapped_column(String(50), default="CIS")  # CIS, NIST, ALL
+    device_id: Mapped[Optional[str]] = mapped_column(String(36), ForeignKey("devices.id"), nullable=True, index=True)
+    status: Mapped[str] = mapped_column(String(50), default="PENDING", index=True)  # PENDING, RUNNING, COMPLETED, FAILED, WAITING_APPROVAL
+    framework: Mapped[str] = mapped_column(String(50), default="CIS", index=True)  # CIS, NIST, ALL
     compliance_score: Mapped[Optional[float]] = mapped_column(Float, nullable=True)
     findings_count_critical: Mapped[int] = mapped_column(Integer, default=0)
     findings_count_high: Mapped[int] = mapped_column(Integer, default=0)
@@ -61,7 +61,7 @@ class Audit(Base):
     config_hash: Mapped[Optional[str]] = mapped_column(String(64), nullable=True)
     started_at: Mapped[Optional[datetime]] = mapped_column(DateTime, nullable=True)
     completed_at: Mapped[Optional[datetime]] = mapped_column(DateTime, nullable=True)
-    created_at: Mapped[datetime] = mapped_column(DateTime, default=lambda: datetime.now(timezone.utc))
+    created_at: Mapped[datetime] = mapped_column(DateTime, default=lambda: datetime.now(timezone.utc), index=True)
 
     device: Mapped[Optional[Device]] = relationship("Device", back_populates="audits")
     files: Mapped[List["AuditFile"]] = relationship("AuditFile", back_populates="audit", cascade="all, delete-orphan")

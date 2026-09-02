@@ -176,11 +176,12 @@ class NvidiaNemotronProvider(BaseLLMProvider):
 
         start_time = time.time()
         try:
-            # Send a minimal test prompt
+            # Send a minimal test prompt with short timeout
             res = await self.client.chat.completions.create(
                 model=self.model,
                 messages=[{"role": "user", "content": "ping"}],
                 max_tokens=5,
+                timeout=2.0
             )
             latency_ms = int((time.time() - start_time) * 1000)
             return HealthStatus(

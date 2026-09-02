@@ -153,10 +153,38 @@ export interface ToolActivityRecord {
   duration_ms: number;
 }
 
+export interface FindingSummary {
+  finding_id: string;
+  device: string;
+  control_id: string;
+  status: string;
+  expected: string;
+  actual: string;
+  evidence_id?: string;
+  evidence_ref?: string;
+  verification_status: string;
+  risk: string;
+}
+
+export interface CopilotTelemetry {
+  intent_classification_ms: number;
+  retrieval_ms: number;
+  llm_ms: number;
+  guard_ms: number;
+  total_latency_ms: number;
+  cache_hit: boolean;
+  tool_count: number;
+  execution_mode: string;
+  guard_verified: boolean;
+  guard_retries: number;
+}
+
 export interface CopilotChatResponse {
   answer: string;
   confidence: "HIGH" | "MEDIUM" | "LOW" | "INSUFFICIENT_EVIDENCE";
   intent: string;
+  execution_mode?: "FAST_FACTUAL" | "REASONING";
+  finding_summary?: FindingSummary;
   citations: EvidenceCitation[];
   tools_used: ToolActivityRecord[];
   actions: CopilotAction[];
@@ -164,6 +192,7 @@ export interface CopilotChatResponse {
   provider_used: string;
   latency_ms: number;
   reasoning_summary?: string;
+  telemetry?: CopilotTelemetry;
 }
 
 export interface CopilotStatus {

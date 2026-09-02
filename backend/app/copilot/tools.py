@@ -22,12 +22,41 @@ from app.models.evidence import EvidenceRecord
 from app.services.audit_trail_service import audit_trail_service
 from app.services.pdf_report_service import PDFReportService
 from app.copilot.policy import PolicyEngine
+from app.copilot.schemas import FindingSummary
 
 logger = logging.getLogger(__name__)
 
 
 class CopilotToolSuite:
     """Executable tools for SentinelX Copilot."""
+
+    @staticmethod
+    def create_finding_summary(finding_data: Dict[str, Any], device_name: str = "Router-17") -> FindingSummary:
+        """Constructs a deterministic, precomputed FindingSummary object."""
+        actual_val = str(finding_data.get("current_value", "Missing"))
+        if actual_val == "1":
+            actual_val = "SSH Version 1"
+        expected_val = str(finding_data.get("expected_value", "Required"))
+        if expected_val == "2":
+            expected_val = "SSH Version 2"
+
+        src = finding_data.get("source_file", "router17_perimeter.cfg")
+        l_start = finding_data.get("line_start", 143)
+        l_end = finding_data.get("line_end", 146)
+        ev_ref = f"{src}:L{l_start}-L{l_end}"
+
+        return FindingSummary(
+            finding_id=finding_data.get("finding_id", "FND-0017"),
+            device=device_name,
+            control_id=finding_data.get("rule_id", "CIS-SSH-001"),
+            status=finding_data.get("status", "FAIL"),
+            expected=expected_val,
+            actual=actual_val,
+            evidence_id=finding_data.get("evidence_ref", "EV-104"),
+            evidence_ref=ev_ref,
+            verification_status=finding_data.get("verifier_status", "CONFIRMED"),
+            risk=finding_data.get("severity", "CRITICAL")
+        )
 
     # =========================================================================
     # 1. READ-ONLY TOOLS

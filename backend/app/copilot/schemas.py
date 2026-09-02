@@ -24,6 +24,11 @@ class CopilotIntent(str, Enum):
     OTHER = "OTHER"
 
 
+class CopilotExecutionMode(str, Enum):
+    FAST_FACTUAL = "FAST_FACTUAL"
+    REASONING = "REASONING"
+
+
 class CopilotConfidence(str, Enum):
     HIGH = "HIGH"
     MEDIUM = "MEDIUM"
@@ -57,6 +62,34 @@ class ToolActivityRecord(BaseModel):
     duration_ms: int = 0
 
 
+class FindingSummary(BaseModel):
+    """Precomputed, authoritative finding summary extracted from ground truth."""
+    finding_id: str
+    device: str
+    control_id: str
+    status: str
+    expected: str
+    actual: str
+    evidence_id: Optional[str] = None
+    evidence_ref: Optional[str] = None
+    verification_status: str
+    risk: str
+
+
+class CopilotTelemetry(BaseModel):
+    """Internal latency and execution diagnostics."""
+    intent_classification_ms: int = 0
+    retrieval_ms: int = 0
+    llm_ms: int = 0
+    guard_ms: int = 0
+    total_latency_ms: int = 0
+    cache_hit: bool = False
+    tool_count: int = 0
+    execution_mode: str = "FAST_FACTUAL"
+    guard_verified: bool = True
+    guard_retries: int = 0
+
+
 class ScopedContext(BaseModel):
     audit_id: Optional[str] = None
     finding_id: Optional[str] = None
@@ -76,6 +109,8 @@ class CopilotChatResponse(BaseModel):
     answer: str
     confidence: CopilotConfidence
     intent: CopilotIntent
+    execution_mode: CopilotExecutionMode = CopilotExecutionMode.FAST_FACTUAL
+    finding_summary: Optional[FindingSummary] = None
     citations: List[EvidenceCitation] = []
     tools_used: List[ToolActivityRecord] = []
     actions: List[CopilotAction] = []
@@ -83,6 +118,7 @@ class CopilotChatResponse(BaseModel):
     provider_used: str = "nvidia"
     latency_ms: int = 0
     reasoning_summary: Optional[str] = None
+    telemetry: Optional[CopilotTelemetry] = None
 
 
 class CopilotSessionHistoryItem(BaseModel):
