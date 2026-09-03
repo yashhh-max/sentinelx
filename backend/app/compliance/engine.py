@@ -52,13 +52,49 @@ class ComplianceEngine:
     ) -> Tuple[bool, str]:
         """
         Validates if a compliance rule applies to a specific vendor/platform.
+        Vendor-specific rules must only execute when the device vendor scope matches.
+        Unknown vendors (like Vendor-X) must not inherit Cisco-specific or Juniper-specific rules.
         Returns (is_applicable, reason).
         """
-        if vendor:
-            v_clean = vendor.strip().lower()
-            sup_v = [v.strip().lower() for v in rule.supported_vendors]
-            if "all" not in sup_v and not any(sv in v_clean or v_clean in sv for sv in sup_v):
-                return False, f"Rule {rule.rule_id} is scoped to {rule.supported_vendors}; device is {vendor}"
+        sup_v = [v.strip().lower() for v in rule.supported_vendors]
+
+        # 1. Vendor-agnostic rules ("ALL") apply across all platforms
+        if "all" in sup_v:
+            if platform and rule.supported_platforms:
+                p_clean = platform.strip().lower()
+                sup_p = [p.strip().lower() for p in rule.supported_platforms]
+                if "all" not in sup_p and not any(sp in p_clean or p_clean in sp for sp in sup_p):
+                    return False, f"Rule {rule.rule_id} is scoped to platforms {rule.supported_platforms}; device is {platform}"
+            return True, "APPLICABLE"
+
+        # 2. Vendor-specific rules require an identified, matching vendor
+        if not vendor or vendor.strip().lower() in ["unknown", "unknown vendor", "genericnos"]:
+            return False, f"Rule {rule.rule_id} is scoped to {rule.supported_vendors}; device vendor is unknown"
+
+        v_clean = vendor.strip().lower()
+
+        # Check vendor match ensuring Vendor-X does NOT falsely match Cisco/Juniper
+        is_vendor_matched = False
+        for sv in sup_v:
+            if sv == v_clean:
+                is_vendor_matched = True
+                break
+            # Word-level match
+            v_words = v_clean.replace("-", " ").replace("_", " ").split()
+            sv_words = sv.replace("-", " ").replace("_", " ").split()
+            if any(w in sv_words for w in v_words if w not in ["nos", "os", "proprietary", "unknown"]):
+                # Ensure no false match between vendor and cisco/juniper
+                if ("cisco" in sv or "juniper" in sv) and "vendor" in v_clean:
+                    continue
+                is_vendor_matched = True
+                break
+            # Handle vendor-x vs vendorx
+            if sv.replace("-", "").replace(" ", "").lower() == v_clean.replace("-", "").replace(" ", "").lower():
+                is_vendor_matched = True
+                break
+
+        if not is_vendor_matched:
+            return False, f"Rule {rule.rule_id} is scoped to {rule.supported_vendors}; device is {vendor}"
 
         if platform and rule.supported_platforms:
             p_clean = platform.strip().lower()
@@ -95,9 +131,8 @@ class ComplianceEngine:
                 return False, "INSUFFICIENT_EVIDENCE"
             # If checking positive boolean (e.g. syslog == True) and field is absent
             if op in ["eq", "=="] and expected_val is True:
-                # If explicitly False -> FAIL; if completely None -> INSUFFICIENT_EVIDENCE
                 return False, "INSUFFICIENT_EVIDENCE"
-            return False, "FAIL"
+            return False, "INSUFFICIENT_EVIDENCE"
 
         try:
             if op in ["eq", "=="]:
@@ -152,6 +187,8 @@ class ComplianceEngine:
     ) -> ComplianceAuditSummary:
         """
         Execute deterministic evaluation of all applicable rules against normalized configuration.
+        Preserves exact source filename, exact line evidence, and enforces zero-false-positive evidence pipeline.
+        Never treats missing evidence as FAIL.
         """
         rules = self.loader.get_rules_by_framework(framework)
 
@@ -167,36 +204,71 @@ class ComplianceEngine:
         med_count = 0
         low_count = 0
 
+        effective_vendor = vendor or normalized_config.vendor or "unknown"
+        effective_platform = platform or normalized_config.os_family or "unknown"
+
+        # Determine real source filename from evidence map or unknown patterns
+        candidate_filename = None
+        for ev in normalized_config.evidence_map.values():
+            if ev.source_file and ev.source_file != "config.cfg":
+                candidate_filename = ev.source_file
+                break
+        if not candidate_filename and normalized_config.unknown_patterns:
+            candidate_filename = normalized_config.unknown_patterns[0].source_file
+        effective_source_file = candidate_filename or "config.cfg"
+
+        is_unknown_vendor = effective_vendor.lower() in ["vendor-x", "vendorx", "unknown", "unknown vendor", "genericnos"]
+
         for rule in rules:
             # 1. Applicability Scoping Check
-            is_app, app_reason = self.check_rule_applicability(rule, vendor=vendor, platform=platform)
+            is_app, app_reason = self.check_rule_applicability(rule, vendor=effective_vendor, platform=effective_platform)
             if not is_app:
                 na_count += 1
                 continue
 
             # 2. Field Resolution
             exists, current_val = self._get_nested_field(normalized_config, rule.field_path)
-
-            # 3. Deterministic Evaluation
-            is_passed, eval_status = self._evaluate_operator(
-                current_val,
-                rule.operator,
-                rule.expected_value,
-                evidence_required=rule.evidence_required
-            )
-
-            # Retrieve line-level evidence from evidence_map
             ev_meta = normalized_config.evidence_map.get(rule.field_path)
-            source_file = ev_meta.source_file if ev_meta else "config.cfg"
+
+            source_file = ev_meta.source_file if ev_meta else effective_source_file
             line_start = ev_meta.line_start if ev_meta else None
             line_end = ev_meta.line_end if ev_meta else None
             raw_evidence = "\n".join(ev_meta.raw_lines) if ev_meta and ev_meta.raw_lines else None
             evidence_ref = f"EV-{rule.rule_id}"
 
+            # 3. Deterministic Evaluation & Evidence Requirements
+            if ev_meta is None:
+                op_lower = rule.operator.lower()
+                # Negative restriction control: absence means service is unconfigured / disabled -> PASS
+                if op_lower in ["eq", "=="] and (rule.expected_value is False or rule.expected_value is None):
+                    is_passed = True
+                    eval_status = "PASS"
+                elif is_unknown_vendor or rule.evidence_required:
+                    # For unknown / Vendor-X configurations, absence of evidence must NEVER be treated as FAIL
+                    is_passed = False
+                    eval_status = "INSUFFICIENT_EVIDENCE"
+                else:
+                    # Standard known vendor evaluation (e.g. Cisco closed-world CIS benchmark)
+                    is_passed, eval_status = self._evaluate_operator(
+                        current_val,
+                        rule.operator,
+                        rule.expected_value,
+                        evidence_required=rule.evidence_required
+                    )
+            else:
+                # Direct evidence is present in configuration -> evaluate value
+                is_passed, eval_status = self._evaluate_operator(
+                    current_val,
+                    rule.operator,
+                    rule.expected_value,
+                    evidence_required=rule.evidence_required
+                )
+
             if is_passed and eval_status == "PASS":
                 passed_count += 1
             elif eval_status == "INSUFFICIENT_EVIDENCE":
                 insufficient_count += 1
+                # Requirement 11: Do not fabricate findings when evidence is absent
             else:
                 failed_count += 1
                 # Deduplication key

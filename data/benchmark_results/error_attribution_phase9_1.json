@@ -1,8 +1,8 @@
 {
   "total_scenarios_evaluated": 32,
   "error_distribution": {
-    "MATCH": 23,
-    "PARSER_ERROR": 4,
+    "MATCH": 22,
+    "PARSER_ERROR": 5,
     "INSUFFICIENT_EVIDENCE_ERROR": 5
   },
   "normalization_diagnostics": {
@@ -34,13 +34,13 @@
       "false_positive_rate": 0.0
     },
     "CIS-LOG-003": {
-      "TP": 6,
+      "TP": 4,
       "FP": 5,
       "TN": 21,
-      "FN": 0,
-      "precision": 54.5,
-      "recall": 100.0,
-      "f1": 70.6,
+      "FN": 2,
+      "precision": 44.4,
+      "recall": 66.7,
+      "f1": 53.3,
       "false_positive_rate": 19.2
     },
     "CIS-AUTH-004": {
@@ -86,13 +86,13 @@
       "false_positive_rate": 9.5
     },
     "Vendor-X": {
-      "TP": 5,
+      "TP": 3,
       "FP": 0,
       "TN": 44,
-      "FN": 1,
+      "FN": 3,
       "precision": 100.0,
-      "recall": 83.3,
-      "f1": 90.9,
+      "recall": 50.0,
+      "f1": 66.7,
       "false_positive_rate": 0.0
     }
   },
@@ -225,16 +225,16 @@
       "reason": "Missed expected findings: ['CIS-MGMT-005']",
       "expected_findings": [
         "CIS-TELNET-002",
-        "CIS-MGMT-005",
-        "CIS-SSH-001",
+        "CIS-LOG-003",
         "CIS-AUTH-004",
-        "CIS-LOG-003"
+        "CIS-MGMT-005",
+        "CIS-SSH-001"
       ],
       "actual_findings": [
-        "CIS-LOG-003",
         "CIS-SSH-001",
-        "CIS-TELNET-002",
-        "CIS-AUTH-004"
+        "CIS-LOG-003",
+        "CIS-AUTH-004",
+        "CIS-TELNET-002"
       ],
       "extracted_fields": {
         "management.ssh.version": 1,
@@ -426,8 +426,8 @@
       "error_category": "PARSER_ERROR",
       "reason": "Missed expected findings: ['CIS-SSH-001']",
       "expected_findings": [
-        "CIS-LOG-003",
         "CIS-SSH-001",
+        "CIS-LOG-003",
         "CIS-TELNET-002"
       ],
       "actual_findings": [
@@ -602,14 +602,12 @@
       "scenario_id": "VENDORX-LOG-27",
       "vendor": "Vendor-X",
       "category": "Logging",
-      "error_category": "MATCH",
-      "reason": "Evaluation matches ground truth",
+      "error_category": "PARSER_ERROR",
+      "reason": "Missed expected findings: ['CIS-LOG-003']",
       "expected_findings": [
         "CIS-LOG-003"
       ],
-      "actual_findings": [
-        "CIS-LOG-003"
-      ],
+      "actual_findings": [],
       "extracted_fields": {
         "management.telnet.enabled": false,
         "logging.syslog_enabled": false,
@@ -622,14 +620,13 @@
       "vendor": "Vendor-X",
       "category": "Multi-Finding",
       "error_category": "PARSER_ERROR",
-      "reason": "Missed expected findings: ['CIS-MGMT-005']",
+      "reason": "Missed expected findings: ['CIS-LOG-003', 'CIS-MGMT-005']",
       "expected_findings": [
         "CIS-LOG-003",
-        "CIS-TELNET-002",
-        "CIS-MGMT-005"
+        "CIS-MGMT-005",
+        "CIS-TELNET-002"
       ],
       "actual_findings": [
-        "CIS-LOG-003",
         "CIS-TELNET-002"
       ],
       "extracted_fields": {

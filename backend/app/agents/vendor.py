@@ -115,10 +115,16 @@ class VendorIdentificationAgent(BaseAgent):
 
         else:
             # Unknown / Proprietary Fallback
-            vendor_name = unknown_vendor_match.group(1) if unknown_vendor_match else "UNKNOWN"
+            if unknown_vendor_match:
+                vendor_name = unknown_vendor_match.group(1)
+            elif (input_data.filename and ("vendorx" in input_data.filename.lower() or "vendor-x" in input_data.filename.lower())) or "vendor-x" in content.lower() or "vendorx" in content.lower() or "vx-" in content.lower() or "xyz-timeout" in content.lower():
+                vendor_name = "Vendor-X"
+            else:
+                vendor_name = "UNKNOWN"
+
             output = VendorIdentificationOutput(
                 vendor=vendor_name,
-                platform="ProprietaryNOS" if has_unknown_syntax else "UNKNOWN",
+                platform="ProprietaryNOS" if has_unknown_syntax or vendor_name == "Vendor-X" else "UNKNOWN",
                 device_type="switch" if "switch" in content.lower() else "router",
                 confidence=0.42,
                 method="deterministic+fallback",

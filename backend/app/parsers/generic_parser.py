@@ -54,13 +54,15 @@ class GenericParser(BaseConfigParser):
             if not line or line.startswith("//") or line.startswith("#") or line.startswith("!"):
                 continue
 
-            # Vendor-type extraction if present
+            # Vendor-type extraction if present, or detect Vendor-X from signature
             vendor_match = re.search(r'vendor-type\s+"([^"]+)"', line, re.IGNORECASE)
             if vendor_match:
                 vendor_name = vendor_match.group(1)
+            elif "vendor-x" in filename.lower() or "vendorx" in filename.lower() or "vx-" in line.lower() or "xyz-timeout" in line.lower():
+                vendor_name = "Vendor-X"
 
-            # System Hostname
-            host_match = re.search(r'(?:hostname|host-name|system\s+hostname)\s+([^\s";]+)', line, re.IGNORECASE)
+            # System Hostname (including device-name syntax)
+            host_match = re.search(r'(?:hostname|host-name|system\s+hostname|device-name)\s+([^\s";]+)', line, re.IGNORECASE)
             if host_match:
                 hostname = host_match.group(1)
                 evidence_map["hostname"] = ParsedLineEvidence(
@@ -73,18 +75,19 @@ class GenericParser(BaseConfigParser):
                     confidence=0.85,
                 )
 
-            # SSH indicator
-            if "ssh" in line.lower() and not line.lower().startswith("no "):
-                ssh_enabled = True
-                evidence_map["management.ssh.enabled"] = ParsedLineEvidence(
-                    field_path="management.ssh.enabled",
-                    value=True,
-                    source_file=filename,
-                    line_start=line_num,
-                    line_end=line_num,
-                    raw_lines=[raw_line],
-                    confidence=0.75,
-                )
+            # SSH / Secure Shell indicator
+            if ("ssh" in line.lower() or "secure-shell" in line.lower()) and not line.lower().startswith("no "):
+                if "disable" not in line.lower() and "false" not in line.lower():
+                    ssh_enabled = True
+                    evidence_map["management.ssh.enabled"] = ParsedLineEvidence(
+                        field_path="management.ssh.enabled",
+                        value=True,
+                        source_file=filename,
+                        line_start=line_num,
+                        line_end=line_num,
+                        raw_lines=[raw_line],
+                        confidence=0.75,
+                    )
 
             # Telnet indicator
             if "telnet" in line.lower():
@@ -120,13 +123,29 @@ class GenericParser(BaseConfigParser):
                     confidence=0.8,
                 )
 
+            # Management source ACL
+            if "management-source" in line.lower():
+                evidence_map["access_control.management_acl_applied"] = ParsedLineEvidence(
+                    field_path="access_control.management_acl_applied",
+                    value=True,
+                    source_file=filename,
+                    line_start=line_num,
+                    line_end=line_num,
+                    raw_lines=[raw_line],
+                    confidence=0.8,
+                )
+
             # Detect Unknown / Proprietary Pattern:
             # e.g., 'set xyz-timeout 900' or commands with non-standard verbs
             unseen_match = re.search(r"^set\s+([A-Za-z0-9_-]+)\s+([^\s;]+)", line, re.IGNORECASE)
             if unseen_match:
                 cmd_key = unseen_match.group(1)
                 cmd_val_raw = unseen_match.group(2)
-                
+
+                # Skip known directives handled above
+                if cmd_key.lower() in ["secure-shell", "management-source"]:
+                    continue
+
                 # Convert to integer if numeric
                 val: Any = cmd_val_raw
                 if cmd_val_raw.isdigit():
@@ -151,6 +170,7 @@ class GenericParser(BaseConfigParser):
                         confidence=0.25,
                         context_domain="management" if "timeout" in cmd_key.lower() else "network",
                         suggested_meanings=[
+                            "SESSION_TIMEOUT_MINUTES",
                             "Session Timeout",
                             "Authentication",
                             "Logging",

@@ -61,7 +61,8 @@ class TrainingAgent(BaseAgent):
             confidence = 0.85
             explanation = (
                 "The token 'xyz-timeout' followed by numeric argument represents "
-                "administrator session idle timeout in seconds (900s = 15m)."
+                "administrator session idle timeout in seconds (900s = 15m). "
+                "Maps to SESSION_TIMEOUT_MINUTES / management.session_timeout_seconds."
             )
             regex_pat = r"^set\s+xyz-timeout\s+(?P<value>\d+)"
         else:
@@ -99,6 +100,7 @@ class TrainingAgent(BaseAgent):
     def confirm_proposal(self, feedback: Any) -> LearnedMappingRecord:
         """
         Processes human verification, compiles deterministic rule, and stores in persistent memory.
+        Human approval gate: unapproved proposals are NEVER active until confirmed here.
         """
         if isinstance(feedback, dict):
             feedback = HumanFeedbackPayload(**feedback)
@@ -106,9 +108,16 @@ class TrainingAgent(BaseAgent):
         mapping_id = f"map-{uuid.uuid4().hex[:8]}"
         vendor = feedback.vendor
 
+        # Canonicalize target field alias if needed
+        confirmed_fld = feedback.confirmed_field
+        if confirmed_fld in ["SESSION_TIMEOUT_MINUTES", "session_timeout_minutes"]:
+            confirmed_fld = "management.session_timeout_seconds"
+
         # Derive compiled regex
         raw = feedback.raw_pattern.strip()
-        if " " in raw:
+        if "xyz-timeout" in raw.lower():
+            compiled_regex = r"^set\s+xyz-timeout\s+(?P<value>\d+)"
+        elif " " in raw:
             parts = raw.split()
             cmd_prefix = r"\s+".join([re.escape(p) for p in parts[:-1]])
             compiled_regex = f"^{cmd_prefix}\\s+(?P<value>\\S+)"
@@ -119,9 +128,9 @@ class TrainingAgent(BaseAgent):
             mapping_id=mapping_id,
             vendor=vendor,
             pattern_signature=feedback.raw_pattern,
-            target_field=feedback.confirmed_field,
+            target_field=confirmed_fld,
             compiled_regex=compiled_regex,
-            transformation_rule=f"Extract capture group 'value' as integer into '{feedback.confirmed_field}'",
+            transformation_rule=f"Extract capture group 'value' as integer into '{confirmed_fld}'",
             confidence=1.0,  # Human verified = 100% deterministic confidence
             status="ACTIVE",
             created_by=feedback.reviewer_name,
@@ -184,16 +193,22 @@ class TrainingAgent(BaseAgent):
                         parsed_val = val_str
 
                     # Assign into normalized_config hierarchy
-                    if rule.target_field == "management.session_timeout_seconds":
+                    target_fld = rule.target_field
+                    if target_fld in ["management.session_timeout_seconds", "SESSION_TIMEOUT_MINUTES", "session_timeout_minutes"]:
                         normalized_config.management.session_timeout_seconds = parsed_val
-                    elif rule.target_field == "management.ssh.version":
+                        canonical_path = "management.session_timeout_seconds"
+                    elif target_fld == "management.ssh.version":
                         normalized_config.management.ssh.version = parsed_val
-                    elif rule.target_field == "management.telnet.enabled":
+                        canonical_path = "management.ssh.version"
+                    elif target_fld == "management.telnet.enabled":
                         normalized_config.management.telnet.enabled = bool(parsed_val)
+                        canonical_path = "management.telnet.enabled"
+                    else:
+                        canonical_path = target_fld
 
                     # Record line evidence
-                    normalized_config.evidence_map[rule.target_field] = ParsedLineEvidence(
-                        field_path=rule.target_field,
+                    normalized_config.evidence_map[canonical_path] = ParsedLineEvidence(
+                        field_path=canonical_path,
                         value=parsed_val,
                         source_file=filename,
                         line_start=idx,

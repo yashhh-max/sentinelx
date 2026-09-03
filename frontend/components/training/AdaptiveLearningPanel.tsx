@@ -184,6 +184,7 @@ export const AdaptiveLearningPanel: React.FC = () => {
                 onChange={(e) => setCandidateField(e.target.value)}
                 className="w-full bg-soc-bg border border-slate-800 rounded-lg p-2.5 text-xs font-mono text-emerald-400 focus:outline-none focus:border-cyan-500"
               >
+                <option value="SESSION_TIMEOUT_MINUTES">SESSION_TIMEOUT_MINUTES (Session Idle Timeout)</option>
                 <option value="management.session_timeout_seconds">management.session_timeout_seconds (Integer)</option>
                 <option value="management.ssh.version">management.ssh.version (Integer)</option>
                 <option value="management.telnet.enabled">management.telnet.enabled (Boolean)</option>

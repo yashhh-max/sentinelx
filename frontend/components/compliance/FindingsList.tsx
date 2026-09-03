@@ -234,7 +234,7 @@ export const FindingsList: React.FC<FindingsListProps> = ({ auditResult }) => {
                   <div className="flex items-start space-x-3">
                     {/* VerdictStamp — the circular rotated badge */}
                     <VerdictStamp
-                      verdict={fnd.severity?.toUpperCase() === "CRITICAL" || fnd.severity?.toUpperCase() === "HIGH" ? "FAIL" : "WARN"}
+                      verdict={fnd.status === "INSUFFICIENT_EVIDENCE" ? "REVIEW" : (fnd.severity?.toUpperCase() === "CRITICAL" || fnd.severity?.toUpperCase() === "HIGH" ? "FAIL" : "WARN")}
                       size="sm"
                       className="mt-0.5 flex-shrink-0"
                     />
@@ -287,12 +287,22 @@ export const FindingsList: React.FC<FindingsListProps> = ({ auditResult }) => {
                   </div>
                 </div>
 
-                {/* State Comparison & Line Evidence */}
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs font-mono">
+                {/* Status Banner for Insufficient Evidence vs Failure */}
+                {fnd.status === "INSUFFICIENT_EVIDENCE" && (
+                  <div className="mb-2 px-2.5 py-1 rounded bg-amber-500/10 border border-amber-500/30 text-amber-300 font-mono text-[11px] flex items-center space-x-1.5">
+                    <AlertTriangle className="w-3.5 h-3.5 flex-shrink-0 text-amber-400" />
+                    <span>INSUFFICIENT EVIDENCE — Directive is unconfigured in file; not treated as failure. Requires human review.</span>
+                  </div>
+                )}
+
+                {/* Metadata Grid */}
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs font-mono">
                   <div className="p-2.5 rounded-sm bg-mc-bg border border-mc-border">
-                    <span className="text-mc-muted text-[10px] block tracking-wider">CURRENT CONFIG:</span>
-                    <span className="text-mc-fail font-bold block truncate">
-                      {fnd.current_value !== null ? String(fnd.current_value) : "Missing / Disabled"}
+                    <span className="text-mc-muted text-[10px] block tracking-wider">CURRENT VALUE:</span>
+                    <span className="text-mc-text font-semibold block truncate">
+                      {fnd.status === "INSUFFICIENT_EVIDENCE"
+                        ? "Absent in Config"
+                        : (fnd.current_value !== null ? String(fnd.current_value) : "Missing / Disabled")}
                     </span>
                   </div>
 
@@ -305,8 +315,8 @@ export const FindingsList: React.FC<FindingsListProps> = ({ auditResult }) => {
 
                   <div className="p-2.5 rounded-sm bg-mc-bg border border-mc-border">
                     <span className="text-mc-muted text-[10px] block tracking-wider">LINE EVIDENCE:</span>
-                    <span className="text-mc-text font-semibold block truncate">
-                      {fnd.source_file}:{fnd.line_start || 1}
+                    <span className="text-mc-text font-semibold block truncate" title={fnd.line_start ? `${fnd.source_file}:L${fnd.line_start}` : `${fnd.source_file} (No Line Evidence - Directive Absent)`}>
+                      {fnd.line_start ? `${fnd.source_file}:L${fnd.line_start}` : `${fnd.source_file} (No Direct Evidence)`}
                     </span>
                   </div>
                 </div>

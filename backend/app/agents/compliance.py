@@ -20,6 +20,8 @@ class ComplianceInput(BaseModel):
     normalized_config: Dict[str, Any]
     framework: str = Field(default="ALL", description="'CIS' | 'NIST_SP800_53' | 'ALL'")
     audit_id: Optional[str] = "audit-default"
+    vendor: Optional[str] = None
+    platform: Optional[str] = None
 
 
 class ComplianceOutput(BaseModel):
@@ -30,6 +32,8 @@ class ComplianceOutput(BaseModel):
     total_rules_evaluated: int
     passed_rules_count: int
     failed_rules_count: int
+    not_applicable_rules_count: int = 0
+    insufficient_evidence_rules_count: int = 0
     findings_critical: int
     findings_high: int
     findings_medium: int
@@ -69,19 +73,26 @@ class ComplianceAgent(BaseAgent):
         except Exception:
             config_obj = NormalizedSecurityConfig.model_construct(**raw_config)
 
+        vendor_name = input_data.vendor or config_obj.vendor
+        platform_name = input_data.platform or config_obj.os_family
+
         # Execute deterministic rule evaluation
         summary: ComplianceAuditSummary = self.engine.evaluate(
             normalized_config=config_obj,
             framework=framework,
-            audit_id=audit_id
+            audit_id=audit_id,
+            vendor=vendor_name,
+            platform=platform_name,
         )
 
         self.record_tool_call(
             tool_name="evaluate_compliance_rules",
-            arguments={"framework": framework, "total_rules": summary.total_rules_evaluated},
+            arguments={"framework": framework, "total_rules": summary.total_rules_evaluated, "vendor": vendor_name},
             result_summary=(
                 f"Evaluated {summary.total_rules_evaluated} controls: "
-                f"{summary.passed_rules_count} Passed, {summary.failed_rules_count} Failed. "
+                f"{summary.passed_rules_count} Passed, {summary.failed_rules_count} Failed, "
+                f"{summary.insufficient_evidence_rules_count} Insufficient Evidence, "
+                f"{summary.not_applicable_rules_count} Not Applicable. "
                 f"Score: {summary.compliance_score_pct}%"
             )
         )
@@ -98,6 +109,8 @@ class ComplianceAgent(BaseAgent):
             total_rules_evaluated=summary.total_rules_evaluated,
             passed_rules_count=summary.passed_rules_count,
             failed_rules_count=summary.failed_rules_count,
+            not_applicable_rules_count=summary.not_applicable_rules_count,
+            insufficient_evidence_rules_count=summary.insufficient_evidence_rules_count,
             findings_critical=summary.findings_critical,
             findings_high=summary.findings_high,
             findings_medium=summary.findings_medium,

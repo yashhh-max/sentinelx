@@ -91,7 +91,13 @@ class ComplianceService:
             })
 
         comp_res = await self.compliance_agent.execute(
-            {"normalized_config": normalized_data, "framework": framework, "audit_id": audit_id},
+            {
+                "normalized_config": normalized_data,
+                "framework": framework,
+                "audit_id": audit_id,
+                "vendor": vendor,
+                "platform": parse_result.get("platform", "UNKNOWN")
+            },
             audit_id=audit_id
         )
         comp_data = comp_res.data
@@ -123,6 +129,8 @@ class ComplianceService:
             "total_rules_evaluated": comp_data.get("total_rules_evaluated", 0),
             "passed_rules_count": comp_data.get("passed_rules_count", 0),
             "failed_rules_count": comp_data.get("failed_rules_count", 0),
+            "not_applicable_rules_count": comp_data.get("not_applicable_rules_count", 0),
+            "insufficient_evidence_rules_count": comp_data.get("insufficient_evidence_rules_count", 0),
             "findings_critical": comp_data.get("findings_critical", 0),
             "findings_high": comp_data.get("findings_high", 0),
             "findings_medium": comp_data.get("findings_medium", 0),

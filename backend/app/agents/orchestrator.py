@@ -231,7 +231,13 @@ class OrchestratorAgent(BaseAgent):
         # --- Step 5: Compliance Evaluation ---
         plan.steps[4].status = "running"
         comp_res = await self.compliance_agent.execute(
-            {"normalized_config": parsed_obj.model_dump(), "framework": framework, "audit_id": audit_id},
+            {
+                "normalized_config": parsed_obj.model_dump(),
+                "framework": framework,
+                "audit_id": audit_id,
+                "vendor": vendor_name,
+                "platform": platform_name
+            },
             audit_id=audit_id
         )
         plan.steps[4].status = comp_res.status
