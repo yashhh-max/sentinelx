@@ -3,6 +3,7 @@ import { Anton, IBM_Plex_Sans } from "next/font/google";
 import "./globals.css";
 import { Navbar } from "@/components/layout/Navbar";
 import { CustomCursor } from "@/components/ui/CustomCursor";
+import { RoleProvider } from "@/context/RoleContext";
 import { CopilotProvider, CopilotPanel, FloatingCopilotButton } from "@/components/copilot";
 
 // ── Display font: Anton (bold condensed, all-caps headings) ─────────
@@ -44,16 +45,18 @@ export default function RootLayout({
         {/* ── Custom GSAP cursor (desktop only, hidden on touch) ────── */}
         <CustomCursor />
 
-        <CopilotProvider>
-          <Navbar />
-          <main className="flex-1 flex flex-col">
-            {children}
-          </main>
-          
-          {/* ── SentinelX Copilot Control Plane Slide-over Drawer & Launcher ── */}
-          <CopilotPanel />
-          <FloatingCopilotButton />
-        </CopilotProvider>
+        <RoleProvider>
+          <CopilotProvider>
+            <Navbar />
+            <main className="flex-1 flex flex-col">
+              {children}
+            </main>
+            
+            {/* ── SentinelX Copilot Control Plane Slide-over Drawer & Launcher ── */}
+            <CopilotPanel />
+            <FloatingCopilotButton />
+          </CopilotProvider>
+        </RoleProvider>
       </body>
     </html>
   );

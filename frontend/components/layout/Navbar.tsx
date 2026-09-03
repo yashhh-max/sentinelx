@@ -3,96 +3,136 @@
 import React from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ShieldCheck, GitFork, BarChart3, PlaySquare, Activity, Bot, Sparkles } from "lucide-react";
+import {
+  ShieldCheck,
+  GitFork,
+  BarChart3,
+  PlaySquare,
+  Activity,
+  Bot,
+  Sparkles,
+  Building2,
+  Terminal,
+} from "lucide-react";
 import { useCopilot } from "@/components/copilot";
+import { CommandPalette } from "@/components/management/CommandPalette";
+import { RoleSimulator } from "@/components/management/RoleSimulator";
+import { NotificationsDropdown } from "@/components/management/NotificationsDropdown";
 
-const NAV_LINKS = [
-  { href: "/workflow",  label: "Workflow Console", Icon: GitFork,     iconClass: "text-mc-accent" },
-  { href: "/soc",       label: "SOC Dashboard",    Icon: Activity,    iconClass: "text-mc-pass-fg" },
-  { href: "/benchmark", label: "Benchmark Suite",  Icon: BarChart3,   iconClass: "text-mc-warn-fg" },
-  { href: "/replay",    label: "Audit Replay",      Icon: PlaySquare,  iconClass: "text-mc-accent" },
+const SECOPS_LINKS = [
+  { href: "/workflow", label: "Workflow", Icon: GitFork, iconClass: "text-mc-accent" },
+  { href: "/soc", label: "SOC", Icon: Activity, iconClass: "text-mc-pass-fg" },
+  { href: "/benchmark", label: "Benchmark", Icon: BarChart3, iconClass: "text-mc-warn-fg" },
+  { href: "/replay", label: "Replay", Icon: PlaySquare, iconClass: "text-mc-accent" },
 ];
 
 export const Navbar: React.FC = () => {
   const pathname = usePathname();
   const { toggleCopilot, status } = useCopilot();
+  const isManagementArea = pathname?.startsWith("/management");
 
   return (
-    <header className="h-16 border-b border-mc-border bg-mc-panel/90 backdrop-blur-sm sticky top-0 z-50 px-6 flex items-center justify-between">
-      
-      {/* ── Brand ──────────────────────────────────────────────────── */}
-      <Link href="/" className="flex items-center space-x-3 group flex-shrink-0">
-        {/* Shield icon mark */}
-        <div className="w-9 h-9 rounded-md bg-mc-bg border border-mc-border flex items-center justify-center text-mc-accent group-hover:border-mc-accent transition-all duration-200 shadow-lg">
-          <ShieldCheck className="w-5 h-5" />
-        </div>
-
-        {/* Wordmark */}
-        <div>
-          <div className="flex items-center space-x-2">
-            <span className="font-display text-xl tracking-[0.12em] text-mc-text">
-              SENTINEL<span className="text-mc-accent">X</span>
-            </span>
-            <span className="text-[10px] px-2 py-0.5 rounded-sm bg-mc-bg border border-mc-border font-mono text-mc-muted tracking-wider">
-              SIH26155
-            </span>
+    <header className="h-16 border-b border-mc-border bg-mc-panel/90 backdrop-blur-sm sticky top-0 z-50 px-4 sm:px-6 flex items-center justify-between gap-4">
+      {/* ── Brand & Area Switcher ──────────────────────────────────── */}
+      <div className="flex items-center space-x-4 flex-shrink-0">
+        <Link href="/" className="flex items-center space-x-2.5 group">
+          <div className="w-8 h-8 rounded-md bg-mc-bg border border-mc-border flex items-center justify-center text-mc-accent group-hover:border-mc-accent transition-all duration-200 shadow-lg">
+            <ShieldCheck className="w-4 h-4" />
           </div>
-          <p className="text-[10px] text-mc-muted font-mono tracking-wider mt-0.5">
-            Teach Once. Audit Forever.
-          </p>
+          <div>
+            <div className="flex items-center space-x-1.5">
+              <span className="font-display text-lg tracking-[0.12em] text-mc-text">
+                SENTINEL<span className="text-mc-accent">X</span>
+              </span>
+              <span className="hidden xl:inline text-[9px] px-1.5 py-0.2 rounded-sm bg-mc-bg border border-mc-border font-mono text-mc-muted">
+                SIH26155
+              </span>
+            </div>
+            <p className="hidden md:block text-[9px] text-mc-muted font-mono tracking-wider">
+              Teach Once. Audit Forever.
+            </p>
+          </div>
+        </Link>
+
+        {/* Operational Area Switcher Tabs */}
+        <div className="flex items-center bg-mc-bg p-0.5 rounded-sm border border-mc-border text-xs font-mono">
+          <Link
+            href="/workflow"
+            className={`flex items-center space-x-1.5 px-2.5 py-1 rounded-sm transition-colors ${
+              !isManagementArea
+                ? "bg-mc-panel text-mc-accent font-semibold shadow-xs"
+                : "text-mc-muted hover:text-mc-text"
+            }`}
+          >
+            <Terminal className="w-3 h-3" />
+            <span className="hidden sm:inline">Security Operations</span>
+            <span className="sm:hidden">SecOps</span>
+          </Link>
+          <Link
+            href="/management"
+            className={`flex items-center space-x-1.5 px-2.5 py-1 rounded-sm transition-colors ${
+              isManagementArea
+                ? "bg-mc-panel text-mc-accent font-semibold shadow-xs"
+                : "text-mc-muted hover:text-mc-text"
+            }`}
+          >
+            <Building2 className="w-3 h-3" />
+            <span className="hidden sm:inline">Enterprise Management</span>
+            <span className="sm:hidden">Management</span>
+          </Link>
         </div>
-      </Link>
+      </div>
 
-      {/* ── Navigation ─────────────────────────────────────────────── */}
-      <nav className="flex items-center space-x-0.5">
-        {NAV_LINKS.map(({ href, label, Icon, iconClass }) => {
-          const isActive = pathname === href || (href !== "/" && pathname?.startsWith(href));
-          return (
-            <Link
-              key={href}
-              href={href}
-              className={`
-                relative flex items-center space-x-1.5 px-3 py-2 text-xs font-mono font-semibold transition-all duration-150
-                ${isActive
-                  ? "text-mc-text"
-                  : "text-mc-muted hover:text-mc-text"
-                }
-              `}
-            >
-              <Icon className={`w-3.5 h-3.5 ${isActive ? iconClass : "text-mc-muted"}`} />
-              <span>{label}</span>
+      {/* ── Sub-area Navigation (SecOps Links) ───────────────────────── */}
+      {!isManagementArea && (
+        <nav className="hidden lg:flex items-center space-x-0.5">
+          {SECOPS_LINKS.map(({ href, label, Icon, iconClass }) => {
+            const isActive = pathname === href || pathname?.startsWith(href);
+            return (
+              <Link
+                key={href}
+                href={href}
+                className={`
+                  relative flex items-center space-x-1.5 px-2.5 py-1.5 text-xs font-mono font-medium transition-all duration-150
+                  ${isActive ? "text-mc-text font-semibold" : "text-mc-muted hover:text-mc-text"}
+                `}
+              >
+                <Icon className={`w-3.5 h-3.5 ${isActive ? iconClass : "text-mc-muted"}`} />
+                <span>{label}</span>
+                {isActive && (
+                  <span className="absolute bottom-0 left-2 right-2 h-0.5 bg-mc-accent" />
+                )}
+              </Link>
+            );
+          })}
+        </nav>
+      )}
 
-              {/* Orange hairline underline for active state */}
-              {isActive && (
-                <span className="absolute bottom-0 left-2 right-2 h-px bg-mc-accent" />
-              )}
-            </Link>
-          );
-        })}
-      </nav>
+      {/* ── Search, RBAC Role Simulator, Notifications & Copilot ────── */}
+      <div className="flex items-center space-x-2 sm:space-x-2.5 flex-shrink-0">
+        {/* Global Command Palette Trigger */}
+        <CommandPalette />
 
-      {/* ── Copilot & Telemetry Controls ────────────────────────────── */}
-      <div className="flex items-center space-x-3 flex-shrink-0">
-        {/* Copilot Action Trigger */}
+        {/* Live RBAC Role Simulator */}
+        <RoleSimulator />
+
+        {/* Real-time Notifications Bell */}
+        <NotificationsDropdown />
+
+        {/* Copilot Trigger */}
         <button
           onClick={toggleCopilot}
           data-cursor-hover
-          className="flex items-center space-x-1.5 px-3 py-1.5 rounded-sm bg-mc-panel hover:bg-mc-surface border border-mc-accent/50 hover:border-mc-accent text-mc-text text-xs font-mono font-semibold transition-all shadow-sm"
+          className="flex items-center space-x-1.5 px-2.5 py-1.5 rounded-sm bg-mc-panel hover:bg-mc-surface border border-mc-accent/50 hover:border-mc-accent text-mc-text text-xs font-mono font-semibold transition-all shadow-sm"
           title="Open SentinelX Copilot Control Plane"
         >
           <Bot className="w-3.5 h-3.5 text-mc-accent" />
-          <span className="tracking-wider uppercase">Copilot</span>
+          <span className="tracking-wider uppercase hidden sm:inline">Copilot</span>
           <Sparkles className="w-2.5 h-2.5 text-mc-accent/80" />
         </button>
 
-        <div className="hidden sm:flex flex-col text-right">
-          <span className="text-xs font-semibold text-mc-text tracking-wide">NTRO Compliance Engine</span>
-          <span className="text-[10px] text-mc-pass-fg font-mono tracking-wider">
-            {status?.nvidia_available ? "NVIDIA Nemotron 3 Ultra" : "Grounding Engine"}
-          </span>
-        </div>
-        {/* Live pulse indicator */}
-        <div className="relative w-2.5 h-2.5">
+        {/* Live Pulse Indicator */}
+        <div className="relative w-2.5 h-2.5 flex-shrink-0" title="NTRO Compliance Engine Operational">
           <span className="absolute inset-0 rounded-full bg-mc-pass-fg animate-ping opacity-60" />
           <span className="relative w-2.5 h-2.5 rounded-full bg-mc-pass-fg block" />
         </div>

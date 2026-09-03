@@ -10,6 +10,23 @@ from app.models.finding import Finding, RemediationPlan
 from app.models.learned_mapping import LearnedMapping
 from app.models.evidence import EvidenceRecord
 from app.models.copilot import CopilotSession, CopilotMessage, CopilotToolCall
+from app.models.management import (
+    Organization,
+    BusinessUnit,
+    Team,
+    Role,
+    User,
+    PolicyDefinition,
+    PolicyVersion,
+    AuditSchedule,
+    ComplianceException,
+    ApprovalRequest,
+    IntegrationConfig,
+    ApiKey,
+    WebhookConfig,
+    ManagementAuditLog,
+    SystemNotification,
+)
 
 __all__ = [
     "Vendor",
@@ -26,4 +43,19 @@ __all__ = [
     "CopilotSession",
     "CopilotMessage",
     "CopilotToolCall",
+    "Organization",
+    "BusinessUnit",
+    "Team",
+    "Role",
+    "User",
+    "PolicyDefinition",
+    "PolicyVersion",
+    "AuditSchedule",
+    "ComplianceException",
+    "ApprovalRequest",
+    "IntegrationConfig",
+    "ApiKey",
+    "WebhookConfig",
+    "ManagementAuditLog",
+    "SystemNotification",
 ]

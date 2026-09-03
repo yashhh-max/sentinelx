@@ -241,3 +241,351 @@ export async function resetCopilotSession(sessionId?: string): Promise<{ status:
   return res.json();
 }
 
+// ── Enterprise Management APIs ────────────────────────────────────────
+
+export function getAuthHeaders(role?: string, userId?: string) {
+  const activeRole = role || (typeof window !== "undefined" ? localStorage.getItem("snx_role") || "SECURITY_ADMIN" : "SECURITY_ADMIN");
+  const activeUser = userId || (typeof window !== "undefined" ? localStorage.getItem("snx_user_id") || "secops-admin@sentinelx.local" : "secops-admin@sentinelx.local");
+  return {
+    "Content-Type": "application/json",
+    "X-User-Role": activeRole,
+    "X-User-Id": activeUser,
+    "X-Org-Id": "org-sentinelx-demo",
+  };
+}
+
+export async function fetchManagementOverview(role?: string) {
+  const res = await fetch(`${API_BASE}/management/overview`, {
+    headers: getAuthHeaders(role),
+    cache: "no-store",
+  });
+  if (!res.ok) throw new Error("Failed to load management overview");
+  return res.json();
+}
+
+export async function fetchOrganizationProfile(role?: string) {
+  const res = await fetch(`${API_BASE}/management/organization`, {
+    headers: getAuthHeaders(role),
+    cache: "no-store",
+  });
+  if (!res.ok) throw new Error("Failed to load organization profile");
+  return res.json();
+}
+
+export async function fetchUsers(role?: string, query?: string, roleFilter?: string) {
+  let url = `${API_BASE}/management/users`;
+  const params = new URLSearchParams();
+  if (query) params.append("query", query);
+  if (roleFilter) params.append("role", roleFilter);
+  if (params.toString()) url += `?${params.toString()}`;
+
+  const res = await fetch(url, {
+    headers: getAuthHeaders(role),
+    cache: "no-store",
+  });
+  if (!res.ok) throw new Error("Failed to load users");
+  return res.json();
+}
+
+export async function createUser(payload: any, role?: string) {
+  const res = await fetch(`${API_BASE}/management/users`, {
+    method: "POST",
+    headers: getAuthHeaders(role),
+    body: JSON.stringify(payload),
+  });
+  if (!res.ok) {
+    const err = await res.json().catch(() => ({ detail: res.statusText }));
+    throw new Error(err.detail || "Failed to create user");
+  }
+  return res.json();
+}
+
+export async function toggleUserStatus(userId: string, statusValue: string, role?: string) {
+  const res = await fetch(`${API_BASE}/management/users/${userId}/status`, {
+    method: "PATCH",
+    headers: getAuthHeaders(role),
+    body: JSON.stringify({ status_value: statusValue }),
+  });
+  if (!res.ok) throw new Error("Failed to update user status");
+  return res.json();
+}
+
+export async function fetchTeams(role?: string) {
+  const res = await fetch(`${API_BASE}/management/teams`, {
+    headers: getAuthHeaders(role),
+    cache: "no-store",
+  });
+  if (!res.ok) throw new Error("Failed to load teams");
+  return res.json();
+}
+
+export async function fetchRoles(role?: string) {
+  const res = await fetch(`${API_BASE}/management/roles`, {
+    headers: getAuthHeaders(role),
+    cache: "no-store",
+  });
+  if (!res.ok) throw new Error("Failed to load roles");
+  return res.json();
+}
+
+export async function fetchManagementDevices(role?: string) {
+  const res = await fetch(`${API_BASE}/management/devices`, {
+    headers: getAuthHeaders(role),
+    cache: "no-store",
+  });
+  if (!res.ok) throw new Error("Failed to load management devices");
+  return res.json();
+}
+
+export async function fetchManagementVendors() {
+  const res = await fetch(`${API_BASE}/management/vendors`, { cache: "no-store" });
+  if (!res.ok) throw new Error("Failed to load vendors");
+  return res.json();
+}
+
+export async function fetchPolicies(role?: string, framework?: string, severity?: string) {
+  let url = `${API_BASE}/management/policies`;
+  const params = new URLSearchParams();
+  if (framework) params.append("framework", framework);
+  if (severity) params.append("severity", severity);
+  if (params.toString()) url += `?${params.toString()}`;
+
+  const res = await fetch(url, {
+    headers: getAuthHeaders(role),
+    cache: "no-store",
+  });
+  if (!res.ok) throw new Error("Failed to load policies");
+  return res.json();
+}
+
+export async function createPolicy(payload: any, role?: string) {
+  const res = await fetch(`${API_BASE}/management/policies`, {
+    method: "POST",
+    headers: getAuthHeaders(role),
+    body: JSON.stringify(payload),
+  });
+  if (!res.ok) {
+    const err = await res.json().catch(() => ({ detail: res.statusText }));
+    throw new Error(err.detail || "Failed to create policy");
+  }
+  return res.json();
+}
+
+export async function testPolicyConditions(payload: any, role?: string) {
+  const res = await fetch(`${API_BASE}/management/policies/test`, {
+    method: "POST",
+    headers: getAuthHeaders(role),
+    body: JSON.stringify(payload),
+  });
+  if (!res.ok) throw new Error("Failed to test policy");
+  return res.json();
+}
+
+export async function fetchFrameworks() {
+  const res = await fetch(`${API_BASE}/management/frameworks`, { cache: "no-store" });
+  if (!res.ok) throw new Error("Failed to load frameworks");
+  return res.json();
+}
+
+export async function fetchAuditSchedules(role?: string) {
+  const res = await fetch(`${API_BASE}/management/schedules`, {
+    headers: getAuthHeaders(role),
+    cache: "no-store",
+  });
+  if (!res.ok) throw new Error("Failed to load audit schedules");
+  return res.json();
+}
+
+export async function runScheduleNow(scheduleId: string, role?: string) {
+  const res = await fetch(`${API_BASE}/management/schedules/${scheduleId}/run`, {
+    method: "POST",
+    headers: getAuthHeaders(role),
+  });
+  if (!res.ok) throw new Error("Failed to trigger audit sweep");
+  return res.json();
+}
+
+export async function fetchExceptions(role?: string, statusFilter?: string) {
+  let url = `${API_BASE}/management/exceptions`;
+  if (statusFilter) url += `?status_filter=${statusFilter}`;
+  const res = await fetch(url, {
+    headers: getAuthHeaders(role),
+    cache: "no-store",
+  });
+  if (!res.ok) throw new Error("Failed to load exceptions");
+  return res.json();
+}
+
+export async function createException(payload: any, role?: string) {
+  const res = await fetch(`${API_BASE}/management/exceptions`, {
+    method: "POST",
+    headers: getAuthHeaders(role),
+    body: JSON.stringify(payload),
+  });
+  if (!res.ok) {
+    const err = await res.json().catch(() => ({ detail: res.statusText }));
+    throw new Error(err.detail || "Failed to create exception");
+  }
+  return res.json();
+}
+
+export async function reviewException(exceptionId: string, decision: string, notes?: string, role?: string) {
+  const res = await fetch(`${API_BASE}/management/exceptions/${exceptionId}/review`, {
+    method: "POST",
+    headers: getAuthHeaders(role),
+    body: JSON.stringify({ status: decision, notes }),
+  });
+  if (!res.ok) throw new Error("Failed to review exception");
+  return res.json();
+}
+
+export async function fetchApprovals(role?: string, statusFilter?: string) {
+  let url = `${API_BASE}/management/approvals`;
+  if (statusFilter) url += `?status_filter=${statusFilter}`;
+  const res = await fetch(url, {
+    headers: getAuthHeaders(role),
+    cache: "no-store",
+  });
+  if (!res.ok) throw new Error("Failed to load approvals");
+  return res.json();
+}
+
+export async function takeApprovalAction(approvalId: string, decision: string, notes?: string, role?: string) {
+  const res = await fetch(`${API_BASE}/management/approvals/${approvalId}/action`, {
+    method: "POST",
+    headers: getAuthHeaders(role),
+    body: JSON.stringify({ decision, notes }),
+  });
+  if (!res.ok) {
+    const err = await res.json().catch(() => ({ detail: res.statusText }));
+    throw new Error(err.detail || "Failed to take action on approval");
+  }
+  return res.json();
+}
+
+export async function fetchIntegrations(role?: string) {
+  const res = await fetch(`${API_BASE}/management/integrations`, {
+    headers: getAuthHeaders(role),
+    cache: "no-store",
+  });
+  if (!res.ok) throw new Error("Failed to load integrations");
+  return res.json();
+}
+
+export async function testIntegrationPing(integrationId: string, role?: string) {
+  const res = await fetch(`${API_BASE}/management/integrations/${integrationId}/test`, {
+    method: "POST",
+    headers: getAuthHeaders(role),
+  });
+  if (!res.ok) throw new Error("Integration ping test failed");
+  return res.json();
+}
+
+export async function fetchApiKeys(role?: string) {
+  const res = await fetch(`${API_BASE}/management/api-keys`, {
+    headers: getAuthHeaders(role),
+    cache: "no-store",
+  });
+  if (!res.ok) throw new Error("Failed to load API keys");
+  return res.json();
+}
+
+export async function createApiKey(payload: any, role?: string) {
+  const res = await fetch(`${API_BASE}/management/api-keys`, {
+    method: "POST",
+    headers: getAuthHeaders(role),
+    body: JSON.stringify(payload),
+  });
+  if (!res.ok) throw new Error("Failed to create API key");
+  return res.json();
+}
+
+export async function fetchWebhooks(role?: string) {
+  const res = await fetch(`${API_BASE}/management/webhooks`, {
+    headers: getAuthHeaders(role),
+    cache: "no-store",
+  });
+  if (!res.ok) throw new Error("Failed to load webhooks");
+  return res.json();
+}
+
+export async function fetchLearningCenter(role?: string) {
+  const res = await fetch(`${API_BASE}/management/learning`, {
+    headers: getAuthHeaders(role),
+    cache: "no-store",
+  });
+  if (!res.ok) throw new Error("Failed to load learning mappings");
+  return res.json();
+}
+
+export async function fetchAgentOperations(role?: string) {
+  const res = await fetch(`${API_BASE}/management/agents`, {
+    headers: getAuthHeaders(role),
+    cache: "no-store",
+  });
+  if (!res.ok) throw new Error("Failed to load agent operations");
+  return res.json();
+}
+
+export async function fetchSystemHealth(role?: string) {
+  const res = await fetch(`${API_BASE}/management/system-health`, {
+    headers: getAuthHeaders(role),
+    cache: "no-store",
+  });
+  if (!res.ok) throw new Error("Failed to load system health");
+  return res.json();
+}
+
+export async function fetchManagementAuditLogs(role?: string, action?: string, actor?: string) {
+  let url = `${API_BASE}/management/audit-log`;
+  const params = new URLSearchParams();
+  if (action) params.append("action", action);
+  if (actor) params.append("actor", actor);
+  if (params.toString()) url += `?${params.toString()}`;
+
+  const res = await fetch(url, {
+    headers: getAuthHeaders(role),
+    cache: "no-store",
+  });
+  if (!res.ok) throw new Error("Failed to load audit logs");
+  return res.json();
+}
+
+export async function fetchPlatformSettings(role?: string) {
+  const res = await fetch(`${API_BASE}/management/settings`, {
+    headers: getAuthHeaders(role),
+    cache: "no-store",
+  });
+  if (!res.ok) throw new Error("Failed to load settings");
+  return res.json();
+}
+
+export async function fetchNotifications(unreadOnly?: boolean) {
+  const url = unreadOnly ? `${API_BASE}/notifications?unread_only=true` : `${API_BASE}/notifications`;
+  const res = await fetch(url, { cache: "no-store" });
+  if (!res.ok) throw new Error("Failed to load notifications");
+  return res.json();
+}
+
+export async function markNotificationRead(id: string) {
+  const res = await fetch(`${API_BASE}/notifications/${id}/read`, { method: "POST" });
+  return res.json();
+}
+
+export async function markAllNotificationsRead() {
+  const res = await fetch(`${API_BASE}/notifications/read-all`, { method: "POST" });
+  return res.json();
+}
+
+export async function unifiedSearch(query: string) {
+  const res = await fetch(`${API_BASE}/search?q=${encodeURIComponent(query)}`, { cache: "no-store" });
+  if (!res.ok) throw new Error("Search failed");
+  return res.json();
+}
+
+// Aliases for unified naming convention
+export const decideApproval = takeApprovalAction;
+export const testIntegrationConnection = testIntegrationPing;
+export const fetchLearningRules = fetchLearningCenter;
+export const fetchAgentHealth = fetchAgentOperations;
+

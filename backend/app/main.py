@@ -38,6 +38,8 @@ async def lifespan(app: FastAPI):
     """Lifecycle events: DB initialization and startup validation."""
     logger.info("Initializing SentinelX Database Schema...")
     await init_db()
+    from app.services.management_seed_service import seed_management_data
+    await seed_management_data()
     logger.info("SentinelX Agent Runtime initialized successfully.")
     yield
     logger.info("SentinelX Backend shutting down.")
@@ -52,10 +54,11 @@ app = FastAPI(
     redoc_url="/redoc",
 )
 
-# CORS configuration for frontend Next.js app
+# CORS configuration for frontend Next.js app (including local dev and Vercel deployments)
 app.add_middleware(
     CORSMiddleware,
     allow_origins=settings.CORS_ORIGINS,
+    allow_origin_regex=r"https://.*\.vercel\.app",
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
